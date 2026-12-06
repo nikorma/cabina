@@ -1,0 +1,298 @@
+package com.niko.cabina
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
+import android.view.View
+import java.io.DataInputStream
+import kotlin.math.PI
+import kotlin.math.asin
+import kotlin.math.atan
+import kotlin.math.cos
+import kotlin.math.exp
+import kotlin.math.ln
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sin
+import kotlin.math.sqrt
+import kotlin.math.tan
+
+/**
+ * Mappa del mondo completamente offline (confini Natural Earth 1:50m + città principali),
+ * in proiezione di Mercatore, con zoom/spostamento, posizione GPS, traccia e marcatori.
+ */
+class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View(ctx) {
+
+    data class City(val name: String, val lat: Double, val lon: Double, val capital: Boolean, val pop: Int)
+    data class Marker(val lat: Double, val lon: Double, val label: String, val color: Int)
+
+    /** Contorno di una terra: coppie (lon, mercY) + riquadro per scartare ciò che è fuori schermo. */
+    private class Ring(val pts: FloatArray, val minX: Float, val maxX: Float, val minY: Float, val maxY: Float)
+
+    companion object {
+        private var rings: List<Ring>? = null
+        var cities: List<City> = emptyList()
+            private set
+
+        fun mercY(lat: Double): Double {
+            val l = lat.coerceIn(-85.0, 85.0)
+            return Math.toDegrees(ln(tan(PI / 4 + Math.toRadians(l) / 2)))
+        }
+
+        fun latFromMerc(y: Double): Double = Math.toDegrees(2 * atan(exp(Math.toRadians(y))) - PI / 2)
+
+        /** Distanza in km (haversine). */
+        fun distanceKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+            val dLat = Math.toRadians(lat2 - lat1)
+            val dLon = Math.toRadians(lon2 - lon1)
+            val a = sin(dLat / 2) * sin(dLat / 2) +
+                    cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) * sin(dLon / 2) * sin(dLon / 2)
+            return 6371.0 * 2 * asin(sqrt(a.coerceIn(0.0, 1.0)))
+        }
+
+        fun nearestCity(lat: Double, lon: Double): Pair<City, Double>? {
+            var best: City? = null
+            var bestD = Double.MAX_VALUE
+            for (c in cities) {
+                val d = distanceKm(lat, lon, c.lat, c.lon)
+                if (d < bestD) { bestD = d; best = c }
+            }
+            return best?.let { it to bestD }
+        }
+
+        @Synchronized
+        fun load(ctx: Context) {
+            if (rings != null) return
+            val list = ArrayList<Ring>()
+            DataInputStream(ctx.assets.open("world.bin").buffered()).use { inp ->
+                val n = inp.readInt()
+                repeat(n) {
+                    val count = inp.readInt()
+                    val pts = FloatArray(count * 2)
+                    var minX = Float.MAX_VALUE; var maxX = -Float.MAX_VALUE
+                    var minY = Float.MAX_VALUE; var maxY = -Float.MAX_VALUE
+                    for (i in 0 until count) {
+                        val lon = inp.readShort() / 100f
+                        val lat = inp.readShort() / 100.0
+                        val y = mercY(lat).toFloat()
+                        pts[i * 2] = lon; pts[i * 2 + 1] = y
+                        minX = min(minX, lon); maxX = max(maxX, lon)
+                        minY = min(minY, y); maxY = max(maxY, y)
+                    }
+                    list += Ring(pts, minX, maxX, minY, maxY)
+                }
+            }
+            rings = list
+            cities = ctx.assets.open("cities.txt").bufferedReader(Charsets.UTF_8).readLines().mapNotNull { line ->
+                val p = line.split("|")
+                if (p.size < 5) null
+                else City(p[0], p[1].toDouble(), p[2].toDouble(), p[3] == "1", p[4].toDoubleOrNull()?.toInt() ?: 0)
+            }
+        }
+    }
+
+    // --- stato della vista
+    private val density = resources.displayMetrics.density
+    private var cX = 11.34                    // longitudine al centro
+    private var cY = mercY(44.49)             // mercY al centro
+    var scale = 6f * density                  // pixel per grado
+        private set
+    var followMe = true
+
+    var me: DoubleArray? = null               // lat, lon, rotta (NaN se assente)
+    var track: List<DoubleArray> = emptyList()
+    var markers: List<Marker> = emptyList()
+
+    init { load(ctx) }
+
+    fun centerOn(lat: Double, lon: Double, newScale: Float? = null) {
+        cX = lon; cY = mercY(lat)
+        if (newScale != null) scale = newScale
+        invalidate()
+    }
+
+    // --- disegno
+    private val sea = Color.parseColor("#AFD3E8")
+    private val landFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#F4F0E6"); style = Paint.Style.FILL }
+    private val landStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#B5AE9C"); style = Paint.Style.STROKE; strokeWidth = 0.8f * density
+    }
+    private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#33FFFFFF"); strokeWidth = 1f * density
+    }
+    private val cityDot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#555555") }
+    private val cityText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#333333"); textSize = 11f * density
+    }
+    private val cityHalo = Paint(cityText).apply {
+        color = Color.WHITE; style = Paint.Style.STROKE; strokeWidth = 3f * density
+    }
+    private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#E53935"); style = Paint.Style.STROKE; strokeWidth = 3f * density
+        strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND
+    }
+    private val meFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#1E88E5") }
+    private val meRing = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.WHITE; style = Paint.Style.STROKE; strokeWidth = 3f * density
+    }
+    private val markerPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val markerText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.BLACK; textSize = 12f * density; typeface = Typeface.DEFAULT_BOLD
+    }
+    private val path = Path()
+
+    private fun sx(lon: Double, off: Double = 0.0) = ((lon + off - cX) * scale + width / 2).toFloat()
+    private fun sy(my: Double) = (height / 2 - (my - cY) * scale).toFloat()
+
+    override fun onDraw(canvas: Canvas) {
+        canvas.drawColor(sea)
+        val all = rings ?: return
+        val w = width.toFloat(); val h = height.toFloat()
+        val halfW = w / 2 / scale; val halfH = h / 2 / scale
+        val viewMinX = cX - halfW; val viewMaxX = cX + halfW
+        val viewMinY = cY - halfH; val viewMaxY = cY + halfH
+
+        // Terre (anche ripetute a ±360° vicino alla linea del cambio di data)
+        for (off in doubleArrayOf(-360.0, 0.0, 360.0)) {
+            for (r in all) {
+                if (r.maxX + off < viewMinX || r.minX + off > viewMaxX) continue
+                if (r.maxY < viewMinY || r.minY > viewMaxY) continue
+                path.reset()
+                val p = r.pts
+                path.moveTo(sx(p[0].toDouble(), off), sy(p[1].toDouble()))
+                var i = 2
+                while (i < p.size) {
+                    path.lineTo(sx(p[i].toDouble(), off), sy(p[i + 1].toDouble()))
+                    i += 2
+                }
+                path.close()
+                canvas.drawPath(path, landFill)
+                canvas.drawPath(path, landStroke)
+            }
+        }
+
+        // Reticolo ogni 10° (o 1° quando molto zoomato)
+        val step = if (scale > 120 * density) 1 else if (scale > 25 * density) 5 else 10
+        var lon = (Math.floor(viewMinX / step) * step)
+        while (lon <= viewMaxX) { val x = sx(lon); canvas.drawLine(x, 0f, x, h, gridPaint); lon += step }
+        var lat = -80.0
+        while (lat <= 80.0) {
+            val y = sy(mercY(lat)); if (y in 0f..h) canvas.drawLine(0f, y, w, y, gridPaint); lat += step
+        }
+
+        // Città (più zoom = più città), senza sovrapporre le scritte
+        val minPop = when {
+            scale < 3 * density -> 8_000_000
+            scale < 8 * density -> 2_000_000
+            scale < 25 * density -> 700_000
+            else -> 0
+        }
+        val used = ArrayList<RectF>()
+        for (c in cities) {
+            if (c.pop < minPop && !(c.capital && scale >= 5 * density)) continue
+            val x = sx(c.lon); val y = sy(mercY(c.lat))
+            if (x < -50 || x > w + 50 || y < -20 || y > h + 20) continue
+            val tw = cityText.measureText(c.name)
+            val rect = RectF(x + 5 * density, y - 12 * density, x + 7 * density + tw, y + 2 * density)
+            if (used.any { RectF.intersects(it, rect) }) continue
+            used += rect
+            canvas.drawCircle(x, y, (if (c.capital) 3.2f else 2.4f) * density, cityDot)
+            canvas.drawText(c.name, x + 6 * density, y - 1 * density, cityHalo)
+            canvas.drawText(c.name, x + 6 * density, y - 1 * density, cityText)
+        }
+
+        // Traccia del volo
+        if (track.size > 1) {
+            path.reset()
+            track.forEachIndexed { i, t ->
+                val x = sx(t[1]); val y = sy(mercY(t[0]))
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            canvas.drawPath(path, trackPaint)
+        }
+
+        // Altri passeggeri / posizioni condivise
+        for (m in markers) {
+            val x = sx(m.lon); val y = sy(mercY(m.lat))
+            markerPaint.color = m.color
+            canvas.drawCircle(x, y, 7 * density, meRing)
+            canvas.drawCircle(x, y, 7 * density, markerPaint)
+            if (m.label.isNotEmpty()) {
+                canvas.drawText(m.label, x + 10 * density, y + 4 * density, cityHalo)
+                canvas.drawText(m.label, x + 10 * density, y + 4 * density, markerText)
+            }
+        }
+
+        // Io
+        me?.let { pos ->
+            val x = sx(pos[1]); val y = sy(mercY(pos[0]))
+            val bearing = pos[2]
+            if (!bearing.isNaN()) {
+                canvas.save()
+                canvas.rotate(bearing.toFloat(), x, y)
+                path.reset()
+                path.moveTo(x, y - 20 * density)
+                path.lineTo(x - 9 * density, y + 6 * density)
+                path.lineTo(x, y + 1 * density)
+                path.lineTo(x + 9 * density, y + 6 * density)
+                path.close()
+                canvas.drawPath(path, meRing)
+                canvas.drawPath(path, meFill)
+                canvas.restore()
+            } else {
+                canvas.drawCircle(x, y, 9 * density, meRing)
+                canvas.drawCircle(x, y, 9 * density, meFill)
+            }
+        }
+    }
+
+    // --- gesti
+    private val scaleDetector = ScaleGestureDetector(ctx, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+        override fun onScale(d: ScaleGestureDetector): Boolean {
+            zoomAt(d.scaleFactor, d.focusX, d.focusY); return true
+        }
+    })
+
+    private val gestureDetector = GestureDetector(ctx, object : GestureDetector.SimpleOnGestureListener() {
+        override fun onDown(e: MotionEvent) = true
+        override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
+            followMe = false
+            cX += dx / scale
+            cY = (cY - dy / scale).coerceIn(mercY(-85.0), mercY(85.0))
+            if (cX > 180) cX -= 360 else if (cX < -180) cX += 360
+            invalidate(); return true
+        }
+        override fun onDoubleTap(e: MotionEvent): Boolean { zoomAt(2f, e.x, e.y); return true }
+    })
+
+    private fun zoomAt(factor: Float, fx: Float, fy: Float) {
+        val minScale = width / 400f
+        val maxScale = 3000f * density
+        val newScale = (scale * factor).coerceIn(minScale, maxScale)
+        // mantieni fermo il punto sotto le dita
+        val lonAt = cX + (fx - width / 2) / scale
+        val yAt = cY - (fy - height / 2) / scale
+        scale = newScale
+        cX = lonAt - (fx - width / 2) / scale
+        cY = yAt + (fy - height / 2) / scale
+        if (fx != width / 2f || fy != height / 2f) followMe = false
+        invalidate()
+    }
+
+    fun zoomIn() = zoomAt(2f, width / 2f, height / 2f)
+    fun zoomOut() = zoomAt(0.5f, width / 2f, height / 2f)
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (!interactive) return super.onTouchEvent(event)
+        scaleDetector.onTouchEvent(event)
+        if (!scaleDetector.isInProgress) gestureDetector.onTouchEvent(event)
+        return true
+    }
+}

@@ -44,7 +44,7 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
         private var rings: List<Ring>? = null
         private var countryNames: List<List<String>> = emptyList()
 
-        fun countryName(i: Int): String = countryNames.getOrNull(i)?.let { it.getOrElse(L.idx) { it[0] } } ?: ""
+        fun countryName(i: Int): String = countryNames.getOrNull(i)?.let { n -> n.getOrElse(L.idx) { n[0] } } ?: ""
         var cities: List<City> = emptyList()
             private set
 

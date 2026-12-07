@@ -47,7 +47,7 @@ import kotlin.math.roundToInt
  * Cabina — chat offline di gruppo (interfaccia).
  * La rete, il GPS e la cronologia vivono in MeshService, che resta attivo anche a schermo spento.
  */
-class MainActivity : Activity(), MeshService.Listener {
+class MainActivity : Activity(), MeshService.Listener, Games.Listener {
 
     companion object {
         private const val REQ_PERMS = 42
@@ -87,6 +87,8 @@ class MainActivity : Activity(), MeshService.Listener {
     private lateinit var gpsInfo: TextView
     private lateinit var gpsSettingsBtn: Button
     private lateinit var destInput: EditText
+    private lateinit var gamesBtn: Button
+    private lateinit var gameUi: GameUi
 
     private val timeFmt = SimpleDateFormat("HH:mm", Locale.ITALY)
     private val thumbs = LruCache<String, Bitmap>(40)
@@ -102,18 +104,23 @@ class MainActivity : Activity(), MeshService.Listener {
         Airports.load(this)
         buildUi()
         intent?.getStringExtra("thread")?.let { thread = it }
-        if (svc?.running == true) showChat()
+        if (svc?.running == true) {
+            showChat()
+            if (intent?.getBooleanExtra("games", false) == true) openGames()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        intent.getStringExtra("thread")?.let { if (svc?.running == true) { mapScreen.visibility = View.GONE; switchThread(it) } }
+        if (svc?.running != true) return
+        if (intent.getBooleanExtra("games", false)) { mapScreen.visibility = View.GONE; showChat(); openGames(); return }
+        intent.getStringExtra("thread")?.let { mapScreen.visibility = View.GONE; gameUi.root.visibility = View.GONE; switchThread(it) }
     }
 
     override fun onResume() {
         super.onResume()
         svc?.let { s ->
-            s.listener = this; s.uiVisible = true; s.viewingThread = thread
+            s.listener = this; s.uiVisible = true; s.viewingThread = thread; s.games.listener = this
             if (s.running) {
                 s.markRead(thread); s.clearNotifications(); s.startGps()
                 if (chatView.visibility == View.VISIBLE) renderThread()
@@ -129,12 +136,14 @@ class MainActivity : Activity(), MeshService.Listener {
 
     override fun onDestroy() {
         if (svc?.listener === this) svc?.listener = null
+        if (svc?.games?.listener === this) svc?.games?.listener = null
         super.onDestroy()
     }
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         when {
+            gameUi.visible -> gameUi.back()
             mapScreen.visibility == View.VISIBLE -> closeMap()
             chatView.visibility == View.VISIBLE && thread != MeshService.THREAD_ALL -> switchThread(MeshService.THREAD_ALL)
             chatView.visibility == View.VISIBLE -> moveTaskToBack(true)   // resta attiva in background
@@ -146,13 +155,34 @@ class MainActivity : Activity(), MeshService.Listener {
 
     override fun onItem(item: ChatItem) {
         if (chatView.visibility == View.VISIBLE && item.thread == thread) {
-            renderItem(item); svc?.markRead(thread)
+            renderItem(item, animate = true); svc?.markRead(thread)
         }
         if (item.kind == "loc") refreshMapLayers()
         updateHeader()
     }
 
     override fun onStatus() = updateHeader()
+
+    override fun onGameChanged() {
+        if (gameUi.visible) gameUi.render()
+        updateHeader()
+    }
+
+    override fun onDuelInvite(d: Games.Duel) {
+        if (!(svc?.uiVisible ?: false)) return
+        AlertDialog.Builder(this)
+            .setTitle("${d.title()}: ${d.oppNick} ti sfida!")
+            .setMessage(if (d.oppSeat.isNotEmpty()) "Dal posto ${d.oppSeat}. Accetti?" else "Accetti la sfida?")
+            .setPositiveButton("Accetta") { _, _ -> svc?.games?.respond(d, true); showChat(); gameUi.openDuel(d) }
+            .setNegativeButton("Rifiuta") { _, _ -> svc?.games?.respond(d, false) }
+            .show()
+    }
+
+    private fun openGames() {
+        mapScreen.visibility = View.GONE
+        svc?.games?.listener = this
+        gameUi.open()
+    }
 
     override fun onLocation() {
         refreshMapLayers()
@@ -173,23 +203,25 @@ class MainActivity : Activity(), MeshService.Listener {
         minWidth = 0; minimumWidth = 0; minHeight = 0; minimumHeight = 0
         setPadding(dp(12), 0, dp(12), 0)
         setOnClickListener { onClick(it) }
+        pressable()
     }
 
     private fun field(hint: String, value: String?, caps: Boolean = false) = EditText(this).apply {
         this.hint = hint; setSingleLine()
         if (caps) inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
         setText(value ?: "")
-        background = rounded(Color.WHITE, 12); setPadding(dp(16), dp(14), dp(16), dp(14))
+        background = rounded(Color.parseColor("#26FFFFFF"), 14); setPadding(dp(16), dp(14), dp(16), dp(14))
+        setTextColor(Color.WHITE); setHintTextColor(Color.parseColor("#99D6E4F5"))
     }
 
     private fun buildUi() {
         val prefs = getSharedPreferences("cabina", MODE_PRIVATE)
-        val root = FrameLayout(this).apply { fitsSystemWindows = true; setBackgroundColor(Color.parseColor("#ECE5DD")) }
+        val root = FrameLayout(this).apply { fitsSystemWindows = true; setBackgroundColor(T.bg) }
 
         // --- ingresso
         val join = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(dp(24), dp(40), dp(24), dp(24)); setBackgroundColor(Color.parseColor("#0B3D5C"))
+            setPadding(dp(24), dp(110), dp(24), dp(24))
         }
         join.addView(TextView(this).apply {
             text = "✈️ Cabina"; textSize = 34f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER
@@ -206,34 +238,41 @@ class MainActivity : Activity(), MeshService.Listener {
         join.addView(seatInput, lp(bottom = 10))
         join.addView(roomInput, lp(bottom = 20))
         join.addView(Button(this).apply {
-            text = "Entra"; textSize = 17f; setTextColor(Color.WHITE)
-            background = rounded(Color.parseColor("#F2A900"), 12)
+            text = "Entra a bordo ✈️"; textSize = 17f; setTextColor(Color.BLACK); isAllCaps = false
+            background = rounded(T.accent, 14)
             setOnClickListener { onJoinClicked() }
-        }, lp())
+            pressable()
+        }, LinearLayout.LayoutParams(-1, dp(54)))
         join.addView(TextView(this).apply {
-            text = "Tutti devono usare lo stesso codice.\nPiù persone ci sono, più lontano arrivano i messaggi.\n\nv0.3 · © 2026 nikorma — Orma Studio"
+            text = "Tutti devono usare lo stesso codice.\nPiù persone ci sono, più lontano arrivano i messaggi.\n\nv0.4 · © 2026 nikorma — Orma Studio"
             textSize = 13f; setTextColor(Color.parseColor("#9FC2D8")); gravity = Gravity.CENTER
             setPadding(0, dp(24), 0, 0)
         })
-        joinView = ScrollView(this).apply { isFillViewport = true; setBackgroundColor(Color.parseColor("#0B3D5C")); addView(join) }
+        for (i in 0 until join.childCount) join.getChildAt(i).popIn(120L * i)
+        joinView = FrameLayout(this).apply {
+            addView(SkyView(this@MainActivity), FrameLayout.LayoutParams(-1, -1))
+            addView(ScrollView(this@MainActivity).apply { isFillViewport = true; addView(join) }, FrameLayout.LayoutParams(-1, -1))
+        }
 
         // --- chat
         val chat = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(Color.parseColor("#0B3D5C")); setPadding(dp(8), dp(8), dp(6), dp(8))
+            setBackgroundColor(T.header); setPadding(dp(8), dp(8), dp(6), dp(8))
         }
-        backBtn = smallButton("←", "#1E5A80") { switchThread(MeshService.THREAD_ALL) }.apply { visibility = View.GONE }
+        backBtn = smallButton("←", "#1D3560") { switchThread(MeshService.THREAD_ALL) }.apply { visibility = View.GONE }
         header.addView(backBtn, LinearLayout.LayoutParams(dp(40), dp(40)).apply { rightMargin = dp(6) })
         val headerTexts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(6), 0, 0, 0) }
         titleText = TextView(this).apply { textSize = 17f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD; setSingleLine() }
         statusText = TextView(this).apply { textSize = 12f; setTextColor(Color.parseColor("#CFE3F0")); setSingleLine() }
         headerTexts.addView(titleText); headerTexts.addView(statusText)
         header.addView(headerTexts, LinearLayout.LayoutParams(0, -2, 1f))
-        peopleBtn = smallButton("👥", "#1E5A80") { showPeople() }
+        peopleBtn = smallButton("👥", "#1D3560") { showPeople() }
         header.addView(peopleBtn, LinearLayout.LayoutParams(-2, dp(40)).apply { rightMargin = dp(5) })
-        header.addView(smallButton("🗺️", "#1E5A80") { openMap(null) }, LinearLayout.LayoutParams(-2, dp(40)).apply { rightMargin = dp(5) })
-        header.addView(smallButton("⋮", "#1E5A80") { showMenu(it) }, LinearLayout.LayoutParams(dp(36), dp(40)))
+        gamesBtn = smallButton("🎮", "#1D3560") { openGames() }
+        header.addView(gamesBtn, LinearLayout.LayoutParams(-2, dp(40)).apply { rightMargin = dp(5) })
+        header.addView(smallButton("🗺️", "#1D3560") { openMap(null) }, LinearLayout.LayoutParams(-2, dp(40)).apply { rightMargin = dp(5) })
+        header.addView(smallButton("⋮", "#1D3560") { showMenu(it) }, LinearLayout.LayoutParams(dp(36), dp(40)))
         chat.addView(header)
 
         messagesBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(8), dp(8), dp(8), dp(8)) }
@@ -245,7 +284,7 @@ class MainActivity : Activity(), MeshService.Listener {
         }
         fun roundBtn(t: String, onClick: () -> Unit) = Button(this).apply {
             text = t; textSize = 17f; minWidth = 0; minimumWidth = 0; setPadding(0, 0, 0, 0)
-            background = rounded(Color.parseColor("#D0D7DC"), 22); setOnClickListener { onClick() }
+            background = rounded(T.card2, 22); setOnClickListener { onClick() }; pressable()
         }
         bottom.addView(roundBtn("⚡") { showQuick() }, LinearLayout.LayoutParams(dp(44), dp(44)).apply { rightMargin = dp(4) })
         photoBtn = roundBtn("📷") { pickPhoto() }
@@ -254,37 +293,39 @@ class MainActivity : Activity(), MeshService.Listener {
             hint = "Scrivi un messaggio"; maxLines = 4
             imeOptions = EditorInfo.IME_ACTION_SEND
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-            background = rounded(Color.WHITE, 22); setPadding(dp(14), dp(11), dp(14), dp(11))
+            background = rounded(T.card, 22); setPadding(dp(14), dp(11), dp(14), dp(11))
+            setTextColor(T.text); setHintTextColor(T.sub)
             setOnEditorActionListener { _, actionId, _ -> if (actionId == EditorInfo.IME_ACTION_SEND) { sendText(); true } else false }
         }
         bottom.addView(msgInput, LinearLayout.LayoutParams(0, -2, 1f))
         bottom.addView(Button(this).apply {
             text = "➤"; textSize = 18f; setTextColor(Color.WHITE); minWidth = 0; minimumWidth = 0
-            background = rounded(Color.parseColor("#128C7E"), 24); setOnClickListener { sendText() }
+            background = rounded(T.accent, 24); setTextColor(Color.BLACK); setOnClickListener { sendText() }; pressable()
         }, LinearLayout.LayoutParams(dp(48), dp(48)).apply { leftMargin = dp(6) })
         chat.addView(bottom)
         chatView = chat
 
         // --- mappa
-        val mapCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE; setBackgroundColor(Color.WHITE) }
+        val mapCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE; setBackgroundColor(T.bg) }
         val mapHeader = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(Color.parseColor("#0B3D5C")); setPadding(dp(16), dp(8), dp(8), dp(8))
+            setBackgroundColor(T.header); setPadding(dp(16), dp(8), dp(8), dp(8))
         }
         mapHeader.addView(TextView(this).apply {
             text = "🗺️ Volo (offline)"; textSize = 18f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
         }, LinearLayout.LayoutParams(0, -2, 1f))
-        mapHeader.addView(smallButton("Chiudi", "#1E5A80") { closeMap() }, LinearLayout.LayoutParams(-2, dp(40)))
+        mapHeader.addView(smallButton("Chiudi", "#1D3560") { closeMap() }, LinearLayout.LayoutParams(-2, dp(40)))
         mapCol.addView(mapHeader)
 
         val destRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(10), dp(8), dp(10), dp(8))
-            setBackgroundColor(Color.parseColor("#E8F1F7"))
+            setBackgroundColor(T.bg2)
         }
         destInput = EditText(this).apply {
             hint = "Destinazione: codice o città (es. BLQ, Atene)"; setSingleLine(); textSize = 14f
             imeOptions = EditorInfo.IME_ACTION_DONE
-            background = rounded(Color.WHITE, 10); setPadding(dp(12), dp(8), dp(12), dp(8))
+            background = rounded(T.card, 10); setPadding(dp(12), dp(8), dp(12), dp(8))
+            setTextColor(T.text); setHintTextColor(T.sub)
             setOnEditorActionListener { _, a, _ -> if (a == EditorInfo.IME_ACTION_DONE) { applyDestination(); true } else false }
         }
         destRow.addView(destInput, LinearLayout.LayoutParams(0, -2, 1f))
@@ -297,8 +338,8 @@ class MainActivity : Activity(), MeshService.Listener {
         mapFrame.addView(bigMap, FrameLayout.LayoutParams(-1, -1))
         val mapButtons = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         fun mapBtn(t: String, action: () -> Unit) = Button(this).apply {
-            text = t; textSize = 20f; setTextColor(Color.parseColor("#0B3D5C")); minWidth = 0; minimumWidth = 0
-            background = rounded(Color.WHITE, 24); setOnClickListener { action() }
+            text = t; textSize = 20f; setTextColor(T.text); minWidth = 0; minimumWidth = 0
+            background = rounded(Color.parseColor("#CC16294A"), 24); setOnClickListener { action() }; pressable()
         }
         mapButtons.addView(mapBtn("+") { bigMap.zoomIn() }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { bottomMargin = dp(8) })
         mapButtons.addView(mapBtn("−") { bigMap.zoomOut() }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { bottomMargin = dp(8) })
@@ -308,19 +349,21 @@ class MainActivity : Activity(), MeshService.Listener {
         })
         mapCol.addView(mapFrame, LinearLayout.LayoutParams(-1, 0, 1f))
 
-        gpsInfo = TextView(this).apply { textSize = 13.5f; setTextColor(Color.parseColor("#222222")); setPadding(dp(14), dp(8), dp(14), dp(4)) }
+        gpsInfo = TextView(this).apply { textSize = 13.5f; setTextColor(T.text); setPadding(dp(14), dp(8), dp(14), dp(4)) }
         mapCol.addView(gpsInfo)
         gpsSettingsBtn = smallButton("Attiva la Posizione", "#F2A900") {
             startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
         }.apply { visibility = View.GONE }
         mapCol.addView(gpsSettingsBtn, LinearLayout.LayoutParams(-1, dp(42)).apply { leftMargin = dp(14); rightMargin = dp(14); bottomMargin = dp(6) })
-        mapCol.addView(smallButton("📍 Condividi la mia posizione in chat", "#128C7E") { shareLocation() },
+        mapCol.addView(smallButton("📍 Condividi la mia posizione in chat", "#1F7A66") { shareLocation() },
             LinearLayout.LayoutParams(-1, dp(46)).apply { leftMargin = dp(14); rightMargin = dp(14); bottomMargin = dp(10); topMargin = dp(4) })
         mapScreen = mapCol
 
         root.addView(joinView, FrameLayout.LayoutParams(-1, -1))
         root.addView(chat, FrameLayout.LayoutParams(-1, -1))
         root.addView(mapCol, FrameLayout.LayoutParams(-1, -1))
+        gameUi = GameUi(this) { updateHeader() }
+        root.addView(gameUi.root, FrameLayout.LayoutParams(-1, -1))
         setContentView(root)
     }
 
@@ -343,6 +386,12 @@ class MainActivity : Activity(), MeshService.Listener {
         val otherUnread = s.unread.filterKeys { it != thread }.values.sum()
         peopleBtn.text = if (otherUnread > 0) "👥 ${s.people.size} 🔴$otherUnread" else "👥 ${s.people.size}"
         backBtn.visibility = if (thread == MeshService.THREAD_ALL) View.GONE else View.VISIBLE
+        val gm = s.games
+        val gameAlert = (gm.group?.let { it.phase == "question" || it.phase == "wait" } ?: false) ||
+                gm.duels.values.any { it.state == "incoming" || it.myTurn }
+        gamesBtn.text = if (gameAlert) "🎮🔴" else "🎮"
+        if (gameAlert && gamesBtn.tag != true) gamesBtn.pulse()
+        gamesBtn.tag = gameAlert
         photoBtn.alpha = if (thread == MeshService.THREAD_ALL) 1f else 0.4f
     }
 
@@ -357,11 +406,11 @@ class MainActivity : Activity(), MeshService.Listener {
         scrollDown()
     }
 
-    private fun renderItem(item: ChatItem, scrollAfter: Boolean = true) {
+    private fun renderItem(item: ChatItem, scrollAfter: Boolean = true, animate: Boolean = false) {
         when (item.kind) {
             "system" -> renderSystem(item.text)
             "text" -> bubbleShell(item) { b ->
-                b.addView(TextView(this).apply { text = item.text; textSize = 16f; setTextColor(Color.parseColor("#111111")) })
+                b.addView(TextView(this).apply { text = item.text; textSize = 16f; setTextColor(T.text) })
             }
             "photo" -> bubbleShell(item) { b ->
                 val bmp = loadThumb(item.photo)
@@ -384,9 +433,13 @@ class MainActivity : Activity(), MeshService.Listener {
                 b.addView(thumb, LinearLayout.LayoutParams(dp(230), dp(140)))
                 b.addView(TextView(this).apply {
                     text = "📍 " + describePlace(item.lat, item.lon) + "\n" + formatAltSpeed(item.alt, item.spd)
-                    textSize = 13f; setTextColor(Color.parseColor("#111111")); setPadding(0, dp(4), 0, 0)
+                    textSize = 13f; setTextColor(T.text); setPadding(0, dp(4), 0, 0)
                 }, LinearLayout.LayoutParams(dp(230), -2))
             }
+        }
+        if (animate && messagesBox.childCount > 0) {
+            val v = messagesBox.getChildAt(messagesBox.childCount - 1)
+            v.popIn(0, (if (item.mine) 40f else -40f) * resources.displayMetrics.density * (if (item.kind == "system") 0f else 1f))
         }
         if (scrollAfter) scrollDown()
     }
@@ -395,7 +448,7 @@ class MainActivity : Activity(), MeshService.Listener {
         val row = LinearLayout(this).apply { gravity = if (item.mine) Gravity.END else Gravity.START; setPadding(0, dp(3), 0, dp(3)) }
         val bubble = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = rounded(if (item.mine) Color.parseColor("#DCF8C6") else Color.WHITE, 12)
+            background = rounded(if (item.mine) T.mine else T.other, 14)
             setPadding(dp(10), dp(8), dp(10), dp(6))
         }
         if (!item.mine && item.thread == MeshService.THREAD_ALL) bubble.addView(TextView(this).apply {
@@ -405,15 +458,15 @@ class MainActivity : Activity(), MeshService.Listener {
         content(bubble)
         val meta = timeFmt.format(Date(item.ts)) + (if (item.hops > 0) " · via ${item.hops} telefoni" else "") +
                 (if (item.thread != MeshService.THREAD_ALL) " · 🔒" else "")
-        bubble.addView(TextView(this).apply { text = meta; textSize = 11f; setTextColor(Color.GRAY); gravity = Gravity.END }, LinearLayout.LayoutParams(-1, -2))
+        bubble.addView(TextView(this).apply { text = meta; textSize = 11f; setTextColor(T.sub); gravity = Gravity.END }, LinearLayout.LayoutParams(-1, -2))
         row.addView(bubble, LinearLayout.LayoutParams(-2, -2).apply { if (item.mine) leftMargin = dp(48) else rightMargin = dp(48) })
         messagesBox.addView(row)
     }
 
     private fun renderSystem(text: String) {
         messagesBox.addView(TextView(this).apply {
-            this.text = text; textSize = 12f; setTextColor(Color.parseColor("#555555")); gravity = Gravity.CENTER
-            background = rounded(Color.parseColor("#FFF5C4"), 10); setPadding(dp(10), dp(6), dp(10), dp(6))
+            this.text = text; textSize = 12f; setTextColor(Color.parseColor("#BFD2E6")); gravity = Gravity.CENTER
+            background = rounded(Color.parseColor("#1A2B44"), 10); setPadding(dp(10), dp(6), dp(10), dp(6))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6); bottomMargin = dp(6); leftMargin = dp(24); rightMargin = dp(24) })
     }
 
@@ -455,7 +508,7 @@ class MainActivity : Activity(), MeshService.Listener {
     private fun showChat() {
         joinView.visibility = View.GONE
         mapScreen.visibility = View.GONE
-        chatView.visibility = View.VISIBLE
+        if (chatView.visibility != View.VISIBLE) chatView.fadeIn()
         svc?.let { it.listener = this; it.uiVisible = true }
         switchThread(thread)
     }
@@ -493,12 +546,12 @@ class MainActivity : Activity(), MeshService.Listener {
         fun row(title: String, sub: String, badge: Int, onClick: (() -> Unit)?) {
             box.addView(LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(10))
-                background = rounded(Color.parseColor("#F1F4F6"), 10)
+                background = rounded(T.card, 10)
                 addView(TextView(this@MainActivity).apply {
-                    text = title + if (badge > 0) "   🔴 $badge" else ""; textSize = 16f; setTextColor(Color.parseColor("#111111"))
+                    text = title + if (badge > 0) "   🔴 $badge" else ""; textSize = 16f; setTextColor(T.text)
                     typeface = Typeface.DEFAULT_BOLD
                 })
-                addView(TextView(this@MainActivity).apply { text = sub; textSize = 12f; setTextColor(Color.GRAY) })
+                addView(TextView(this@MainActivity).apply { text = sub; textSize = 12f; setTextColor(T.sub) })
                 if (onClick != null) setOnClickListener { dialog.dismiss(); onClick() }
             }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
         }
@@ -555,7 +608,8 @@ class MainActivity : Activity(), MeshService.Listener {
         thread = MeshService.THREAD_ALL
         mapScreen.visibility = View.GONE
         chatView.visibility = View.GONE
-        joinView.visibility = View.VISIBLE
+        gameUi.root.visibility = View.GONE
+        joinView.fadeIn()
     }
 
     private fun requiredPerms(): List<String> {
@@ -753,7 +807,7 @@ class MainActivity : Activity(), MeshService.Listener {
         s.startGps()
         destInput.setText(s.destination?.iata ?: "")
         chatView.visibility = View.GONE
-        mapScreen.visibility = View.VISIBLE
+        mapScreen.fadeIn()
         refreshMapLayers()
         val l = s.myLoc
         when {
@@ -766,7 +820,7 @@ class MainActivity : Activity(), MeshService.Listener {
 
     private fun closeMap() {
         mapScreen.visibility = View.GONE
-        chatView.visibility = View.VISIBLE
+        chatView.fadeIn()
         renderThread()
     }
 

@@ -110,6 +110,8 @@ class MeshService : Service() {
     var destination: Airports.Airport? = null
         private set
 
+    val games = Games(this)
+
     lateinit var store: Store
 
         private set
@@ -243,12 +245,34 @@ class MeshService : Service() {
 
     // ---------------------------------------------------------------- notifiche
 
-    private fun openAppIntent(thread: String): PendingIntent {
+    private fun openAppIntent(thread: String, games: Boolean = false): PendingIntent {
         val i = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
             putExtra("thread", thread)
+            if (games) putExtra("games", true)
         }
-        return PendingIntent.getActivity(this, thread.hashCode(), i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        return PendingIntent.getActivity(this, if (games) 777 else thread.hashCode(), i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    }
+
+    fun notifyGame(title: String, text: String) {
+        if (uiVisible) return
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        val n = builder(CH_MSG)
+            .setSmallIcon(android.R.drawable.sym_action_chat)
+            .setContentTitle(title).setContentText(text)
+            .setAutoCancel(true)
+            .setContentIntent(openAppIntent(THREAD_ALL, games = true))
+            .build()
+        getSystemService(NotificationManager::class.java).notify(777, n)
+    }
+
+    fun sendGame(body: JSONObject) {
+        if (!running) return
+        val m = makeMsg("game")
+        val keys = body.keys()
+        while (keys.hasNext()) { val k = keys.next(); m.put(k, body.get(k)) }
+        send(m)
     }
 
     @Suppress("DEPRECATION")
@@ -445,6 +469,7 @@ class MeshService : Service() {
                 if (text != null) addItem(ChatItem(id, "text", sender, sender, sNick, sSeat, text, ts, hops, false))
             }
             "photo" -> receivePhotoChunk(m, sender, sNick, sSeat, ts, hops)
+            "game" -> games.onMessage(m, sender, sNick, sSeat)
             "loc" -> {
                 val lat = m.optDouble("lat"); val lon = m.optDouble("lon")
                 if (!lat.isNaN() && !lon.isNaN())
@@ -454,7 +479,7 @@ class MeshService : Service() {
         }
 
         // i messaggi privati per me non vanno inoltrati oltre
-        val forMeOnly = type == "dm" && m.optString("to") == myId
+        val forMeOnly = (type == "dm" || type == "game") && m.optString("to") == myId
         if (ttl - 1 > 0 && !forMeOnly) {
             m.put("ttl", ttl - 1)
             broadcast(m, except = fromEndpoint)

@@ -62,6 +62,6 @@ jobs:
       - name: Pubblica release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.3.${{ github.run_number }}
-          name: Cabina 0.3.${{ github.run_number }}
+          tag_name: v0.4.${{ github.run_number }}
+          name: Cabina 0.4.${{ github.run_number }}
           files: Cabina.apk

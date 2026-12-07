@@ -11,8 +11,8 @@ android {
         applicationId = "com.niko.cabina"
         minSdk = 26
         targetSdk = 34
-        versionCode = 3
-        versionName = "0.3"
+        versionCode = 4
+        versionName = "0.4"
     }
 
     // Firma fissa: il keystore viene creato da GitHub Actions e protetto dalla password

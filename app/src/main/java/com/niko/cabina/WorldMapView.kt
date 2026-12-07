@@ -154,6 +154,13 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
     var track: List<DoubleArray> = emptyList()
     var markers: List<Marker> = emptyList()
     var destination: Marker? = null
+    var showCities = true
+    var onTap: ((Double, Double) -> Unit)? = null
+    /** Linee da disegnare: lat1, lon1, lat2, lon2 (es. distanza tra tentativo e risposta). */
+    var lines: List<DoubleArray> = emptyList()
+    /** Marcatore speciale (es. la città da indovinare). */
+    var target: Marker? = null
+    private val startTime = System.currentTimeMillis()
     var route: List<DoubleArray> = emptyList()
 
     init { load(ctx) }
@@ -165,36 +172,45 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
     }
 
     // --- disegno
-    private val sea = Color.parseColor("#AFD3E8")
-    private val landFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#F4F0E6"); style = Paint.Style.FILL }
+    private val sea = Color.parseColor("#0A1F36")
+    private val landFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#1E3554"); style = Paint.Style.FILL }
     private val landStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#B5AE9C"); style = Paint.Style.STROKE; strokeWidth = 0.8f * density
+        color = Color.parseColor("#3F6290"); style = Paint.Style.STROKE; strokeWidth = 0.8f * density
     }
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#33FFFFFF"); strokeWidth = 1f * density
+        color = Color.parseColor("#14FFFFFF"); strokeWidth = 1f * density
     }
-    private val cityDot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#555555") }
+    private val cityDot = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#FFD27A") }
     private val cityText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#333333"); textSize = 11f * density
+        color = Color.parseColor("#D6E4F5"); textSize = 11f * density
     }
     private val cityHalo = Paint(cityText).apply {
-        color = Color.WHITE; style = Paint.Style.STROKE; strokeWidth = 3f * density
+        color = Color.parseColor("#0A1F36"); style = Paint.Style.STROKE; strokeWidth = 3f * density
     }
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#E53935"); style = Paint.Style.STROKE; strokeWidth = 3f * density
+        color = Color.parseColor("#F2A900"); style = Paint.Style.STROKE; strokeWidth = 3f * density
         strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND
     }
     private val routePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#6A1B9A"); style = Paint.Style.STROKE; strokeWidth = 2.5f * density
+        color = Color.parseColor("#B388FF"); style = Paint.Style.STROKE; strokeWidth = 2.5f * density
         pathEffect = android.graphics.DashPathEffect(floatArrayOf(10 * density, 7 * density), 0f)
     }
-    private val meFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#1E88E5") }
+    private val meFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
+    private val pulsePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#29B6F6") }
+    private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#AAFFFFFF"); style = Paint.Style.STROKE; strokeWidth = 2f * density
+        pathEffect = android.graphics.DashPathEffect(floatArrayOf(6 * density, 5 * density), 0f)
+    }
+    private val planePath = Path()
+    private val planeOutline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#0A1F36"); style = Paint.Style.STROKE; strokeWidth = 3f; strokeJoin = Paint.Join.ROUND
+    }
     private val meRing = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE; style = Paint.Style.STROKE; strokeWidth = 3f * density
     }
     private val markerPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val markerText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.BLACK; textSize = 12f * density; typeface = Typeface.DEFAULT_BOLD
+        color = Color.WHITE; textSize = 12f * density; typeface = Typeface.DEFAULT_BOLD
     }
     private val path = Path()
 
@@ -245,7 +261,7 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
             else -> 0
         }
         val used = ArrayList<RectF>()
-        for (c in cities) {
+        if (showCities) for (c in cities) {
             if (c.pop < minPop && !(c.capital && scale >= 5 * density)) continue
             val x = sx(c.lon); val y = sy(mercY(c.lat))
             if (x < -50 || x > w + 50 || y < -20 || y > h + 20) continue
@@ -288,6 +304,8 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
             canvas.drawText(d.label, x + 10 * density, y + 4 * density, markerText)
         }
 
+        for (l in lines) canvas.drawLine(sx(l[1]), sy(mercY(l[0])), sx(l[3]), sy(mercY(l[2])), linePaint)
+
         // Altri passeggeri / posizioni condivise
         for (m in markers) {
             val x = sx(m.lon); val y = sy(mercY(m.lat))
@@ -300,26 +318,36 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
             }
         }
 
-        // Io
+        // Bersaglio (es. città da indovinare): stella dorata pulsante
+        target?.let { tg ->
+            val x = sx(tg.lon); val y = sy(mercY(tg.lat))
+            val t = ((System.currentTimeMillis() - startTime) % 1500) / 1500f
+            pulsePaint.color = tg.color; pulsePaint.alpha = ((1 - t) * 160).toInt()
+            canvas.drawCircle(x, y, (8 + 26 * t) * density, pulsePaint)
+            markerPaint.color = tg.color
+            canvas.drawCircle(x, y, 9 * density, meRing); canvas.drawCircle(x, y, 9 * density, markerPaint)
+            if (tg.label.isNotEmpty()) {
+                canvas.drawText(tg.label, x + 12 * density, y + 4 * density, cityHalo)
+                canvas.drawText(tg.label, x + 12 * density, y + 4 * density, markerText)
+            }
+            postInvalidateOnAnimation()
+        }
+
+        // Io: aereo con onda pulsante
         me?.let { pos ->
             val x = sx(pos[1]); val y = sy(mercY(pos[0]))
+            val t = ((System.currentTimeMillis() - startTime) % 2000) / 2000f
+            pulsePaint.color = Color.parseColor("#29B6F6"); pulsePaint.alpha = ((1 - t) * 120).toInt()
+            canvas.drawCircle(x, y, (10 + 30 * t) * density, pulsePaint)
             val bearing = pos[2]
-            if (!bearing.isNaN()) {
-                canvas.save()
-                canvas.rotate(bearing.toFloat(), x, y)
-                path.reset()
-                path.moveTo(x, y - 20 * density)
-                path.lineTo(x - 9 * density, y + 6 * density)
-                path.lineTo(x, y + 1 * density)
-                path.lineTo(x + 9 * density, y + 6 * density)
-                path.close()
-                canvas.drawPath(path, meRing)
-                canvas.drawPath(path, meFill)
-                canvas.restore()
-            } else {
-                canvas.drawCircle(x, y, 9 * density, meRing)
-                canvas.drawCircle(x, y, 9 * density, meFill)
-            }
+            canvas.save()
+            canvas.translate(x, y)
+            canvas.rotate(if (bearing.isNaN()) -90f else bearing.toFloat() - 90f)
+            canvas.scale(density * 1.1f, density * 1.1f)
+            SkyView.drawPlane(canvas, planePath, planeOutline)
+            SkyView.drawPlane(canvas, planePath, meFill)
+            canvas.restore()
+            if (interactive) postInvalidateOnAnimation()
         }
     }
 
@@ -340,6 +368,14 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
             invalidate(); return true
         }
         override fun onDoubleTap(e: MotionEvent): Boolean { zoomAt(2f, e.x, e.y); return true }
+        override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
+            val cb = onTap ?: return false
+            var lon = cX + (e.x - width / 2) / scale
+            val lat = latFromMerc(cY - (e.y - height / 2) / scale)
+            while (lon > 180) lon -= 360
+            while (lon < -180) lon += 360
+            cb(lat, lon); return true
+        }
     })
 
     private fun zoomAt(factor: Float, fx: Float, fy: Float) {

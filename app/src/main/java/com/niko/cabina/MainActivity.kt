@@ -68,6 +68,7 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
     private val handler = Handler(Looper.getMainLooper())
     private val svc get() = MeshService.instance
     private var thread = MeshService.THREAD_ALL
+    private var lastRenderedTs = 0L
 
     private lateinit var joinView: View
     private lateinit var chatView: View
@@ -157,7 +158,13 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
 
     override fun onItem(item: ChatItem) {
         if (chatView.visibility == View.VISIBLE && item.thread == thread) {
-            renderItem(item, animate = true); svc?.markRead(thread)
+            // un messaggio recuperato più vecchio va messo al suo posto: ridisegno tutto
+            if (item.kind != "system" && item.ts < lastRenderedTs - 30_000) renderThread()
+            else {
+                renderItem(item, animate = true)
+                if (item.kind != "system") lastRenderedTs = maxOf(lastRenderedTs, item.ts)
+            }
+            svc?.markRead(thread)
         }
         if (item.kind == "loc") refreshMapLayers()
         updateHeader()
@@ -246,7 +253,7 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
             pressable()
         }, LinearLayout.LayoutParams(-1, dp(54)))
         join.addView(TextView(this).apply {
-            text = L.t("Tutti devono usare lo stesso codice.\nPiù persone ci sono, più lontano arrivano i messaggi.") + "\n\nv0.5 · © 2026 nikorma — Orma Studio"
+            text = L.t("Tutti devono usare lo stesso codice.\nPiù persone ci sono, più lontano arrivano i messaggi.") + "\n\nv0.6 · © 2026 nikorma — Orma Studio"
             textSize = 13f; setTextColor(Color.parseColor("#9FC2D8")); gravity = Gravity.CENTER
             setPadding(0, dp(24), 0, 0)
         })
@@ -408,7 +415,9 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
     private fun renderThread() {
         val s = svc ?: return
         messagesBox.removeAllViews()
-        s.items.filter { it.thread == thread }.takeLast(300).forEach { renderItem(it, scrollAfter = false) }
+        val list = s.items.filter { it.thread == thread }.sortedBy { it.ts }.takeLast(300)
+        list.forEach { renderItem(it, scrollAfter = false) }
+        lastRenderedTs = list.lastOrNull()?.ts ?: 0L
         if (thread != MeshService.THREAD_ALL && messagesBox.childCount == 0)
             renderItem(ChatItem("x", "system", thread, "", "", "", L.t("Messaggi privati cifrati: li può leggere solo questa persona, anche se passano dai telefoni degli altri."), System.currentTimeMillis(), 0, true), false)
         scrollDown()
@@ -523,7 +532,8 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         })
         content(bubble)
         val meta = timeFmt.format(Date(item.ts)) + (if (item.hops > 0) " · " + L.t("via {0} telefoni", item.hops) else "") +
-                (if (item.thread != MeshService.THREAD_ALL) " · 🔒" else "")
+                (if (item.thread != MeshService.THREAD_ALL) " · 🔒" else "") +
+                (if (item.mine) when (item.status) { "pending" -> "  ⏳"; "sent" -> "  ✓"; "delivered" -> "  ✓✓"; else -> "" } else "")
         bubble.addView(TextView(this).apply { text = meta; textSize = 11f; setTextColor(T.sub); gravity = Gravity.END }, LinearLayout.LayoutParams(-1, -2))
         row.addView(bubble, LinearLayout.LayoutParams(-2, -2).apply { if (item.mine) leftMargin = dp(48) else rightMargin = dp(48) })
         messagesBox.addView(row)

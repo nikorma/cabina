@@ -134,6 +134,14 @@ class MeshService : Service() {
     }
     private val photoBufs = LinkedHashMap<String, PhotoBuf>()
 
+    // ---- sincronizzazione: copia dei messaggi da ripassare a chi se li è persi
+    private val archive = LinkedHashMap<String, String>()      // id -> messaggio originale (JSON)
+    private val archiveTs = HashMap<String, Long>()
+    private val pendingIds = LinkedHashSet<String>()            // miei messaggi non ancora partiti
+    private val knownKeys = HashMap<String, String>()           // chiavi pubbliche viste (anche di chi è uscito)
+    private var recovered = 0
+    private val syncTypes = setOf("msg", "dm", "loc", "photo")
+
     // ---------------------------------------------------------------- ciclo di vita
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -216,6 +224,14 @@ class MeshService : Service() {
         destination = getSharedPreferences("cabina", MODE_PRIVATE).getString("dest_$room", null)?.let { Airports.byIata(it) }
         people.clear(); unread.clear(); connected.clear(); pending.clear(); found.clear(); photoBufs.clear()
         items.forEach { seen += it.id }
+        archive.clear(); archiveTs.clear(); pendingIds.clear(); knownKeys.clear(); recovered = 0
+        for (line in store.loadRaw()) {
+            try {
+                val j = JSONObject(line); val id = j.getString("id")
+                archive[id] = line; archiveTs[id] = j.optLong("ts"); seen += id
+            } catch (_: Exception) { }
+        }
+        items.filter { it.mine && it.status == "pending" }.forEach { pendingIds += it.id }
         getSharedPreferences("cabina", MODE_PRIVATE).edit().putBoolean("active", true).apply()
 
         wakeLock = (getSystemService(POWER_SERVICE) as PowerManager)
@@ -318,13 +334,13 @@ class MeshService : Service() {
 
     // ---------------------------------------------------------------- elementi della chat
 
-    private fun addItem(item: ChatItem, persist: Boolean = true) {
+    private fun addItem(item: ChatItem, persist: Boolean = true, quiet: Boolean = false) {
         items += item
         if (items.size > 3000) items.removeAt(0)
         if (persist) store.append(item)
         if (!item.mine && item.kind != "system") {
             if (!uiVisible || item.thread != viewingThread) unread[item.thread] = (unread[item.thread] ?: 0) + 1
-            notifyMessage(item)
+            if (quiet) noteRecovered() else notifyMessage(item)
         }
         listener?.onItem(item)
     }
@@ -395,7 +411,9 @@ class MeshService : Service() {
         }
         override fun onConnectionResult(endpointId: String, result: ConnectionResolution) {
             pending -= endpointId
-            if (result.status.statusCode == ConnectionsStatusCodes.STATUS_OK) { connected += endpointId; sendPresence() }
+            if (result.status.statusCode == ConnectionsStatusCodes.STATUS_OK) {
+                connected += endpointId; sendPresence(); sendHave(endpointId)
+            }
             updateStatus()
         }
         override fun onDisconnected(endpointId: String) { connected -= endpointId; updateStatus() }
@@ -404,7 +422,10 @@ class MeshService : Service() {
     private val payloadCb = object : PayloadCallback() {
         override fun onPayloadReceived(endpointId: String, payload: Payload) {
             val bytes = payload.asBytes() ?: return
-            try { handle(JSONObject(String(bytes, Charsets.UTF_8)), endpointId) } catch (_: Exception) { }
+            try {
+                val m = JSONObject(String(bytes, Charsets.UTF_8))
+                if (m.optString("type") == "sync_have") onHave(m, endpointId) else handle(m, endpointId)
+            } catch (_: Exception) { }
         }
         override fun onPayloadTransferUpdate(endpointId: String, update: PayloadTransferUpdate) {}
     }
@@ -423,9 +444,84 @@ class MeshService : Service() {
     }
 
     private fun send(m: JSONObject): Boolean {
-        markSeen(m.getString("id"))
+        val id = m.getString("id")
+        markSeen(id)
+        archiveMsg(m)
         broadcast(m, null)
+        if (connected.isEmpty() && m.optString("type") in syncTypes) pendingIds += id
         return connected.isNotEmpty()
+    }
+
+    // ---------------------------------------------------------------- sincronizzazione
+
+    private fun archiveMsg(m: JSONObject) {
+        val type = m.optString("type")
+        if (type !in syncTypes) return
+        val id = m.optString("id")
+        if (id.isEmpty() || archive.containsKey(id)) return
+        val copy = JSONObject(m.toString()).apply { remove("sync") }
+        val raw = copy.toString()
+        archive[id] = raw; archiveTs[id] = copy.optLong("ts", System.currentTimeMillis())
+        if (::store.isInitialized) store.appendRaw(raw)
+        while (archive.size > 600) { val k = archive.keys.first(); archive.remove(k); archiveTs.remove(k) }
+    }
+
+    /** Appena collegati: dico al vicino quali messaggi ho, così mi manda quelli che mi mancano. */
+    private fun sendHave(endpointId: String) {
+        val ids = archive.keys.toList().takeLast(600).joinToString(",")
+        val m = JSONObject().apply { put("type", "sync_have"); put("room", room); put("ids", ids) }
+        client.sendPayload(endpointId, Payload.fromBytes(m.toString().toByteArray(Charsets.UTF_8)))
+        // i miei messaggi in coda partono adesso
+        if (pendingIds.isNotEmpty()) handler.postDelayed({ flushPending() }, 1500)
+    }
+
+    private fun onHave(m: JSONObject, endpointId: String) {
+        if (!running || m.optString("room") != room) return
+        val theirs = m.optString("ids").split(",").toHashSet()
+        val photoLimit = System.currentTimeMillis() - 3 * 3600_000L
+        val missing = archive.entries.filter { (id, raw) ->
+            id !in theirs && (!raw.contains("\"type\":\"photo\"") || (archiveTs[id] ?: 0) > photoLimit)
+        }.map { it.key to it.value }
+        missing.forEachIndexed { i, (id, raw) ->
+            handler.postDelayed({
+                if (!running || endpointId !in connected) return@postDelayed
+                val out = JSONObject(raw).apply { put("ttl", 3); put("sync", 1) }
+                client.sendPayload(endpointId, Payload.fromBytes(out.toString().toByteArray(Charsets.UTF_8)))
+                markSent(id)
+            }, 60L * i)
+        }
+    }
+
+    private fun flushPending() {
+        if (connected.isEmpty()) return
+        for (id in pendingIds.toList()) {
+            archive[id]?.let { broadcast(JSONObject(it), null) }
+            markSent(id)        // anche le foto (i loro pezzi sono partiti qui sopra)
+        }
+    }
+
+    private fun markSent(id: String) {
+        if (!pendingIds.remove(id)) return
+        setStatus(id, "sent")
+    }
+
+    private fun setStatus(id: String, st: String) {
+        val item = items.lastOrNull { it.id == id } ?: return
+        if (item.status == st || (item.status == "delivered" && st == "sent")) return
+        item.status = st
+        store.appendStatus(id, st)
+        listener?.onItemUpdated(item)
+    }
+
+    private val recoveredNote = Runnable {
+        if (recovered > 0) system(L.t("🔄 Recuperati {0} messaggi persi", recovered))
+        recovered = 0
+    }
+
+    private fun noteRecovered() {
+        recovered++
+        handler.removeCallbacks(recoveredNote)
+        handler.postDelayed(recoveredNote, 2500)
     }
 
     private fun broadcast(m: JSONObject, except: String?) {
@@ -452,10 +548,15 @@ class MeshService : Service() {
         val ttl = m.optInt("ttl", 0)
         val hops = MAX_TTL - ttl
         val ts = m.optLong("ts", System.currentTimeMillis())
+        val quiet = m.optInt("sync", 0) == 1 || System.currentTimeMillis() - ts > 10 * 60_000L
+        archiveMsg(m)
 
         if (sender != myId && sender.isNotEmpty()) {
-            val p = people[sender]
             val pk = m.optString("pk", "")
+            if (pk.isNotEmpty()) knownKeys[sender] = pk
+            // i messaggi recuperati non aggiornano lo stato "in rete" delle persone
+            if (m.optInt("sync", 0) != 1) {
+            val p = people[sender]
             if (p == null) {
                 people[sender] = Person(sNick, sSeat, System.currentTimeMillis(), pk, hops)
                 if (type == "presence") system(L.t("{0} è nella rete", sNick + if (sSeat.isNotEmpty()) " ($sSeat)" else ""))
@@ -463,32 +564,36 @@ class MeshService : Service() {
                 p.nick = sNick; p.seat = sSeat; p.lastSeen = System.currentTimeMillis(); p.hops = hops
                 if (pk.isNotEmpty()) p.pk = pk
             }
+            }
         }
 
         when (type) {
             "msg" -> {
                 val item = ChatItem(id, "text", THREAD_ALL, sender, sNick, sSeat, m.optString("text"), ts, hops, false)
-                addItem(item); autoTranslate(item, m.optString("lang"))
+                addItem(item, quiet = quiet); autoTranslate(item, m.optString("lang"))
             }
             "dm" -> if (m.optString("to") == myId) {
                 val text = Crypto.decrypt(m.optString("pk"), m.optString("iv"), m.optString("ct"))
                 if (text != null) {
                     val item = ChatItem(id, "text", sender, sender, sNick, sSeat, text, ts, hops, false)
-                    addItem(item); autoTranslate(item, m.optString("lang"))
+                    addItem(item, quiet = quiet); autoTranslate(item, m.optString("lang"))
                 }
+                // conferma di consegna (✓✓) a chi l'ha scritto
+                send(makeMsg("ack").apply { put("to", sender); put("ref", id) })
             }
-            "photo" -> receivePhotoChunk(m, sender, sNick, sSeat, ts, hops)
+            "ack" -> if (m.optString("to") == myId) setStatus(m.optString("ref"), "delivered")
+            "photo" -> receivePhotoChunk(m, sender, sNick, sSeat, ts, hops, quiet)
             "game" -> games.onMessage(m, sender, sNick, sSeat)
             "loc" -> {
                 val lat = m.optDouble("lat"); val lon = m.optDouble("lon")
                 if (!lat.isNaN() && !lon.isNaN())
                     addItem(ChatItem(id, "loc", THREAD_ALL, sender, sNick, sSeat, "", ts, hops, false,
-                        lat, lon, m.optDouble("alt"), m.optDouble("spd")))
+                        lat, lon, m.optDouble("alt"), m.optDouble("spd")), quiet = quiet)
             }
         }
 
         // i messaggi privati per me non vanno inoltrati oltre
-        val forMeOnly = (type == "dm" || type == "game") && m.optString("to") == myId
+        val forMeOnly = (type == "dm" || type == "game" || type == "ack") && m.optString("to") == myId
         if (ttl - 1 > 0 && !forMeOnly) {
             m.put("ttl", ttl - 1)
             broadcast(m, except = fromEndpoint)
@@ -518,18 +623,21 @@ class MeshService : Service() {
         if (!running || text.isBlank()) return
         if (thread == THREAD_ALL) {
             val m = makeMsg("msg").apply { put("text", text) }
-            addItem(ChatItem(m.getString("id"), "text", THREAD_ALL, myId, nick, seat, text, m.getLong("ts"), 0, true))
-            if (!send(m)) system(L.t("Nessuno collegato: il messaggio non è arrivato a nessuno."))
+            val item = ChatItem(m.getString("id"), "text", THREAD_ALL, myId, nick, seat, text, m.getLong("ts"), 0, true,
+                status = if (connected.isEmpty()) "pending" else "sent")
+            addItem(item)
+            if (!send(m)) system(L.t("⏳ Nessuno collegato: il messaggio partirà appena qualcuno è vicino."))
         } else {
-            val peer = people[thread]
-            if (peer == null || peer.pk.isEmpty()) {
+            val pk = people[thread]?.pk?.ifEmpty { null } ?: knownKeys[thread]
+            if (pk == null) {
                 system(L.t("Questa persona non è raggiungibile adesso (o non ho ancora la sua chiave). Riprova tra qualche secondo."))
                 return
             }
-            val (iv, ct) = Crypto.encrypt(peer.pk, text)
+            val (iv, ct) = Crypto.encrypt(pk, text)
             val m = makeMsg("dm").apply { put("to", thread); put("iv", iv); put("ct", ct); put("pk", Crypto.publicKey()) }
-            addItem(ChatItem(m.getString("id"), "text", thread, myId, nick, seat, text, m.getLong("ts"), 0, true))
-            if (!send(m)) system(L.t("Nessuno collegato: il messaggio non è arrivato."))
+            addItem(ChatItem(m.getString("id"), "text", thread, myId, nick, seat, text, m.getLong("ts"), 0, true,
+                status = if (connected.isEmpty()) "pending" else "sent"))
+            if (!send(m)) system(L.t("⏳ Nessuno collegato: il messaggio partirà appena qualcuno è vicino."))
         }
     }
 
@@ -538,8 +646,10 @@ class MeshService : Service() {
         val pid = newId()
         val name = store.savePhoto("$pid.jpg", jpeg)
         val ts = System.currentTimeMillis()
-        addItem(ChatItem(pid, "photo", THREAD_ALL, myId, nick, seat, "", ts, 0, true, photo = name))
-        if (connected.isEmpty()) { system(L.t("Nessuno collegato: la foto non è arrivata a nessuno.")); return }
+        val offline = connected.isEmpty()
+        addItem(ChatItem(pid, "photo", THREAD_ALL, myId, nick, seat, "", ts, 0, true, photo = name,
+            status = if (offline) "pending" else "sent"))
+        if (offline) { pendingIds += pid; system(L.t("⏳ Nessuno collegato: la foto partirà appena qualcuno è vicino.")) }
         val n = (jpeg.size + CHUNK_BYTES - 1) / CHUNK_BYTES
         for (i in 0 until n) {
             val part = jpeg.copyOfRange(i * CHUNK_BYTES, minOf(jpeg.size, (i + 1) * CHUNK_BYTES))
@@ -550,7 +660,7 @@ class MeshService : Service() {
         }
     }
 
-    private fun receivePhotoChunk(m: JSONObject, from: String, sNick: String, sSeat: String, ts: Long, hops: Int) {
+    private fun receivePhotoChunk(m: JSONObject, from: String, sNick: String, sSeat: String, ts: Long, hops: Int, quiet: Boolean) {
         val pid = m.optString("pid"); val n = m.optInt("n"); val idx = m.optInt("idx", -1)
         if (pid.isEmpty() || n !in 1..40 || idx !in 0 until n) return
         if (items.any { it.id == pid }) return
@@ -566,7 +676,7 @@ class MeshService : Service() {
             val out = ByteArrayOutputStream()
             buf.parts.forEach { out.write(Base64.decode(it, Base64.NO_WRAP)) }
             val name = store.savePhoto("$pid.jpg", out.toByteArray())
-            addItem(ChatItem(pid, "photo", THREAD_ALL, buf.from, buf.nick, buf.seat, "", buf.ts, buf.hops, false, photo = name))
+            addItem(ChatItem(pid, "photo", THREAD_ALL, buf.from, buf.nick, buf.seat, "", buf.ts, buf.hops, false, photo = name), quiet = quiet)
         } catch (_: Exception) { }
     }
 
@@ -580,8 +690,8 @@ class MeshService : Service() {
             if (!spd.isNaN()) put("spd", spd)
         }
         addItem(ChatItem(m.getString("id"), "loc", THREAD_ALL, myId, nick, seat, "", m.getLong("ts"), 0, true,
-            l.latitude, l.longitude, alt, spd))
-        if (!send(m)) system(L.t("Nessuno collegato: la posizione non è arrivata a nessuno."))
+            l.latitude, l.longitude, alt, spd, status = if (connected.isEmpty()) "pending" else "sent"))
+        if (!send(m)) system(L.t("⏳ Nessuno collegato: la posizione partirà appena qualcuno è vicino."))
         return true
     }
 

@@ -254,6 +254,12 @@ object L {
         "Abbandona" to arrayOf("Leave", "Εγκατάλειψη", "Abandonar", "Abandonner", "Aufgeben"),
         "Continua" to arrayOf("Continue", "Συνέχεια", "Continuar", "Continuer", "Weiterspielen"),
 
+        // ---- sincronizzazione
+        "⏳ Nessuno collegato: il messaggio partirà appena qualcuno è vicino." to arrayOf("⏳ Nobody connected: the message will be sent as soon as someone is nearby.", "⏳ Κανείς συνδεδεμένος: το μήνυμα θα σταλεί μόλις βρεθεί κάποιος κοντά.", "⏳ Nadie conectado: el mensaje se enviará en cuanto haya alguien cerca.", "⏳ Personne n'est connecté : le message partira dès que quelqu'un sera à proximité.", "⏳ Niemand verbunden: Die Nachricht wird gesendet, sobald jemand in der Nähe ist."),
+        "⏳ Nessuno collegato: la foto partirà appena qualcuno è vicino." to arrayOf("⏳ Nobody connected: the photo will be sent as soon as someone is nearby.", "⏳ Κανείς συνδεδεμένος: η φωτογραφία θα σταλεί μόλις βρεθεί κάποιος κοντά.", "⏳ Nadie conectado: la foto se enviará en cuanto haya alguien cerca.", "⏳ Personne n'est connecté : la photo partira dès que quelqu'un sera à proximité.", "⏳ Niemand verbunden: Das Foto wird gesendet, sobald jemand in der Nähe ist."),
+        "⏳ Nessuno collegato: la posizione partirà appena qualcuno è vicino." to arrayOf("⏳ Nobody connected: the location will be sent as soon as someone is nearby.", "⏳ Κανείς συνδεδεμένος: η τοποθεσία θα σταλεί μόλις βρεθεί κάποιος κοντά.", "⏳ Nadie conectado: la ubicación se enviará en cuanto haya alguien cerca.", "⏳ Personne n'est connecté : la position partira dès que quelqu'un sera à proximité.", "⏳ Niemand verbunden: Der Standort wird gesendet, sobald jemand in der Nähe ist."),
+        "🔄 Recuperati {0} messaggi persi" to arrayOf("🔄 Recovered {0} missed messages", "🔄 Ανακτήθηκαν {0} χαμένα μηνύματα", "🔄 Recuperados {0} mensajes perdidos", "🔄 {0} messages manqués récupérés", "🔄 {0} verpasste Nachrichten nachgeladen"),
+
         // ---- lingue e traduzione
         "🌐 Lingua dell'app" to arrayOf("🌐 App language", "🌐 Γλώσσα εφαρμογής", "🌐 Idioma de la app", "🌐 Langue de l'app", "🌐 App-Sprache"),
         "🌐 Traduzione automatica: attiva" to arrayOf("🌐 Auto-translate: on", "🌐 Αυτόματη μετάφραση: ενεργή", "🌐 Traducción automática: activada", "🌐 Traduction automatique : activée", "🌐 Automatische Übersetzung: an"),

@@ -136,7 +136,8 @@ data class ChatItem(
     val spd: Double = Double.NaN,
     val photo: String = "",
     var tr: String = "",           // traduzione (se fatta)
-    var trFrom: String = ""        // lingua originale
+    var trFrom: String = "",       // lingua originale
+    var status: String = ""        // miei messaggi: pending (⏳), sent (✓), delivered (✓✓)
 ) {
     fun toJson(): String = JSONObject().apply {
         put("id", id); put("kind", kind); put("thread", thread); put("from", fromId)
@@ -147,6 +148,7 @@ data class ChatItem(
         if (!spd.isNaN()) put("spd", spd)
         if (photo.isNotEmpty()) put("photo", photo)
         if (tr.isNotEmpty()) { put("tr", tr); put("trFrom", trFrom) }
+        if (status.isNotEmpty()) put("status", status)
     }.toString()
 
     companion object {
@@ -155,7 +157,7 @@ data class ChatItem(
             ChatItem(j.getString("id"), j.getString("kind"), j.optString("thread", "all"), j.optString("from"),
                 j.optString("nick"), j.optString("seat"), j.optString("text"), j.optLong("ts"), j.optInt("hops"),
                 j.optBoolean("mine"), j.optDouble("lat"), j.optDouble("lon"), j.optDouble("alt"), j.optDouble("spd"),
-                j.optString("photo"), j.optString("tr"), j.optString("trFrom"))
+                j.optString("photo"), j.optString("tr"), j.optString("trFrom"), j.optString("status"))
         } catch (_: Exception) { null }
     }
 }
@@ -172,8 +174,11 @@ class Store(ctx: Context, room: String) {
         val out = LinkedHashMap<String, ChatItem>()
         for (line in chat.readLines().takeLast(3000)) {
             val it = ChatItem.fromJson(line) ?: continue
-            if (it.kind == "tr") out[it.id]?.let { o -> o.tr = it.text; o.trFrom = it.trFrom }
-            else out[it.id] = it
+            when (it.kind) {
+                "tr" -> out[it.id]?.let { o -> o.tr = it.text; o.trFrom = it.trFrom }
+                "st" -> out[it.id]?.let { o -> o.status = it.status }
+                else -> out[it.id] = it
+            }
         }
         return out.values.toList().takeLast(1500)
     }
@@ -184,6 +189,23 @@ class Store(ctx: Context, room: String) {
             put("id", id); put("kind", "tr"); put("text", text); put("trFrom", from)
         }.toString() + "\n")
     } catch (_: Exception) { }
+
+    fun appendStatus(id: String, status: String) = try {
+        chat.appendText(JSONObject().apply { put("id", id); put("kind", "st"); put("status", status) }.toString() + "\n")
+    } catch (_: Exception) { }
+
+    private val rawFile = File(dir, "raw.jsonl")
+
+    /** Copie originali dei messaggi, per ripassarle a chi se le è perse. */
+    fun loadRaw(): List<String> {
+        if (!rawFile.exists()) return emptyList()
+        val lines = rawFile.readLines().filter { it.isNotBlank() }
+        val keep = lines.takeLast(600)
+        if (lines.size > 900) try { rawFile.writeText(keep.joinToString("\n", postfix = "\n")) } catch (_: Exception) { }
+        return keep
+    }
+
+    fun appendRaw(raw: String) = try { rawFile.appendText(raw + "\n") } catch (_: Exception) { }
 
     fun append(item: ChatItem) = try { chat.appendText(item.toJson() + "\n") } catch (_: Exception) { }
 

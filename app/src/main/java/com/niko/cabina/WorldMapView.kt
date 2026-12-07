@@ -30,14 +30,15 @@ import kotlin.math.tan
  */
 class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View(ctx) {
 
-    data class City(val name: String, val lat: Double, val lon: Double, val capital: Boolean, val pop: Int)
+    data class City(val name: String, val lat: Double, val lon: Double, val capital: Boolean, val pop: Int, val country: String)
     data class Marker(val lat: Double, val lon: Double, val label: String, val color: Int)
 
     /** Contorno di una terra: coppie (lon, mercY) + riquadro per scartare ciò che è fuori schermo. */
-    private class Ring(val pts: FloatArray, val minX: Float, val maxX: Float, val minY: Float, val maxY: Float)
+    private class Ring(val country: Int, val pts: FloatArray, val minX: Float, val maxX: Float, val minY: Float, val maxY: Float)
 
     companion object {
         private var rings: List<Ring>? = null
+        private var countryNames: List<String> = emptyList()
         var cities: List<City> = emptyList()
             private set
 
@@ -67,13 +68,55 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
             return best?.let { it to bestD }
         }
 
+        /** Nome (in italiano) del paese sotto il punto, o null se sei sopra il mare. */
+        fun countryAt(lat: Double, lon: Double): String? {
+            val all = rings ?: return null
+            val x = lon.toFloat(); val y = mercY(lat).toFloat()
+            for (r in all) {
+                if (x < r.minX || x > r.maxX || y < r.minY || y > r.maxY) continue
+                val p = r.pts; var inside = false
+                var j = p.size - 2; var i = 0
+                while (i < p.size) {
+                    val xi = p[i]; val yi = p[i + 1]; val xj = p[j]; val yj = p[j + 1]
+                    if ((yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside
+                    j = i; i += 2
+                }
+                if (inside) return countryNames.getOrNull(r.country)
+            }
+            return null
+        }
+
+        /** Punti intermedi lungo la rotta più breve (ortodromia). */
+        fun greatCircle(lat1: Double, lon1: Double, lat2: Double, lon2: Double, n: Int = 64): List<DoubleArray> {
+            val p1 = Math.toRadians(lat1); val l1 = Math.toRadians(lon1)
+            val p2 = Math.toRadians(lat2); val l2 = Math.toRadians(lon2)
+            val d = distanceKm(lat1, lon1, lat2, lon2) / 6371.0
+            if (d < 1e-6) return listOf(doubleArrayOf(lat1, lon1), doubleArrayOf(lat2, lon2))
+            return (0..n).map { k ->
+                val f = k.toDouble() / n
+                val a = sin((1 - f) * d) / sin(d); val b = sin(f * d) / sin(d)
+                val x = a * cos(p1) * cos(l1) + b * cos(p2) * cos(l2)
+                val y = a * cos(p1) * sin(l1) + b * cos(p2) * sin(l2)
+                val z = a * sin(p1) + b * sin(p2)
+                doubleArrayOf(Math.toDegrees(kotlin.math.atan2(z, sqrt(x * x + y * y))), Math.toDegrees(kotlin.math.atan2(y, x)))
+            }
+        }
+
         @Synchronized
         fun load(ctx: Context) {
             if (rings != null) return
             val list = ArrayList<Ring>()
+            val names = ArrayList<String>()
             DataInputStream(ctx.assets.open("world.bin").buffered()).use { inp ->
+                val nc = inp.readInt()
+                repeat(nc) {
+                    val len = inp.readUnsignedShort()
+                    val b = ByteArray(len); inp.readFully(b)
+                    names += String(b, Charsets.UTF_8)
+                }
                 val n = inp.readInt()
                 repeat(n) {
+                    val country = inp.readShort().toInt()
                     val count = inp.readInt()
                     val pts = FloatArray(count * 2)
                     var minX = Float.MAX_VALUE; var maxX = -Float.MAX_VALUE
@@ -86,14 +129,15 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
                         minX = min(minX, lon); maxX = max(maxX, lon)
                         minY = min(minY, y); maxY = max(maxY, y)
                     }
-                    list += Ring(pts, minX, maxX, minY, maxY)
+                    list += Ring(country, pts, minX, maxX, minY, maxY)
                 }
             }
             rings = list
+            countryNames = names
             cities = ctx.assets.open("cities.txt").bufferedReader(Charsets.UTF_8).readLines().mapNotNull { line ->
                 val p = line.split("|")
-                if (p.size < 5) null
-                else City(p[0], p[1].toDouble(), p[2].toDouble(), p[3] == "1", p[4].toDoubleOrNull()?.toInt() ?: 0)
+                if (p.size < 6) null
+                else City(p[0], p[1].toDouble(), p[2].toDouble(), p[3] == "1", p[4].toDoubleOrNull()?.toInt() ?: 0, p[5])
             }
         }
     }
@@ -109,6 +153,8 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
     var me: DoubleArray? = null               // lat, lon, rotta (NaN se assente)
     var track: List<DoubleArray> = emptyList()
     var markers: List<Marker> = emptyList()
+    var destination: Marker? = null
+    var route: List<DoubleArray> = emptyList()
 
     init { load(ctx) }
 
@@ -137,6 +183,10 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.parseColor("#E53935"); style = Paint.Style.STROKE; strokeWidth = 3f * density
         strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND
+    }
+    private val routePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#6A1B9A"); style = Paint.Style.STROKE; strokeWidth = 2.5f * density
+        pathEffect = android.graphics.DashPathEffect(floatArrayOf(10 * density, 7 * density), 0f)
     }
     private val meFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#1E88E5") }
     private val meRing = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -216,6 +266,26 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
                 if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
             canvas.drawPath(path, trackPaint)
+        }
+
+        // Rotta verso la destinazione (tratteggiata)
+        if (route.size > 1) {
+            path.reset()
+            var prevLon = Double.NaN
+            route.forEachIndexed { i, t ->
+                val x = sx(t[1]); val y = sy(mercY(t[0]))
+                if (i == 0 || kotlin.math.abs(t[1] - prevLon) > 180) path.moveTo(x, y) else path.lineTo(x, y)
+                prevLon = t[1]
+            }
+            canvas.drawPath(path, routePaint)
+        }
+        destination?.let { d ->
+            val x = sx(d.lon); val y = sy(mercY(d.lat))
+            markerPaint.color = d.color
+            canvas.drawRect(x - 7 * density, y - 7 * density, x + 7 * density, y + 7 * density, meRing)
+            canvas.drawRect(x - 7 * density, y - 7 * density, x + 7 * density, y + 7 * density, markerPaint)
+            canvas.drawText(d.label, x + 10 * density, y + 4 * density, cityHalo)
+            canvas.drawText(d.label, x + 10 * density, y + 4 * density, markerText)
         }
 
         // Altri passeggeri / posizioni condivise

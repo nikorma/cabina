@@ -11,11 +11,31 @@ android {
         applicationId = "com.niko.cabina"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
+    }
+
+    // Firma fissa: il keystore viene creato da GitHub Actions e protetto dalla password
+    // salvata nel segreto CABINA_KEY_PASSWORD. Senza segreto si usa la firma di debug.
+    val ksPass = System.getenv("CABINA_KEY_PASSWORD")
+    val ksFile = rootProject.file("keystore/cabina.p12")
+    val fixedSigning = !ksPass.isNullOrEmpty() && ksFile.exists()
+    signingConfigs {
+        create("fissa") {
+            if (fixedSigning) {
+                storeFile = ksFile
+                storePassword = ksPass
+                keyAlias = "cabina"
+                keyPassword = ksPass
+                storeType = "PKCS12"
+            }
+        }
     }
 
     buildTypes {
+        getByName("debug") {
+            if (fixedSigning) signingConfig = signingConfigs.getByName("fissa")
+        }
         release {
             isMinifyEnabled = false
         }

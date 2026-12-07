@@ -44,7 +44,7 @@ object Airports {
         if (q.isEmpty()) return null
         byIata(q)?.let { return it }
         list.firstOrNull { it.city.equals(q, true) }?.let { return it }
-        WorldMapView.cities.firstOrNull { it.name.equals(q, true) }?.let { c -> nearest(c.lat, c.lon)?.let { return it.first } }
+        WorldMapView.cities.firstOrNull { c -> c.names.any { it.equals(q, true) } }?.let { c -> nearest(c.lat, c.lon)?.let { return it.first } }
         return list.firstOrNull { it.city.contains(q, true) || it.name.contains(q, true) }
     }
 
@@ -134,7 +134,9 @@ data class ChatItem(
     val lon: Double = Double.NaN,
     val alt: Double = Double.NaN,
     val spd: Double = Double.NaN,
-    val photo: String = ""
+    val photo: String = "",
+    var tr: String = "",           // traduzione (se fatta)
+    var trFrom: String = ""        // lingua originale
 ) {
     fun toJson(): String = JSONObject().apply {
         put("id", id); put("kind", kind); put("thread", thread); put("from", fromId)
@@ -144,6 +146,7 @@ data class ChatItem(
         if (!alt.isNaN()) put("alt", alt)
         if (!spd.isNaN()) put("spd", spd)
         if (photo.isNotEmpty()) put("photo", photo)
+        if (tr.isNotEmpty()) { put("tr", tr); put("trFrom", trFrom) }
     }.toString()
 
     companion object {
@@ -152,7 +155,7 @@ data class ChatItem(
             ChatItem(j.getString("id"), j.getString("kind"), j.optString("thread", "all"), j.optString("from"),
                 j.optString("nick"), j.optString("seat"), j.optString("text"), j.optLong("ts"), j.optInt("hops"),
                 j.optBoolean("mine"), j.optDouble("lat"), j.optDouble("lon"), j.optDouble("alt"), j.optDouble("spd"),
-                j.optString("photo"))
+                j.optString("photo"), j.optString("tr"), j.optString("trFrom"))
         } catch (_: Exception) { null }
     }
 }
@@ -164,9 +167,23 @@ class Store(ctx: Context, room: String) {
     private val chat = File(dir, "chat.jsonl")
     private val trackFile = File(dir, "track.txt")
 
-    fun loadItems(): List<ChatItem> =
-        if (!chat.exists()) emptyList()
-        else chat.readLines().takeLast(1500).mapNotNull { ChatItem.fromJson(it) }
+    fun loadItems(): List<ChatItem> {
+        if (!chat.exists()) return emptyList()
+        val out = LinkedHashMap<String, ChatItem>()
+        for (line in chat.readLines().takeLast(3000)) {
+            val it = ChatItem.fromJson(line) ?: continue
+            if (it.kind == "tr") out[it.id]?.let { o -> o.tr = it.text; o.trFrom = it.trFrom }
+            else out[it.id] = it
+        }
+        return out.values.toList().takeLast(1500)
+    }
+
+    /** Salva la traduzione di un messaggio già presente. */
+    fun appendTranslation(id: String, text: String, from: String) = try {
+        chat.appendText(JSONObject().apply {
+            put("id", id); put("kind", "tr"); put("text", text); put("trFrom", from)
+        }.toString() + "\n")
+    } catch (_: Exception) { }
 
     fun append(item: ChatItem) = try { chat.appendText(item.toJson() + "\n") } catch (_: Exception) { }
 

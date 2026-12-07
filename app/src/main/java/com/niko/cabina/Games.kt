@@ -40,8 +40,12 @@ class Games(private val svc: MeshService) {
         var correct = -1
         var myChoice = -1
         // geo
-        var city = ""
-        var country = ""
+        var cityIdx = -1
+        var cityFallback = ""
+        var countryFallback = ""
+        /** Nome della città / del paese nella lingua dell'app. */
+        val city get() = WorldMapView.cities.getOrNull(cityIdx)?.name ?: cityFallback
+        val country get() = WorldMapView.cities.getOrNull(cityIdx)?.country ?: countryFallback
         var trueLat = Double.NaN
         var trueLon = Double.NaN
         var myLat = Double.NaN
@@ -52,7 +56,7 @@ class Games(private val svc: MeshService) {
         fun ranking() = scores.values.sortedByDescending { it.score }
         fun remainingMs() = max(0L, startedAt + durationMs - System.currentTimeMillis())
         // solo conduttore
-        var hostQuiz: List<Triple<String, List<String>, Int>> = emptyList()
+        var hostQuiz: List<QuizData.Picked> = emptyList()
         var hostCities: List<WorldMapView.City> = emptyList()
         val answers = HashMap<String, JSONObject>()
     }
@@ -69,7 +73,7 @@ class Games(private val svc: MeshService) {
         else g.hostCities = WorldMapView.cities.filter { it.pop >= 1_000_000 }.shuffled().take(total)
         group = g
         send(JSONObject().apply { put("g", kind); put("act", "start"); put("gid", g.id); put("total", total) })
-        svc.system((if (kind == "quiz") "🎯 Hai avviato il Quiz di cabina" else "🌍 Hai avviato Indovina la città") + ". Si parte tra 5 secondi!")
+        svc.system(L.t("{0}: si parte tra 5 secondi!", L.t(if (kind == "quiz") "🎯 Quiz di cabina" else "🌍 Indovina la città")))
         changed()
         handler.postDelayed({ hostNext(g) }, 5000)
     }
@@ -82,10 +86,12 @@ class Games(private val svc: MeshService) {
         val m = JSONObject().apply { put("g", g.kind); put("act", "q"); put("gid", g.id); put("idx", g.idx); put("total", g.total) }
         if (g.kind == "quiz") {
             val q = g.hostQuiz[g.idx]
-            m.put("dur", 15_000); m.put("text", q.first); m.put("opts", JSONArray(q.second))
+            m.put("dur", 15_000)
+            m.put("text", q.textIt); m.put("opts", JSONArray(q.optsIt))
+            m.put("text_en", q.textEn); m.put("opts_en", JSONArray(q.optsEn))
         } else {
             val c = g.hostCities[g.idx]
-            m.put("dur", 25_000); m.put("city", c.name)
+            m.put("dur", 25_000); m.put("ci", WorldMapView.cities.indexOf(c)); m.put("city", c.name)
         }
         send(m)
         applyQuestion(g, m)
@@ -99,7 +105,7 @@ class Games(private val svc: MeshService) {
         myAnswerJson(g)?.let { g.answers[svc.myId] = it.apply { put("nick", svc.nick); put("seat", svc.seat) } }
         for (p in g.scores.values) p.last = 0
         if (g.kind == "quiz") {
-            val right = g.hostQuiz[g.idx].third
+            val right = g.hostQuiz[g.idx].correct
             m.put("correct", right)
             for ((id, a) in g.answers) {
                 val p = g.scores.getOrPut(id) { Player(id, a.optString("nick"), a.optString("seat")) }
@@ -158,11 +164,13 @@ class Games(private val svc: MeshService) {
         g.startedAt = System.currentTimeMillis()
         g.myChoice = -1; g.correct = -1
         g.myLat = Double.NaN; g.myLon = Double.NaN; g.guesses = emptyList()
-        g.trueLat = Double.NaN; g.trueLon = Double.NaN; g.country = ""
+        g.trueLat = Double.NaN; g.trueLon = Double.NaN; g.countryFallback = ""
         if (g.kind == "quiz") {
-            g.question = m.optString("text")
-            val o = m.optJSONArray("opts"); g.options = (0 until (o?.length() ?: 0)).map { o!!.getString(it) }
-        } else g.city = m.optString("city")
+            val useIt = L.lang == "it" || !m.has("text_en")
+            g.question = m.optString(if (useIt) "text" else "text_en")
+            val o = m.optJSONArray(if (useIt) "opts" else "opts_en")
+            g.options = (0 until (o?.length() ?: 0)).map { o!!.getString(it) }
+        } else { g.cityIdx = m.optInt("ci", -1); g.cityFallback = m.optString("city") }
         changed()
     }
 
@@ -170,7 +178,7 @@ class Games(private val svc: MeshService) {
         g.phase = "reveal"
         if (g.kind == "quiz") g.correct = m.optInt("correct", -1)
         else {
-            g.trueLat = m.optDouble("lat"); g.trueLon = m.optDouble("lon"); g.country = m.optString("country")
+            g.trueLat = m.optDouble("lat"); g.trueLon = m.optDouble("lon"); g.countryFallback = m.optString("country")
             val arr = m.optJSONArray("guesses")
             g.guesses = (0 until (arr?.length() ?: 0)).map {
                 val o = arr!!.getJSONObject(it)
@@ -185,8 +193,7 @@ class Games(private val svc: MeshService) {
         g.phase = "end"
         readScores(g, m.optJSONArray("scores"))
         val top = g.ranking().firstOrNull()
-        svc.system((if (g.kind == "quiz") "🎯 Quiz finito" else "🌍 Partita finita") +
-                (if (top != null) " — vince ${top.nick} con ${top.score} punti!" else "!"))
+        svc.system(L.t("🏁 Partita finita!") + if (top != null) " " + L.t("🏆 Vince {0} con {1} punti!", top.nick, top.score) else "")
         changed()
     }
 
@@ -239,7 +246,7 @@ class Games(private val svc: MeshService) {
         var winner = 0                          // 0 in corso, 1 io, 2 avversario, 3 pareggio
         var winLine: List<Int> = emptyList()
         val myTurn get() = state == "playing" && ((moves % 2 == 0) == iStart)
-        fun title() = if (kind == "tris") "⭕ Tris" else "🔴 Forza 4"
+        fun title() = if (kind == "tris") "⭕ " + L.t("Tris") else "🔴 " + L.t("Forza 4")
     }
 
     val duels = LinkedHashMap<String, Duel>()
@@ -329,9 +336,9 @@ class Games(private val svc: MeshService) {
             "start" -> {
                 handler.removeCallbacksAndMessages(null)
                 group = Group(gid, kind, from, nick, m.optInt("total", 10))
-                val name = if (kind == "quiz") "🎯 Quiz di cabina" else "🌍 Indovina la città"
-                svc.system("$name avviato da $nick! Tocca 🎮 per giocare.")
-                svc.notifyGame("$name", "$nick ha avviato una partita: entra a giocare!")
+                val name = L.t(if (kind == "quiz") "🎯 Quiz di cabina" else "🌍 Indovina la città")
+                svc.system(L.t("{0} avviato da {1}! Tocca 🎮 per giocare.", name, nick))
+                svc.notifyGame(name, L.t("{0} ha avviato una partita: entra a giocare!", nick))
                 changed()
             }
             "q" -> {
@@ -354,11 +361,11 @@ class Games(private val svc: MeshService) {
             "invite" -> {
                 val d = Duel(gid, m.optString("kind", "tris"), from, nick, seat, iStart = false).apply { state = "incoming" }
                 duels[gid] = d
-                svc.notifyGame("${d.title()}: $nick ti sfida!", "Apri Cabina per accettare")
+                svc.notifyGame(L.t("{0}: {1} ti sfida!", d.title(), nick), L.t("Apri Cabina per accettare"))
                 listener?.onDuelInvite(d)
                 changed()
             }
-            "accept" -> duels[gid]?.let { it.state = "playing"; svc.notifyGame("${it.title()}", "$nick ha accettato: tocca a te!"); changed() }
+            "accept" -> duels[gid]?.let { it.state = "playing"; svc.notifyGame(it.title(), L.t("{0} ha accettato: tocca a te!", nick)); changed() }
             "decline" -> duels[gid]?.let { it.state = "declined"; changed() }
             "quit" -> duels[gid]?.let { if (it.state == "playing") { it.state = "over"; it.winner = 1 }; changed() }
             "move" -> {
@@ -366,7 +373,7 @@ class Games(private val svc: MeshService) {
                 val cell = m.optInt("cell", -1)
                 if (d.state != "playing" || d.myTurn || cell !in d.board.indices || d.board[cell] != 0) return
                 place(d, cell, 2)
-                if (d.state == "playing") svc.notifyGame(d.title(), "Tocca a te contro ${d.oppNick}")
+                if (d.state == "playing") svc.notifyGame(d.title(), L.t("Tocca a te contro {0}", d.oppNick))
                 changed()
             }
         }

@@ -70,6 +70,7 @@ class MeshService : Service() {
         fun onItem(item: ChatItem)
         fun onStatus()
         fun onLocation()
+        fun onItemUpdated(item: ChatItem)
     }
 
     data class Person(var nick: String, var seat: String, var lastSeen: Long, var pk: String, var hops: Int)
@@ -142,6 +143,8 @@ class MeshService : Service() {
         instance = this
         client = Nearby.getConnectionsClient(this)
         lm = getSystemService(LOCATION_SERVICE) as LocationManager
+        L.init(this)
+        Tx.init(this)
         Crypto.init(this)
         WorldMapView.load(this)
         Airports.load(this)
@@ -151,8 +154,8 @@ class MeshService : Service() {
         }
         if (Build.VERSION.SDK_INT >= 26) {
             val nm = getSystemService(NotificationManager::class.java)
-            nm.createNotificationChannel(NotificationChannel(CH_SERVICE, "Cabina attiva", NotificationManager.IMPORTANCE_LOW))
-            nm.createNotificationChannel(NotificationChannel(CH_MSG, "Messaggi", NotificationManager.IMPORTANCE_HIGH))
+            nm.createNotificationChannel(NotificationChannel(CH_SERVICE, L.t("Cabina attiva"), NotificationManager.IMPORTANCE_LOW))
+            nm.createNotificationChannel(NotificationChannel(CH_MSG, L.t("Messaggi"), NotificationManager.IMPORTANCE_HIGH))
         }
     }
 
@@ -219,13 +222,13 @@ class MeshService : Service() {
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "cabina:mesh").apply { acquire() }
 
         client.startAdvertising(myName(), SERVICE_ID, lifecycle, AdvertisingOptions.Builder().setStrategy(strategy).build())
-            .addOnFailureListener { system("Errore visibilità: ${it.message}") }
+            .addOnFailureListener { system(L.t("Errore visibilità: {0}", it.message)) }
         client.startDiscovery(SERVICE_ID, discovery, DiscoveryOptions.Builder().setStrategy(strategy).build())
-            .addOnFailureListener { system("Errore ricerca: ${it.message}") }
+            .addOnFailureListener { system(L.t("Errore ricerca: {0}", it.message)) }
         startGps()
         handler.removeCallbacks(tick)
         handler.postDelayed(tick, 3000)
-        system("Sei in \"$room\" come $nick${if (seat.isNotEmpty()) " ($seat)" else ""}. Cerco altri telefoni vicini…")
+        system(L.t("Sei in \"{0}\" come {1}. Cerco altri telefoni vicini…", room, nick + if (seat.isNotEmpty()) " ($seat)" else ""))
         updateStatus()
     }
 
@@ -281,8 +284,8 @@ class MeshService : Service() {
 
     private fun serviceNotification(): Notification = builder(CH_SERVICE)
         .setSmallIcon(android.R.drawable.sym_action_chat)
-        .setContentTitle("Cabina attiva · $room")
-        .setContentText("Collegati: $connectedCount · Persone in rete: ${people.size}")
+        .setContentTitle(L.t("Cabina attiva · {0}", room))
+        .setContentText(L.t("Collegati: {0} · Persone in rete: {1}", connectedCount, people.size))
         .setOngoing(true)
         .setContentIntent(openAppIntent(THREAD_ALL))
         .build()
@@ -293,9 +296,9 @@ class MeshService : Service() {
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val title = (if (item.thread != THREAD_ALL) "🔒 " else "") + item.nick + (if (item.seat.isNotEmpty()) " · ${item.seat}" else "")
         val text = when (item.kind) {
-            "photo" -> "📷 Foto"
-            "loc" -> "📍 Posizione condivisa"
-            else -> item.text
+            "photo" -> L.t("📷 Foto")
+            "loc" -> L.t("📍 Posizione condivisa")
+            else -> item.tr.ifEmpty { item.text }
         }
         val n = builder(CH_MSG)
             .setSmallIcon(android.R.drawable.sym_action_chat)
@@ -416,7 +419,7 @@ class MeshService : Service() {
 
     private fun makeMsg(type: String) = JSONObject().apply {
         put("id", newId()); put("room", room); put("from", myId); put("nick", nick); put("seat", seat)
-        put("type", type); put("ts", System.currentTimeMillis()); put("ttl", MAX_TTL)
+        put("type", type); put("ts", System.currentTimeMillis()); put("ttl", MAX_TTL); put("lang", L.lang)
     }
 
     private fun send(m: JSONObject): Boolean {
@@ -455,7 +458,7 @@ class MeshService : Service() {
             val pk = m.optString("pk", "")
             if (p == null) {
                 people[sender] = Person(sNick, sSeat, System.currentTimeMillis(), pk, hops)
-                if (type == "presence") system("$sNick${if (sSeat.isNotEmpty()) " ($sSeat)" else ""} è nella rete")
+                if (type == "presence") system(L.t("{0} è nella rete", sNick + if (sSeat.isNotEmpty()) " ($sSeat)" else ""))
             } else {
                 p.nick = sNick; p.seat = sSeat; p.lastSeen = System.currentTimeMillis(); p.hops = hops
                 if (pk.isNotEmpty()) p.pk = pk
@@ -463,10 +466,16 @@ class MeshService : Service() {
         }
 
         when (type) {
-            "msg" -> addItem(ChatItem(id, "text", THREAD_ALL, sender, sNick, sSeat, m.optString("text"), ts, hops, false))
+            "msg" -> {
+                val item = ChatItem(id, "text", THREAD_ALL, sender, sNick, sSeat, m.optString("text"), ts, hops, false)
+                addItem(item); autoTranslate(item, m.optString("lang"))
+            }
             "dm" -> if (m.optString("to") == myId) {
                 val text = Crypto.decrypt(m.optString("pk"), m.optString("iv"), m.optString("ct"))
-                if (text != null) addItem(ChatItem(id, "text", sender, sender, sNick, sSeat, text, ts, hops, false))
+                if (text != null) {
+                    val item = ChatItem(id, "text", sender, sender, sNick, sSeat, text, ts, hops, false)
+                    addItem(item); autoTranslate(item, m.optString("lang"))
+                }
             }
             "photo" -> receivePhotoChunk(m, sender, sNick, sSeat, ts, hops)
             "game" -> games.onMessage(m, sender, sNick, sSeat)
@@ -487,6 +496,22 @@ class MeshService : Service() {
         updateStatus()
     }
 
+    /** Traduce un messaggio in arrivo nella lingua dell'app, se servono e ci sono i pacchetti. */
+    private fun autoTranslate(item: ChatItem, senderLang: String) {
+        if (!Tx.enabled || item.text.isBlank()) return
+        val target = L.lang
+        Tx.identify(item.text) { detected ->
+            val src = detected ?: senderLang.ifEmpty { null } ?: return@identify
+            if (src == target) return@identify
+            Tx.translate(item.text, src, target) { result ->
+                if (result.isNullOrBlank() || result.trim().equals(item.text.trim(), true)) return@translate
+                item.tr = result; item.trFrom = src
+                if (::store.isInitialized) store.appendTranslation(item.id, result, src)
+                listener?.onItemUpdated(item)
+            }
+        }
+    }
+
     // ---------------------------------------------------------------- invio
 
     fun sendText(thread: String, text: String) {
@@ -494,17 +519,17 @@ class MeshService : Service() {
         if (thread == THREAD_ALL) {
             val m = makeMsg("msg").apply { put("text", text) }
             addItem(ChatItem(m.getString("id"), "text", THREAD_ALL, myId, nick, seat, text, m.getLong("ts"), 0, true))
-            if (!send(m)) system("Nessuno collegato: il messaggio non è arrivato a nessuno.")
+            if (!send(m)) system(L.t("Nessuno collegato: il messaggio non è arrivato a nessuno."))
         } else {
             val peer = people[thread]
             if (peer == null || peer.pk.isEmpty()) {
-                system("Questa persona non è raggiungibile adesso (o non ho ancora la sua chiave). Riprova tra qualche secondo.")
+                system(L.t("Questa persona non è raggiungibile adesso (o non ho ancora la sua chiave). Riprova tra qualche secondo."))
                 return
             }
             val (iv, ct) = Crypto.encrypt(peer.pk, text)
             val m = makeMsg("dm").apply { put("to", thread); put("iv", iv); put("ct", ct); put("pk", Crypto.publicKey()) }
             addItem(ChatItem(m.getString("id"), "text", thread, myId, nick, seat, text, m.getLong("ts"), 0, true))
-            if (!send(m)) system("Nessuno collegato: il messaggio non è arrivato.")
+            if (!send(m)) system(L.t("Nessuno collegato: il messaggio non è arrivato."))
         }
     }
 
@@ -514,7 +539,7 @@ class MeshService : Service() {
         val name = store.savePhoto("$pid.jpg", jpeg)
         val ts = System.currentTimeMillis()
         addItem(ChatItem(pid, "photo", THREAD_ALL, myId, nick, seat, "", ts, 0, true, photo = name))
-        if (connected.isEmpty()) { system("Nessuno collegato: la foto non è arrivata a nessuno."); return }
+        if (connected.isEmpty()) { system(L.t("Nessuno collegato: la foto non è arrivata a nessuno.")); return }
         val n = (jpeg.size + CHUNK_BYTES - 1) / CHUNK_BYTES
         for (i in 0 until n) {
             val part = jpeg.copyOfRange(i * CHUNK_BYTES, minOf(jpeg.size, (i + 1) * CHUNK_BYTES))
@@ -556,7 +581,7 @@ class MeshService : Service() {
         }
         addItem(ChatItem(m.getString("id"), "loc", THREAD_ALL, myId, nick, seat, "", m.getLong("ts"), 0, true,
             l.latitude, l.longitude, alt, spd))
-        if (!send(m)) system("Nessuno collegato: la posizione non è arrivata a nessuno.")
+        if (!send(m)) system(L.t("Nessuno collegato: la posizione non è arrivata a nessuno."))
         return true
     }
 

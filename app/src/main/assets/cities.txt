@@ -1,1021 +1,1021 @@
-Tokyo|35.687|139.749|1|35676000|Giappone
-New York|40.722|-73.996|0|19040000|Stati Uniti d'America
-Città del Messico|19.444|-99.133|1|19028000|Messico
-Mumbai|19.068|72.876|1|18978000|India
-San Paolo|-23.557|-46.627|1|18845000|Brasile
-Delhi|28.672|77.228|0|15926000|India
-Shanghai|31.218|121.435|1|14987000|Cina
-Calcutta|22.570|88.369|1|14787000|India
-Dacca|23.725|90.407|1|12797394|Bangladesh
-Buenos Aires|-34.611|-58.433|1|12795000|Argentina
-Los Angeles|34.049|-118.232|0|12500000|Stati Uniti d'America
-Karachi|24.872|66.988|1|12130000|Pakistan
-Il Cairo|30.052|31.248|1|11893000|Egitto
-Rio de Janeiro|-22.907|-43.212|1|11748000|Brasile
-Osaka|34.691|135.504|1|11294000|Giappone
-Pechino|39.902|116.394|1|11106000|Cina
-Manila|14.606|120.980|1|11100000|Filippine
-Mosca|55.754|37.614|1|10452000|Russia
-Istanbul|41.018|28.974|1|10061000|Turchia
-Parigi|48.858|2.353|1|9904000|Francia
-Seul|37.568|126.998|1|9796000|Corea del Sud
-Lagos|6.445|3.390|1|9466000|Nigeria
-Giacarta|-6.172|106.827|1|9125000|Indonesia
-Chicago|41.848|-87.635|0|8990000|Stati Uniti d'America
-Canton|23.125|113.262|1|8829000|Cina
-Londra|51.502|-0.119|1|8567000|Regno Unito
-Lima|-12.046|-77.052|1|8012000|Perù
-Teheran|35.674|51.422|1|7873000|Iran
-Kinshasa|-4.328|15.313|1|7843000|Repubblica Democratica del Congo
-Bogotà|4.598|-74.085|1|7772000|Colombia
-Shenzhen|22.548|114.061|0|7581000|Cina
-Wuhan|30.582|114.268|1|7243000|Cina
-Hong Kong|22.307|114.183|1|7206000|Hong Kong
-Tientsin|39.083|117.197|1|7180000|Cina
-Chennai|13.092|80.278|1|7163000|India
-Taipei|25.036|121.568|1|6900273|Taiwan
-Bangalore|12.972|77.558|1|6787000|India
-Bangkok|13.752|100.515|1|6704000|Thailandia
-Lahore|31.562|74.348|1|6577000|Pakistan
-Chongqing|29.567|106.593|1|6461000|Cina
-Hyderabad|17.402|78.478|1|6376000|India
-Amaravati|16.534|80.524|1|5800000|India
-Santiago del Cile|-33.440|-70.651|1|5720000|Cile
-Miami|25.790|-80.226|0|5585000|Stati Uniti d'America
-Belo Horizonte|-19.913|-43.917|1|5575000|Brasile
-Madrid|40.402|-3.685|1|5567000|Spagna
-Filadelfia|39.946|-75.180|0|5492000|Stati Uniti d'America
-Ahmedabad|23.032|72.578|0|5375000|India
-Ho Chi Minh|10.762|106.703|1|5314000|Vietnam
-Toronto|43.665|-79.389|1|5213000|Canada
-Singapore|1.295|103.854|1|5183700|Singapore
-Luanda|-8.836|13.232|1|5172900|Angola
-Baghdad|33.341|44.392|1|5054000|Iraq
-Barcellona|41.385|2.181|1|4920000|Spagna
-Dallas|32.772|-96.795|0|4798000|Stati Uniti d'America
-Shenyang|41.807|123.448|1|4787000|Cina
-Khartum|15.590|32.532|1|4754000|Sudan
-Pune|18.516|73.852|0|4672000|India
-Sydney|-33.871|151.213|1|4630000|Australia
-San Pietroburgo|59.941|30.314|1|4553000|Russia
-Chittagong|22.332|91.798|1|4529000|Bangladesh
-Dongguan|23.022|113.750|0|4528000|Cina
-Atlanta|33.739|-84.368|1|4506000|Stati Uniti d'America
-Boston|42.332|-71.072|1|4467000|Stati Uniti d'America
-Riad|24.634|46.720|1|4465000|Arabia Saudita
-Houston|29.741|-95.348|0|4459000|Stati Uniti d'America
-Hanoi|21.035|105.848|1|4378000|Vietnam
-Washington|38.901|-77.011|1|4338000|Stati Uniti d'America
-Guadalajara|20.672|-103.332|1|4198000|Messico
-Melbourne|-37.818|144.973|1|4170000|Australia
-Alessandria d'Egitto|31.202|29.948|0|4165000|Egitto
-Chengdu|30.672|104.068|1|4123000|Cina
-Detroit|42.334|-83.051|0|4101000|Stati Uniti d'America
-Yangon|16.785|96.165|1|4088000|Birmania
-Xi'an|34.277|108.893|1|4009000|Cina
-Porto Alegre|-30.048|-51.202|1|3917000|Brasile
-Surat|21.202|72.838|0|3842000|India
-Abidjan|5.323|-4.020|1|3802000|Costa d'Avorio
-Brasilia|-15.781|-47.918|1|3716996|Brasile
-Ankara|39.929|32.862|1|3716000|Turchia
-Monterrey|25.672|-100.332|1|3712000|Messico
-Nanchino|32.052|118.778|1|3679000|Cina
-Montréal|45.502|-73.585|0|3678000|Canada
-Guiyang|26.582|106.718|1|3662000|Cina
-Recife|-8.061|-34.909|1|3651000|Brasile
-Harbin|45.752|126.648|1|3621000|Cina
-Fortaleza|-3.748|-38.582|1|3602319|Brasile
-Ürümqi|43.807|87.573|1|3575000|Cina
-Phoenix|33.448|-112.067|1|3551000|Stati Uniti d'America
-Salvador|-12.968|-38.482|1|3484000|Brasile
-Pusan|35.097|129.008|1|3480000|Corea del Sud
-San Francisco|37.784|-122.400|0|3450000|Stati Uniti d'America
-Johannesburg|-26.168|28.028|1|3435000|Sudafrica
-Berlino|52.524|13.400|1|3406000|Germania
-Algeri|36.765|3.049|1|3354000|Algeria
-Roma|41.898|12.481|1|3339000|Italia
-Pyongyang|39.021|125.753|1|3300000|Corea del Nord
-Medellín|6.277|-75.577|1|3297000|Colombia
-Kabul|34.519|69.181|1|3277000|Afghanistan
-Atene|37.985|23.731|1|3242000|Grecia
-Nagoya|35.157|136.913|1|3230000|Giappone
-Città del Capo|-33.918|18.433|1|3215000|Sudafrica
-Changchun|43.867|125.338|1|3183000|Cina
-Casablanca|33.602|-7.618|1|3181000|Marocco
-Dalian|38.925|121.628|0|3167000|Cina
-Kanpur|26.462|80.318|0|3162000|India
-Kano|12.002|8.518|1|3140000|Nigeria
-Tel Aviv|32.082|34.768|1|3112000|Israele
-Addis Abeba|9.035|38.698|1|3100000|Etiopia
-Curitiba|-25.418|-49.322|1|3084000|Brasile
-Seattle|47.600|-122.315|0|3074000|Stati Uniti d'America
-Zibo|36.821|117.996|0|3061000|Cina
-Gedda|21.519|39.217|0|3012000|Arabia Saudita
-Nairobi|-1.281|36.815|1|3010000|Kenya
-Hangzhou|30.252|120.168|1|3007000|Cina
-Caracas|10.503|-66.919|1|2985000|Venezuela
-Milano|45.472|9.203|1|2945000|Italia
-Kunming|25.043|102.697|1|2931000|Cina
-Dar es Salaam|-6.798|39.266|1|2930000|Tanzania
-Jaipur|26.923|75.808|1|2917000|India
-San Diego|32.719|-117.151|0|2916000|Stati Uniti d'America
-Taiyuan|37.877|112.543|1|2913000|Cina
-Francoforte|50.100|8.675|0|2895000|Germania
-Tsingtao|36.092|120.328|0|2866000|Cina
-Surabaya|-7.247|112.749|1|2845000|Indonesia
-Lisbona|38.725|-9.147|1|2812000|Portogallo
-Jinan|36.677|116.993|1|2798000|Cina
-Fukuoka|33.597|130.408|1|2792000|Giappone
-Campinas|-22.908|-47.056|0|2791000|Brasile
-Kaohsiung|22.633|120.267|1|2769072|Taiwan
-Aleppo|36.232|37.168|0|2738000|Siria
-Durban|-29.861|31.011|0|2729000|Sudafrica
-Kiev|50.435|30.515|1|2709000|Ucraina
-Lucknow|26.857|80.913|1|2695000|India
-Zhengzhou|34.757|113.663|1|2636000|Cina
-Taichung|24.152|120.682|1|2629323|Taiwan
-Ibadan|7.382|3.928|1|2628000|Nigeria
-Minneapolis|44.982|-93.254|0|2616000|Stati Uniti d'America
-Fuzhou|26.082|119.298|1|2606000|Cina
-Dakar|14.718|-17.475|1|2604000|Senegal
-Changsha|28.202|112.968|1|2604000|Cina
-Smirne|38.438|27.150|1|2587000|Turchia
-Lanzhou|36.058|103.790|1|2561000|Cina
-Incheon|37.478|126.640|1|2550000|Corea del Sud
-Sapporo|43.077|141.338|1|2544000|Giappone
-Xiamen|24.452|118.078|0|2519000|Cina
-Guayaquil|-2.218|-79.922|1|2514000|Ecuador
-George Town|5.414|100.329|1|2500000|Malaysia
-San Juan|18.440|-66.130|1|2478905|Porto Rico
-Mashhad|36.272|59.568|1|2469000|Iran
-Damasco|33.502|36.298|1|2466000|Siria
-Nagpur|21.172|79.088|0|2454000|India
-Jinxi|40.752|120.828|0|2426000|Cina
-Shijiazhuang|38.052|114.478|1|2417000|Cina
-Tunisi|36.803|10.180|1|2412500|Tunisia
-Vienna|48.202|16.365|1|2400000|Austria
-Jilin|43.852|126.548|0|2396000|Cina
-Omdurman|15.617|32.480|1|2395159|Sudan
-Bandung|-6.948|107.568|1|2394000|Indonesia
-Wenzhou|28.022|120.648|0|2350000|Cina
-Nanchang|28.682|115.878|1|2350000|Cina
-Tampa|27.949|-82.461|0|2314000|Stati Uniti d'America
-Vancouver|49.275|-123.124|0|2313328|Canada
-Denver|39.741|-104.986|1|2313000|Stati Uniti d'America
-Birmingham|52.477|-1.922|0|2285000|Regno Unito
-Baltimora|39.282|-76.615|0|2255000|Stati Uniti d'America
-Cali|3.402|-76.502|1|2254000|Colombia
-Sendai|38.268|140.870|1|2250000|Giappone
-Napoli|40.842|14.243|1|2250000|Italia
-Manchester|53.475|-2.249|0|2230000|Regno Unito
-Saint Louis|38.637|-90.242|0|2199000|Stati Uniti d'America
-Puebla de Zaragoza|19.033|-98.204|1|2195000|Messico
-Tripoli|32.892|13.180|1|2189000|Libia
-Tashkent|41.304|69.269|1|2184000|Uzbekistan
-Nanchong|30.782|106.128|0|2174000|Cina
-L'Avana|23.134|-82.366|1|2174000|Cuba
-Nanning|22.822|108.318|1|2167000|Cina
-Belém|-1.448|-48.482|1|2167000|Brasile
-Patna|25.627|85.128|1|2158000|India
-Santo Domingo|18.471|-69.930|1|2154000|Repubblica Dominicana
-Zaozhuang|34.882|117.568|0|2145000|Cina
-Baku|40.397|49.860|1|2122300|Azerbaigian
-Accra|5.552|-0.219|1|2121000|Ghana
-Yantai|37.532|121.398|0|2116000|Cina
-Medan|3.582|98.648|1|2115000|Indonesia
-Santa Cruz de la Sierra|-17.752|-63.228|1|2102998|Bolivia
-Xuzhou|34.282|117.178|0|2091000|Cina
-Linyi|35.082|118.328|0|2082000|Cina
-Maracaibo|10.732|-71.662|1|2072000|Venezuela
-Al Kuwait|29.372|47.976|1|2063000|Kuwait
-Hiroshima|34.390|132.441|1|2045000|Giappone
-Baotou|40.654|109.820|0|2036000|Cina
-Hefei|31.852|117.278|1|2035000|Cina
-Indore|22.717|75.863|0|2026000|India
-Goiânia|-16.718|-49.302|1|2022000|Brasile
-Sana'a|15.357|44.205|1|2008000|Yemen
-Port-au-Prince|18.543|-72.338|1|1998000|Haiti
-Haiphong|20.832|106.678|1|1969000|Vietnam
-Suzhou|33.638|116.977|0|1964000|Cina
-Nanyang|33.002|112.528|0|1944000|Cina
-Bucarest|44.435|26.098|1|1942000|Romania
-Ningbo|29.882|121.548|0|1923000|Cina
-Douala|4.062|9.708|1|1906000|Camerun
-Cleveland|41.472|-81.697|0|1890000|Stati Uniti d'America
-Portland|45.522|-122.682|0|1875000|Stati Uniti d'America
-Asunción|-25.291|-57.626|1|1870000|Paraguay
-Brisbane|-27.453|153.033|1|1860000|Australia
-Beirut|33.874|35.508|1|1846000|Libano
-Pittsburgh|40.432|-80.002|0|1838000|Stati Uniti d'America
-Las Vegas|36.165|-115.151|0|1823000|Stati Uniti d'America
-Minsk|53.902|27.565|1|1805000|Bielorussia
-Kyoto|35.032|135.748|1|1805000|Giappone
-Barranquilla|10.962|-74.802|1|1798000|Colombia
-Valencia|10.232|-67.982|1|1770000|Venezuela
-Amburgo|53.552|9.998|1|1757000|Germania
-Vadodara|22.312|73.178|0|1756000|India
-Manaus|-3.098|-60.002|1|1753000|Brasile
-Wuxi|31.582|120.298|0|1749000|Cina
-Palembang|-2.978|104.748|1|1749000|Indonesia
-San Bernardino|34.122|-117.302|0|1745000|Stati Uniti d'America
-Bruxelles|50.835|4.331|1|1743000|Belgio
-Bhopal|23.252|77.408|1|1727000|India
-Hohhot|40.822|111.658|1|1726000|Cina
-Varsavia|52.231|21.005|1|1707000|Polonia
-Rabat|34.025|-6.836|1|1705000|Marocco
-Quito|-0.213|-78.502|1|1701000|Ecuador
-Antananarivo|-18.915|47.515|1|1697000|Madagascar
-Coimbatore|11.002|76.948|0|1696000|India
-Daqing|46.582|124.998|0|1693000|Cina
-Budapest|47.502|19.081|1|1679000|Ungheria
-San Jose|37.331|-121.888|0|1668000|Stati Uniti d'America
-Torino|45.072|7.668|1|1652000|Italia
-Suzhou|31.302|120.618|0|1650000|Cina
-Ludhiana|30.930|75.870|0|1649000|India
-Qiqihar|47.347|123.988|0|1641000|Cina
-Anshan|41.117|122.938|0|1639000|Cina
-Cincinnati|39.164|-84.459|0|1636000|Stati Uniti d'America
-Handan|36.582|114.478|0|1631000|Cina
-Esfahan|32.702|51.698|1|1628000|Iran
-Yaoundé|3.869|11.515|1|1611000|Camerun
-Sacramento|38.577|-121.472|1|1604000|Stati Uniti d'America
-Shantou|23.372|116.668|0|1601000|Cina
-Agra|27.172|78.013|0|1592000|India
-Zhanjiang|21.202|110.378|0|1590000|Cina
-La Paz|-16.496|-68.152|1|1590000|Bolivia
-Abuja|9.055|7.490|1|1576000|Nigeria
-Harare|-17.816|31.043|1|1572000|Zimbabwe
-Tijuana|32.502|-117.082|0|1553000|Messico
-Khulna|22.842|89.558|1|1553000|Bangladesh
-Santiago de los Caballeros|19.500|-70.670|1|1550753|Repubblica Dominicana
-Perth|-31.953|115.838|1|1532000|Australia
-Visakhapatnam|17.683|83.220|0|1529000|India
-Multan|30.202|71.453|0|1522000|Pakistan
-Kochi|10.017|76.222|0|1519000|India
-Montevideo|-34.905|-56.187|1|1513000|Uruguay
-Gujranwala|32.162|74.183|0|1513000|Pakistan
-Firenze|43.780|11.250|1|1500000|Italia
-Conakry|9.533|-13.682|1|1494000|Guinea
-Bamako|12.652|-8.002|1|1494000|Mali
-Bursa|40.202|29.068|1|1492000|Turchia
-León|21.152|-101.702|0|1488000|Messico
-San Antonio|29.420|-98.493|0|1473000|Stati Uniti d'America
-Nashik|20.002|73.778|0|1473000|India
-Kansas City|39.109|-94.606|0|1469000|Stati Uniti d'America
-Daejeon|36.337|127.423|1|1468000|Corea del Sud
-Phnom Penh|11.552|104.915|1|1466000|Cambogia
-Neijiang|29.582|105.048|0|1466000|Cina
-Quanzhou|24.902|118.578|0|1463000|Cina
-Charkiv|50.002|36.248|1|1461000|Ucraina
-Hyderabad|25.382|68.373|0|1459000|Pakistan
-Lomé|6.134|1.221|1|1452000|Togo
-Córdoba|-31.398|-64.184|1|1452000|Argentina
-Huainan|32.632|116.978|0|1451000|Cina
-Doha|25.287|51.533|1|1450000|Qatar
-Kuala Lumpur|3.140|101.689|1|1448000|Malaysia
-Maputo|-25.953|32.587|1|1446000|Mozambico
-Kaduna|10.522|7.438|1|1442000|Nigeria
-Fort Worth|32.740|-97.340|0|1440454|Stati Uniti d'America
-Gwangju|35.173|126.908|1|1440000|Corea del Sud
-Indianapolis|39.752|-86.172|1|1436000|Stati Uniti d'America
-San Salvador|13.703|-89.216|1|1433000|El Salvador
-Lione|45.772|4.828|1|1423000|Francia
-Kampala|0.319|32.581|1|1420000|Uganda
-Tabriz|38.088|46.299|1|1413000|Iran
-L'Aia|52.080|4.270|1|1406000|Paesi Bassi
-Davao|7.112|125.628|0|1402000|Filippine
-Marsiglia|43.292|5.373|1|1400000|Francia
-Meerut|29.002|77.698|0|1398000|India
-Semarang|-6.965|110.418|1|1396000|Indonesia
-Mianyang|31.465|104.690|0|1396000|Cina
-Faridabad|28.435|77.315|0|1394000|India
-Novosibirsk|55.032|82.958|1|1389000|Russia
-Milwaukee|43.030|-87.917|0|1388000|Stati Uniti d'America
-La Mecca|21.432|39.818|0|1385000|Arabia Saudita
-Dubai|25.215|55.287|1|1379000|Emirati Arabi Uniti
-Auckland|-36.848|174.763|1|1377200|Nuova Zelanda
-Brazzaville|-4.257|15.283|1|1355000|Repubblica del Congo
-Varanasi|25.332|82.998|0|1352000|India
-Lubumbashi|-11.678|27.478|1|1352000|Repubblica Democratica del Congo
-Orlando|28.512|-81.382|0|1350000|Stati Uniti d'America
-Ghaziabad|28.662|77.406|0|1341000|India
-Pretoria|-25.705|28.227|1|1338000|Sudafrica
-Lusaka|-15.415|28.281|1|1328000|Zambia
-Asansol|23.685|86.981|0|1328000|India
-Mosul|36.347|43.143|1|1316000|Iraq
-Ekaterinburg|56.852|60.598|1|1313000|Russia
-Peshawar|34.007|71.533|1|1303000|Pakistan
-Mandalay|21.972|96.083|1|1300000|Birmania
-Jamshedpur|22.789|86.196|0|1300000|India
-Mbuji-Mayi|-6.148|23.598|1|1295000|Repubblica Democratica del Congo
-Madurai|9.922|78.118|0|1294000|India
-Adana|36.997|35.318|1|1293000|Turchia
-Jabalpur|23.177|79.953|0|1285000|India
-San José|9.930|-84.079|1|1284000|Costa Rica
-Panama|8.970|-79.535|1|1281000|Panama
-Nižnij Novgorod|56.335|43.998|1|1278000|Russia
-Chifeng|42.272|118.948|0|1277000|Cina
-Monaco di Baviera|48.132|11.573|1|1275000|Germania
-Stoccolma|59.324|18.066|1|1264000|Svezia
-Huai'an|33.585|119.066|0|1264000|Cina
-Makassar|-5.138|119.430|1|1262000|Indonesia
-Rajkot|22.312|70.798|0|1260000|India
-Dhanbad|23.802|86.418|0|1246000|India
-Shiraz|29.632|52.568|1|1240000|Iran
-Ginevra|46.210|6.140|1|1240000|Svizzera
-Tianshui|34.602|105.918|0|1225000|Cina
-Liupanshui|26.596|104.831|0|1221000|Cina
-Siviglia|37.405|-5.980|1|1212045|Spagna
-Amritsar|31.642|74.868|0|1212000|India
-Vila Velha|-20.338|-40.290|0|1209091|Brasile
-Almaty|43.327|76.913|1|1209000|Kazakistan
-Rosario|-32.949|-60.668|0|1203000|Argentina
-Prayagraj|25.457|81.838|0|1201000|India
-Benin City|6.342|5.618|1|1190000|Nigeria
-Maceió|-9.618|-35.732|1|1186000|Brasile
-Sofia|42.685|23.315|1|1185000|Bulgaria
-Bengasi|32.119|20.065|1|1180000|Libia
-Raleigh|35.773|-78.647|1|1163515|Stati Uniti d'America
-Praga|50.087|14.423|1|1162000|Repubblica Ceca
-Austin|30.269|-97.745|1|1161000|Stati Uniti d'America
-Glasgow|55.862|-4.239|0|1160000|Regno Unito
-Ouagadougou|12.372|-1.527|1|1149000|Burkina Faso
-Ottawa|45.419|-75.702|1|1145000|Canada
-Adelaide|-34.933|138.598|1|1145000|Australia
-Torreón|25.572|-103.422|0|1144000|Messico
-Srinagar|34.069|74.828|1|1140000|India
-Vijayawada|16.522|80.628|0|1137000|India
-Samara|53.197|50.149|1|1137000|Russia
-Omsk|54.992|73.398|1|1135000|Russia
-Yulin|22.632|110.148|0|1127000|Cina
-Kazan’|55.752|49.124|1|1115000|Russia
-Helsinki|60.164|24.932|1|1115000|Finlandia
-Aurangabad|19.862|75.329|0|1113000|India
-Calgary|51.085|-114.082|0|1110000|Canada
-Zurigo|47.382|8.548|1|1108000|Svizzera
-Erevan|40.183|44.512|1|1102000|Armenia
-Tbilisi|41.727|44.789|1|1100000|Georgia
-Mogadiscio|2.069|45.365|1|1100000|Somalia
-Huambo|-12.748|15.758|1|1100000|Angola
-Ankang|32.680|109.020|0|1100000|Cina
-Belgrado|44.821|20.466|1|1099000|Serbia
-Bhilai Nagar|21.211|81.372|0|1097000|India
-Čeljabinsk|55.157|61.437|1|1091000|Russia
-Natal|-5.778|-35.242|1|1088000|Brasile
-Dušanbe|38.560|68.774|1|1086244|Tagikistan
-Copenaghen|55.681|12.562|1|1085000|Danimarca
-Memphis|35.145|-90.029|0|1081000|Stati Uniti d'America
-Amman|31.952|35.931|1|1060000|Giordania
-Dublino|53.347|-6.257|1|1059000|Irlanda
-Edmonton|53.552|-113.502|1|1058000|Canada
-Solapur|17.672|75.898|0|1057000|India
-Rostov sul Don|47.237|39.711|1|1052000|Russia
-Dnipro|48.482|34.998|1|1050000|Ucraina
-Xining|36.622|101.768|1|1048000|Cina
-Norfolk|36.850|-76.280|0|1047869|Stati Uniti d'America
-Ranchi|23.372|85.328|1|1044000|India
-Lilla|50.652|3.078|1|1044000|Francia
-Monrovia|6.315|-10.800|1|1041000|Liberia
-São Luís|-2.514|-44.268|1|1038000|Brasile
-Amsterdam|52.352|4.915|1|1031000|Paesi Bassi
-Gerusalemme|31.778|35.207|1|1029300|Israele
-Città del Guatemala|14.623|-90.529|1|1024000|Guatemala
-Florianópolis|-27.578|-48.522|1|1023000|Brasile
-Port Elizabeth|-33.968|25.598|0|1021000|Sudafrica
-Port Harcourt|4.812|7.008|1|1020000|Nigeria
-Jiamusi|46.832|130.348|0|1020000|Cina
-Ufa|54.792|56.038|1|1018000|Russia
-Bridgeport|41.182|-73.202|0|1018000|Stati Uniti d'America
-Hengyang|26.882|112.588|0|1016000|Cina
-Buffalo|42.882|-78.882|0|1016000|Stati Uniti d'America
-Medina|24.502|39.578|1|1010000|Arabia Saudita
-Fès|34.057|-5.002|1|1002000|Marocco
-Da Nang|16.060|108.250|1|1000000|Vietnam
-Baoshan|25.120|99.150|0|1000000|Cina
-Aden|12.780|45.009|1|1000000|Yemen
-Perm'|58.002|56.248|1|997000|Russia
-Ahvaz|31.282|48.718|1|996000|Iran
-Jodhpur|26.294|73.015|0|995000|India
-San Luis Potosí|22.172|-101.002|1|992000|Messico
-Yinchuan|38.470|106.271|1|991000|Cina
-Odessa|46.492|30.708|1|991000|Ucraina
-N’Djamena|12.115|15.047|1|989000|Ciad
-Jacksonville|30.332|-81.672|0|988000|Stati Uniti d'America
-Donec'k|48.002|37.828|1|988000|Ucraina
-Guilin|25.282|110.278|0|987000|Cina
-Volgograd|48.712|44.498|1|984000|Russia
-Guwahati|26.162|91.768|0|983000|India
-Chandigarh|30.722|76.778|1|979000|India
-Gwalior|26.200|78.169|0|978000|India
-Salt Lake City|40.777|-111.932|1|966000|Stati Uniti d'America
-Mérida|20.969|-89.619|1|965000|Messico
-Jixi|45.302|130.968|0|965000|Cina
-Pingxiang|27.622|113.848|0|961000|Cina
-Thiruvananthapuram|8.516|76.925|1|954000|India
-Kozhikode|11.252|75.768|0|953000|India
-Tiruchirappalli|10.801|78.688|0|951000|India
-Ogbomosho|8.132|4.238|0|951000|Nigeria
-General Santos|6.111|125.175|0|950530|Filippine
-Tulsa|36.120|-95.930|0|946962|Stati Uniti d'America
-Tegucigalpa|14.104|-87.219|1|946000|Honduras
-Kingston|17.977|-76.767|1|937700|Giamaica
-Naypyidaw|19.769|96.117|1|930000|Birmania
-Krasnojarsk|56.016|92.864|1|925000|Russia
-Gibuti|11.595|43.148|1|923000|Gibuti
-Managua|12.155|-86.270|1|920000|Nicaragua
-Konya|37.877|32.473|1|919000|Turchia
-Niamey|13.519|2.115|1|915000|Niger
-Richmond|37.552|-77.452|1|912000|Stati Uniti d'America
-Teresina|-5.093|-42.782|1|907000|Brasile
-Naha|26.207|127.673|1|905238|Giappone
-Albuquerque|35.105|-106.641|0|898642|Stati Uniti d'America
-Maiduguri|11.852|13.158|1|896000|Nigeria
-Tirana|41.328|19.819|1|895350|Albania
-Katmandu|27.719|85.315|1|895000|Nepal
-Mendoza|-32.881|-68.819|1|893000|Argentina
-Hubli-Dharwad|15.362|75.123|0|890000|India
-Concepción|-36.830|-73.050|1|889725|Cile
-Mysore|12.312|76.658|0|887000|India
-Cartagena de Indias|10.402|-75.516|1|887000|Colombia
-Ulan Bator|47.919|106.915|1|885000|Mongolia
-Mexicali|32.652|-115.482|1|885000|Messico
-Tongliao|43.622|122.268|0|884000|Cina
-Mombasa|-4.038|39.688|1|882000|Kenya
-Omaha|41.240|-96.010|0|877110|Stati Uniti d'America
-Nashville|36.172|-86.782|1|877000|Stati Uniti d'America
-Bilbao|43.250|-2.930|0|875552|Spagna
-Raipur|21.237|81.633|1|875000|India
-Salem|11.672|78.178|0|873000|India
-Marrakech|31.632|-8.002|1|872000|Marocco
-Bassora|30.515|47.812|1|870000|Iraq
-Bandar Lampung|-5.428|105.268|1|865000|Indonesia
-Palermo|38.127|13.348|1|863000|Italia
-Cardiff|51.483|-3.168|1|861400|Regno Unito
-Kigali|-1.952|30.059|1|860000|Ruanda
-Tampico|22.300|-97.870|0|859419|Messico
-Padang|-0.958|100.358|1|855000|Indonesia
-Jalandhar|31.337|75.567|0|855000|India
-Valparaíso|-33.048|-71.617|1|854000|Cile
-Yarkant|38.426|77.250|0|851374|Cina
-Tolosa|43.622|1.448|1|847000|Francia
-Voronež|51.665|39.187|1|844000|Russia
-Bhubaneswar|20.272|85.825|1|844000|India
-Saratov|51.582|46.028|1|843000|Russia
-Biškek|42.875|74.583|1|837000|Kirghizistan
-Oslo|59.919|10.748|1|835000|Norvegia
-Bangui|4.367|18.558|1|831925|Repubblica Centrafricana
-Warri|5.520|5.760|0|830106|Nigeria
-San Miguel de Tucumán|-26.814|-65.219|1|830000|Argentina
-Salonicco|40.698|22.883|1|828000|Grecia
-Kota|25.182|75.833|0|827000|India
-Freetown|8.472|-13.236|1|827000|Sierra Leone
-Yueyang|29.382|113.098|0|826000|Cina
-Tucson|32.207|-110.892|0|823000|Stati Uniti d'America
-Cebu|10.322|123.898|0|815000|Filippine
-Arequipa|-16.418|-71.532|1|815000|Perù
-Rajshahi|24.377|88.603|1|810000|Bangladesh
-Culiacán|24.832|-107.382|1|809000|Messico
-Valencia|39.487|-0.402|1|808000|Spagna
-Cuiabá|-15.568|-56.087|1|806000|Brasile
-Malang|-7.978|112.608|0|805000|Indonesia
-Aligarh|27.894|78.060|0|805000|India
-Leopoli|49.835|24.030|1|803880|Ucraina
-Bordeaux|44.852|-0.597|1|803000|Francia
-Orano|35.712|-0.622|0|798000|Algeria
-Chihuahua|28.647|-106.087|1|793000|Messico
-Jammu|32.714|74.845|0|791000|India
-Oklahoma City|35.472|-97.521|1|788000|Stati Uniti d'America
-Moradabad|28.844|78.755|0|787000|India
-Honolulu|21.303|-157.858|1|786000|Stati Uniti d'America
-New Orleans|29.969|-90.088|0|785000|Stati Uniti d'America
-Islamabad|33.689|73.081|1|780000|Pakistan
-Campo Grande|-20.448|-54.619|1|778000|Brasile
-Mangalore|12.900|74.850|0|776632|India
-Zamboanga|6.922|122.078|0|773000|Filippine
-Quetta|30.222|67.023|1|768000|Pakistan
-Trujillo|-8.120|-79.020|1|765171|Perù
-Kananga|-5.888|22.398|1|765000|Repubblica Democratica del Congo
-Cotonou|6.363|2.404|1|762000|Benin
-Cracovia|50.062|19.958|1|756000|Polonia
-Rochester|43.172|-77.622|0|755000|Stati Uniti d'America
-Vientiane|17.967|102.600|1|754000|Laos
-El Paso|31.782|-106.512|0|753000|Stati Uniti d'America
-Ta'izz|13.606|44.037|1|751000|Yemen
-Kolhapur|16.700|74.220|0|750000|India
-Ciudad Guayana|8.370|-62.620|0|746535|Venezuela
-Riga|56.950|24.100|1|742572|Lettonia
-Nouakchott|18.086|-15.975|1|742144|Mauritania
-Danzica|54.360|18.640|1|740000|Polonia
-Saint Paul|44.944|-93.085|1|734854|Stati Uniti d'America
-Mascate|23.585|58.378|1|734697|Oman
-Sokoto|13.060|5.240|1|732178|Nigeria
-Aşgabat|37.950|58.383|1|727700|Turkmenistan
-Zagabria|45.800|16.000|1|722526|Croazia
-Shaoguan|24.800|113.580|0|720266|Cina
-Acapulco|16.850|-99.916|0|715584|Messico
-Kandahar|31.610|65.695|1|715542|Afghanistan
-Samarcanda|39.670|66.945|1|708000|Uzbekistan
-Bulawayo|-20.170|28.580|1|699385|Zimbabwe
-Sarajevo|43.850|18.383|1|696731|Bosnia ed Erzegovina
-Enugu|6.450|7.500|1|688862|Nigeria
-Chișinău|47.005|28.858|1|688134|Moldavia
-Catania|37.500|15.080|0|674542|Italia
-Najaf|32.000|44.335|1|665552|Iraq
-Syracuse|43.050|-76.150|0|662577|Stati Uniti d'America
-Pointe-Noire|-4.770|11.880|1|659084|Repubblica del Congo
-Knoxville|35.970|-83.920|0|655400|Stati Uniti d'America
-Andijan|40.790|72.340|1|650000|Uzbekistan
-Krasnodar|45.020|39.000|1|649851|Russia
-Genova|44.410|8.930|1|647497|Italia
-Lilongwe|-13.983|33.783|1|646750|Malawi
-Ul'janovsk|54.330|48.410|1|640680|Russia
-Kikwit|-5.030|18.850|0|637736|Repubblica Democratica del Congo
-Winnipeg|49.883|-97.166|1|632063|Canada
-Québec|46.840|-71.246|1|624177|Canada
-Porto Said|31.260|32.290|1|623864|Egitto
-Nanded|19.197|77.308|0|623708|India
-Asmara|15.333|38.933|1|620802|Eritrea
-Dresda|51.050|13.750|1|617515|Germania
-Fresno|36.748|-119.773|0|616353|Stati Uniti d'America
-Samsun|41.280|36.344|1|609339|Turchia
-Luxor|25.700|32.650|0|609248|Egitto
-Jaroslavl'|57.620|39.870|1|606730|Russia
-Costantina|36.360|6.600|1|605179|Algeria
-Banjarmasin|-3.330|114.580|1|603576|Indonesia
-Abu Dhabi|24.467|54.367|1|603492|Emirati Arabi Uniti
-Kirkuk|35.472|44.392|1|601433|Iraq
-Barnaul|53.355|83.745|1|599579|Russia
-Hermosillo|29.099|-110.954|1|595811|Messico
-Port Louis|-20.167|57.500|1|595491|Mauritius
-Nagano|36.650|138.170|1|594311|Giappone
-Vladivostok|43.130|131.910|1|587022|Russia
-Irkutsk|52.285|104.284|1|586695|Russia
-Blantyre|-15.790|34.990|1|584877|Malawi
-Kumul|42.827|93.515|0|580000|Cina
-Cuttack|20.470|85.890|0|580000|India
-Chabarovsk|48.455|135.120|1|579000|Russia
-Veracruz|19.177|-96.160|0|578963|Messico
-Kisangani|0.520|25.220|1|578470|Repubblica Democratica del Congo
-Libreville|0.385|9.458|1|578156|Gabon
-Quetzaltenango|14.830|-91.520|1|575263|Guatemala
-Kuching|1.530|110.330|1|570407|Malaysia
-Macao|22.189|113.544|1|568700|Macao
-Bouaké|7.690|-5.030|1|567481|Costa d'Avorio
-Manama|26.236|50.583|1|563920|Bahrein
-Uberlândia|-18.900|-48.280|0|563536|Brasile
-Sorocaba|-23.490|-47.470|0|563281|Brasile
-Mar del Plata|-38.000|-57.580|0|555897|Argentina
-Santiago di Cuba|20.025|-75.821|1|555865|Cuba
-Surakarta|-7.565|110.825|0|555308|Indonesia
-Ribeirão Preto|-21.170|-47.830|0|551267|Brasile
-Orenburg|51.780|55.110|1|550204|Russia
-Tabuk|28.384|36.555|1|547957|Arabia Saudita
-Yining|43.900|81.350|0|542507|Cina
-Vilnius|54.683|25.317|1|542366|Lituania
-Cancún|21.170|-86.830|0|542043|Messico
-Newcastle|-32.930|151.770|0|540796|Australia
-Novokuzneck|53.750|87.115|0|539616|Russia
-Matamoros|25.880|-97.500|0|538785|Messico
-Tomsk|56.495|84.975|1|535479|Russia
-Matsuyama|33.846|132.766|1|533541|Giappone
-Rouen|49.430|1.080|1|532559|Francia
-Oaxaca de Juárez|17.083|-96.670|1|530728|Messico
-Beira|-19.820|34.870|1|530604|Mozambico
-Hamadan|34.796|48.515|1|528256|Iran
-Gold Coast|-28.082|153.448|0|527660|Australia
-Vancouver|45.630|-122.640|0|525802|Stati Uniti d'America
-Rjazan'|54.620|39.720|1|520173|Russia
-Tjumen'|57.140|65.530|1|519119|Russia
-Banda Aceh|5.550|95.320|1|513698|Indonesia
-Salta|-24.783|-65.417|1|512686|Argentina
-Penza|53.180|45.000|1|512602|Russia
-Suez|30.005|32.550|0|508335|Egitto
-Kashgar|39.476|75.970|0|506640|Cina
-Gaza|31.530|34.445|1|505700|Palestina
-Edimburgo|55.948|-3.219|1|504966|Regno Unito
-Annaba|36.920|7.760|1|503524|Algeria
-Akola|20.710|77.010|0|503502|India
-Astrachan'|46.349|48.055|1|502533|Russia
-Bari|41.114|16.873|1|500577|Italia
-Macapá|0.033|-51.050|1|499166|Brasile
-Skopje|42.000|21.433|1|494087|Macedonia del Nord
-Mwanza|-2.520|32.930|1|493944|Tanzania
-Colorado Springs|38.863|-104.792|0|493654|Stati Uniti d'America
-Wuwei|37.928|102.641|0|493092|Cina
-Porto Sudan|19.616|37.216|1|489725|Sudan
-Santa Fe|-31.624|-60.690|1|489505|Argentina
-Bologna|44.500|11.340|1|488172|Italia
-Saharanpur|29.970|77.550|0|484873|India
-Gulbarga|17.350|76.820|0|483615|India
-Feira de Santana|-12.250|-38.970|0|481911|Brasile
-Tuxtla Gutiérrez|16.750|-93.150|1|481128|Messico
-Herat|34.330|62.170|1|481009|Afghanistan
-Yazd|31.920|54.370|1|477905|Iran
-Hargheisa|9.560|44.065|1|477876|Somaliland
-Kemerovo|55.340|86.090|1|477090|Russia
-Şımkent|42.320|69.595|1|465392|Kazakistan
-Pristina|42.667|21.166|1|465186|Kosovo
-Bloemfontein|-29.120|26.230|1|463064|Sudafrica
-Bandar Abbas|27.204|56.272|1|461499|Iran
-Iquitos|-3.750|-73.250|1|458729|Perù
-Mazar-i Sharif|36.700|67.100|1|458151|Afghanistan
-Kirov|58.590|49.670|1|457437|Russia
-Karaganda|49.885|73.115|1|451800|Kazakistan
-Belfast|54.594|-5.928|1|450406|Regno Unito
-Baguio|16.430|120.570|1|447824|Filippine
-San Juan|-31.550|-68.520|1|447048|Argentina
-Balikpapan|-1.250|116.830|0|445905|Indonesia
-Bamenda|5.960|10.150|1|445299|Camerun
-Wuzhou|23.480|111.320|0|442315|Cina
-Strasburgo|48.580|7.750|1|439972|Francia
-San Cristóbal|7.770|-72.250|1|438798|Venezuela
-Nantes|47.210|-1.590|1|438537|Francia
-Garoua|9.300|13.390|1|436899|Camerun
-Nagasaki|32.765|129.885|1|435455|Giappone
-Kaliningrad|54.700|20.497|1|434954|Russia
-Laredo|27.506|-99.507|0|434768|Stati Uniti d'America
-Welkom|-27.970|26.730|0|431944|Sudafrica
-Brjansk|53.260|34.430|1|427236|Russia
-Bratislava|48.150|17.117|1|423737|Slovacchia
-Baton Rouge|30.458|-91.140|1|422072|Stati Uniti d'America
-Asyūṭ|27.190|31.180|1|420585|Egitto
-Kolwezi|-10.717|25.472|1|418000|Repubblica Democratica del Congo
-Magnitogorsk|53.423|58.980|0|413351|Russia
-Gifu|35.423|136.763|1|412895|Giappone
-Huancayo|-12.080|-75.200|1|412733|Perù
-Oujda|34.690|-1.910|1|409391|Marocco
-Hotan|37.100|79.927|0|408894|Cina
-Kitwe|-12.810|28.220|0|404901|Zambia
-Zanzibar|-6.160|39.200|1|403658|Tanzania
-Bissau|11.865|-15.598|1|403339|Guinea-Bissau
-Mbale|1.090|34.170|1|402368|Uganda
-Cassala|15.460|36.390|1|401477|Sudan
-Tver'|56.860|35.890|1|400212|Russia
-Surgut|61.260|73.425|0|400000|Russia
-Columbia|33.997|-81.031|1|398093|Stati Uniti d'America
-Chiang Mai|18.800|98.980|1|397211|Thailandia
-Piura|-5.210|-80.630|1|396932|Perù
-Tallinn|59.434|24.728|1|394024|Estonia
-Wellington|-41.292|174.777|1|393400|Nuova Zelanda
-Al-Ubayyid|13.183|30.217|1|393311|Sudan
-Nyala|12.060|24.890|1|392373|Sudan
-Nampula|-15.136|39.293|1|388526|Mozambico
-Iloilo|10.705|122.545|0|387681|Filippine
-Misurata|32.380|15.100|1|386120|Libia
-Pasto|1.214|-77.281|1|382236|Colombia
-Caxias do Sul|-29.180|-51.170|0|381270|Brasile
-Nižnij Tagil|57.920|59.975|0|381116|Russia
-Des Moines|41.580|-93.620|1|380655|Stati Uniti d'America
-Xichang|27.880|102.300|0|379993|Cina
-Sebastopoli|44.604|33.524|1|379200|Russia
-Vigo|42.220|-8.730|0|378952|Spagna
-Las Palmas de Gran Canaria|28.100|-15.430|1|378495|Spagna
-Manizales|5.060|-75.520|1|375848|Colombia
-Manukau|-37.000|174.885|0|375600|Nuova Zelanda
-La Valletta|35.900|14.515|1|368250|Malta
-Mazatlán|23.221|-106.420|0|368204|Messico
-Gorontalo|0.550|123.070|0|365497|Indonesia
-Larkana|27.562|68.207|0|364033|Pakistan
-Christchurch|-43.535|172.630|1|363200|Nuova Zelanda
-Stavropol'|45.050|41.980|1|363064|Russia
-Bhagalpur|25.230|86.980|0|361548|India
-Maseru|-29.317|27.483|1|361324|Lesotho
-Cusco|-13.525|-71.972|1|361182|Perù
-Ulan-Udė|51.825|107.625|1|360278|Russia
-Bobo-Dioulasso|11.180|-4.290|1|360106|Burkina Faso
-Halifax|44.650|-63.600|1|359111|Canada
-Taraz|42.900|71.365|1|358153|Kazakistan
-Posadas|-27.358|-55.885|1|357119|Argentina
-Arcangelo|64.575|40.545|1|356051|Russia
-Ambon|-3.717|128.200|1|355596|Indonesia
-Safi|32.320|-9.240|1|353476|Marocco
-Eldoret|0.520|35.270|0|353381|Kenya
-Chimbote|-9.070|-78.570|0|349846|Perù
-Nuevo Laredo|27.500|-99.550|0|349550|Messico
-Spokane|47.670|-117.420|0|347705|Stati Uniti d'America
-Nur-Sultan|51.181|71.428|1|345604|Kazakistan
-Mérida|8.570|-71.183|1|345489|Venezuela
-Arusha|-3.360|36.670|1|341136|Tanzania
-Chitungwiza|-18.000|31.100|0|340360|Zimbabwe
-East London|-32.970|27.870|0|338627|Sudafrica
-Boise|43.609|-116.227|1|338071|Stati Uniti d'America
-Kōchi|33.562|133.538|1|335570|Giappone
-Nakhon Ratchasima|15.000|102.100|1|334984|Thailandia
-Montes Claros|-16.720|-43.860|0|332379|Brasile
-Bujumbura|-3.376|29.360|1|331700|Burundi
-Wŏnsan|39.160|127.431|1|329207|Corea del Nord
-Pavlodar|52.300|76.950|1|329002|Kazakistan
-Reno|39.530|-119.820|0|328585|Stati Uniti d'America
-Canberra|-35.283|149.129|1|327700|Australia
-Soči|43.590|39.730|0|327608|Russia
-Montpellier|43.610|3.870|1|327254|Francia
-Susa|35.830|10.625|1|327004|Tunisia
-Iași|47.168|27.575|1|325914|Romania
-Miyazaki|31.918|131.418|1|324384|Giappone
-Cordova|37.880|-4.770|0|321376|Spagna
-Smolensk|54.783|32.047|1|320991|Russia
-Ciudad del Este|-25.517|-54.616|1|320872|Paraguay
-Pelotas|-31.750|-52.330|0|320674|Brasile
-Maroua|10.596|14.325|1|319941|Camerun
-Bukhara|39.780|64.430|1|319476|Uzbekistan
-Murmansk|68.970|33.100|1|319263|Russia
-Öskemen|49.990|82.615|1|319067|Kazakistan
-Nuova Delhi|28.600|77.200|1|317797|India
-Fayyum|29.310|30.840|1|316772|Egitto
-Lubiana|46.055|14.515|1|314807|Slovenia
-Assuan|24.088|32.899|1|313442|Egitto
-Semej|50.435|80.275|1|311353|Kazakistan
-Pucallpa|-8.369|-74.535|1|310750|Perù
-Antofagasta|-23.650|-70.400|1|309832|Cile
-Čita|52.055|113.465|1|308500|Russia
-Vitória da Conquista|-14.850|-40.840|0|308204|Brasile
-Nal'čik|43.498|43.618|1|307866|Russia
-Porto Velho|-8.750|-63.900|1|306180|Brasile
-Costanza|44.203|28.610|1|303399|Romania
-Hakodate|41.795|140.740|0|302984|Giappone
-Jinja|0.440|33.200|1|301619|Uganda
-Brėst|52.100|23.700|1|300715|Bielorussia
-Qyzylorda|44.800|65.465|1|300000|Kazakistan
-Porto-Novo|6.483|2.617|1|300000|Benin
-Bandar Seri Begawan|4.883|114.933|1|296500|Brunei
-Port of Spain|10.652|-61.517|1|294934|Trinidad e Tobago
-Vologda|59.210|39.920|1|294889|Russia
-Makurdi|7.730|8.530|1|292645|Nigeria
-Mbeya|-8.890|33.430|1|291649|Tanzania
-Cagliari|39.222|9.104|1|291511|Italia
-Victoria|48.433|-123.350|1|289625|Canada
-Sinŭiju|40.086|124.421|1|288112|Corea del Nord
-Cuenca|-2.900|-79.000|1|286878|Ecuador
-Port Moresby|-9.465|147.193|1|283733|Papua Nuova Guinea
-Kupang|-10.179|123.583|1|282396|Indonesia
-Žytomyr|50.246|28.662|1|282192|Ucraina
-Tacna|-18.000|-70.250|1|280098|Perù
-Ica|-14.068|-75.725|1|279420|Perù
-Kaolack|14.150|-16.100|1|277812|Senegal
-Berna|46.917|7.467|1|275329|Svizzera
-Mbandaka|0.040|18.260|1|274996|Repubblica Democratica del Congo
-Venezia|45.439|12.335|1|270816|Italia
-Malmö|55.599|13.023|1|269349|Svezia
-Nancy|48.684|6.200|1|268976|Francia
-Windhoek|-22.570|17.084|1|268132|Namibia
-Petrozavodsk|61.781|34.361|1|265025|Russia
-Georgetown|6.802|-58.167|1|264350|Guyana
-Aqtöbe|50.280|57.170|1|262457|Kazakistan
-Rio Branco|-9.967|-67.800|1|257642|Brasile
-Paramaribo|5.835|-55.167|1|254169|Suriname
-Fort-de-France|14.610|-61.080|1|253995|Francia
-Al-Fashir|13.630|25.350|1|252609|Sudan
-Morogoro|-6.820|37.660|1|250902|Tanzania
-Jackson|32.299|-90.185|1|250902|Stati Uniti d'America
-Arua|3.020|30.900|1|250000|Uganda
-Matadi|-5.817|13.450|1|245862|Repubblica Democratica del Congo
-Neuquén|-38.950|-68.060|1|242092|Argentina
-Jakutsk|62.035|129.735|1|235600|Russia
-Boa Vista|2.816|-60.666|1|235150|Brasile
-Türkmenabat|39.110|63.580|1|234817|Turkmenistan
-Dili|-8.559|125.579|1|234331|Timor Est
-Clermont-Ferrand|45.780|3.080|1|233050|Francia
-Maradi|13.492|7.096|1|232555|Niger
-Zinder|13.800|8.983|1|230358|Niger
-Nukus|42.470|59.615|1|230006|Uzbekistan
-Salem|44.928|-123.024|1|229010|Stati Uniti d'America
-Nassau|25.083|-77.350|1|227940|Bahamas
-Iquique|-20.250|-70.130|1|227499|Cile
-Pondicherry|11.935|79.830|1|227411|India
-Groznyj|43.319|45.699|1|226100|Russia
-Novi Sad|45.250|19.850|1|225457|Serbia
-Sucre|-19.041|-65.260|1|224838|Bolivia
-Nicosia|35.167|33.367|1|224300|Cipro
-Colima|19.230|-103.720|1|223287|Messico
-Banja Luka|44.780|17.180|1|221738|Bosnia ed Erzegovina
-Formosa|-26.173|-58.183|1|221383|Argentina
-Blagoveščensk|50.267|127.533|1|221296|Russia
-Tallahassee|30.450|-84.280|1|221222|Stati Uniti d'America
-Lhasa|29.645|91.100|1|219599|Cina
-Dodoma|-6.183|35.750|1|218269|Tanzania
-Orléans|47.900|1.900|1|217301|Francia
-Colombo|6.932|79.858|1|217000|Sri Lanka
-Trieste|45.650|13.800|1|216035|Italia
-Bergen|60.391|5.325|1|213585|Norvegia
-Rennes|48.100|-1.670|1|209375|Francia
-Gaborone|-24.646|25.912|1|208411|Botswana
-Yamoussoukro|6.818|-5.276|1|206499|Costa d'Avorio
-San Francisco de Campeche|19.830|-90.500|1|205212|Messico
-Funchal|32.650|-16.880|1|204767|Portogallo
-Pskov|57.830|28.330|1|201990|Russia
-Montgomery|32.362|-86.279|1|198325|Stati Uniti d'America
-Reims|49.250|4.030|1|196565|Francia
-Bridgetown|13.102|-59.617|1|191152|Barbados
-Caen|49.184|-0.350|1|190099|Francia
-Saint-Denis|-20.879|55.448|1|190047|Francia
-La Paz|24.140|-110.320|1|189767|Messico
-Kabwe|-14.440|28.450|1|188979|Zambia
-Quelimane|-17.880|36.890|1|188964|Mozambico
-Parakou|9.340|2.620|1|188853|Benin
-El Ayun|27.150|-13.200|1|188084|Marocco
-Petropavlovsk-Kamčatskij|53.062|158.623|1|187282|Russia
-Gibilterra|36.128|-5.346|1|187083|Gibraltar
-Arica|-18.500|-70.290|1|185999|Cile
-Fianarantsoa|-21.433|47.083|1|184184|Madagascar
-Atyrau|47.113|51.920|1|182753|Kazakistan
-Sittwe|20.140|92.880|1|179032|Birmania
-Mary|37.600|61.833|1|178708|Turkmenistan
-Južno-Sachalinsk|46.965|142.740|1|176484|Russia
-Regina|50.450|-104.617|1|176183|Canada
-Suva|-18.133|178.442|1|175399|Figi
-Puerto Montt|-41.470|-72.930|1|174629|Cile
-Digione|47.330|5.030|1|169946|Francia
-Jayapura|-2.533|140.700|1|169341|Indonesia
-Nzérékoré|7.760|-8.830|1|168121|Guinea
-Abakan|53.704|91.445|1|167289|Russia
-Reykjavík|64.143|-21.937|1|166212|Islanda
-Livingstone|-17.860|25.860|1|165480|Zambia
-Geneina|13.450|22.440|1|162981|Sudan
-Malakal|9.537|31.656|1|160765|South Sudan
-Valdivia|-39.822|-73.233|1|159599|Cile
-Tarija|-21.517|-64.750|1|159269|Bolivia
-Abéché|13.840|20.830|1|158317|Ciad
-Surat Thani|9.150|99.340|1|157627|Thailandia
-Olympia|47.038|-122.899|1|156984|Stati Uniti d'America
-Moundou|8.550|16.090|1|156705|Ciad
-Gondar|12.610|37.460|1|156230|Etiopia
-Malabo|3.750|8.783|1|155963|Guinea Equatoriale
-Batumi|41.600|41.630|1|155542|Georgia
-Battambang|13.100|103.200|1|154773|Cambogia
-Mahajanga|-15.670|46.345|1|154657|Madagascar
-La Serena|-29.900|-71.250|1|154521|Cile
-Limoges|45.830|1.250|1|152199|Francia
-Benguela|-12.578|13.407|1|151226|Angola
-Perugia|43.110|12.390|1|149125|Italia
-Hamilton|-37.778|175.290|1|148200|Nuova Zelanda
-Trondheim|63.417|10.417|1|147139|Norvegia
-Gulu|2.780|32.280|1|146858|Uganda
-Willemstad|12.112|-68.872|1|146813|Curaçao
-Podgorica|42.466|19.266|1|145850|Montenegro
-Goma|-1.679|29.222|1|144124|Repubblica Democratica del Congo
-Amiens|49.900|2.300|1|143086|Francia
-Namibe|-15.190|12.160|1|132900|Angola
-Topeka|39.050|-95.670|1|132091|Stati Uniti d'America
-Papeete|-17.533|-149.567|1|131695|Polinesia francese
-Saint John's|47.585|-52.681|1|131469|Canada
-Lae|-6.733|146.990|1|131052|Papua Nuova Guinea
-Tete|-16.170|33.580|1|129316|Mozambico
-Copiapó|-27.372|-70.330|1|129280|Cile
-Xai-Xai|-25.040|33.640|1|128805|Mozambico
-Moroni|-11.704|43.240|1|128698|Comore
-Besançon|47.230|6.030|1|128426|Francia
-Wau|7.700|27.990|1|127384|South Sudan
-Malanje|-9.540|16.340|1|125856|Angola
-Lubango|-14.910|13.490|1|125632|Angola
-Charleston|38.350|-81.633|1|123799|Stati Uniti d'America
-Ségou|13.440|-6.260|1|122952|Mali
-Hagåtña|13.470|144.750|1|122411|Guam
-Bandundu|-3.310|17.380|1|118211|Repubblica Democratica del Congo
-Agadez|16.996|7.983|1|117770|Niger
-Dunedin|-45.885|170.491|1|117700|Nuova Zelanda
-Punta Arenas|-53.165|-70.940|1|117430|Cile
-Gao|16.267|-0.050|1|116967|Mali
-Port-Gentil|-0.720|8.780|1|116836|Gabon
-Tahoua|14.900|5.260|1|115956|Niger
-Sri Jayawardenapura Kotte|6.900|79.950|1|115826|Sri Lanka
-Toliara|-23.357|43.690|1|115319|Madagascar
-Kankan|10.390|-9.310|1|114009|Guinea
-Praia|14.917|-23.517|1|113364|Capo Verde
-Male|4.172|73.509|1|112927|Maldive
-Giuba|4.830|31.580|1|111975|South Sudan
-Kandy|7.280|80.670|1|111701|Sri Lanka
-Santa Rosa|-36.620|-64.300|1|111424|Argentina
-Pemba|-12.983|40.532|1|110643|Mozambico
-Mzuzu|-11.460|34.020|1|110201|Malawi
-David|8.433|-82.433|1|110037|Panama
-Siem Reap|13.367|103.850|1|109398|Cambogia
-Kyzyl|51.707|94.383|1|108240|Russia
-Trento|46.080|11.120|1|107808|Italia
-Lussemburgo|49.612|6.130|1|107260|Lussemburgo
-Assab|13.010|42.730|1|105496|Eritrea
-Ancona|43.600|13.500|1|100507|Italia
-Sebha|27.033|14.433|1|100249|Libia
-Thimphu|27.473|89.639|1|98676|Bhutan
-Macallè|13.500|39.470|1|95856|Etiopia
-Magadan|59.575|150.810|1|95282|Russia
-Catanzaro|38.900|16.600|1|95251|Italia
-Darwin|-12.425|130.850|1|93080|Australia
-Numea|-22.263|166.444|1|93060|Nuova Caledonia
-Santa Fe|35.687|-105.937|1|92681|Stati Uniti d'America
-Mbabane|-26.317|31.133|1|90138|eSwatini
-Francistown|-21.170|27.500|1|89979|Botswana
-São Tomé|0.337|6.730|1|88219|São Tomé e Príncipe
-Ebolowa|2.900|11.150|1|87875|Camerun
-Nouadhibou|20.900|-17.056|1|86738|Mauritania
-Chipata|-13.630|32.640|1|85963|Zambia
-Poitiers|46.583|0.333|1|85960|Francia
-Río Gallegos|-51.633|-69.217|1|85700|Argentina
-Limón|10.000|-83.033|1|85001|Costa Rica
-Trinidad|-14.833|-64.900|1|84259|Bolivia
-Mbarara|-0.600|30.650|1|83700|Uganda
-Antsiranana|-12.277|49.312|1|82937|Madagascar
-Sukhumi|43.020|41.020|1|81546|Georgia
-Hobart|-42.850|147.295|1|80870|Australia
-Atakpamé|7.530|1.120|1|80683|Togo
-Erdenet|49.053|104.118|1|79647|Mongolia
-Kayes|14.450|-11.440|1|77207|Mali
-Honiara|-9.438|159.950|1|76328|Isole Salomone
-Tamanrasset|22.785|5.523|1|76000|Algeria
-Bombo|0.583|32.533|1|75000|Uganda
-Cheyenne|41.140|-104.820|1|72927|Stati Uniti d'America
-Potenza|40.642|15.799|1|69060|Italia
-Timbuctù|16.767|-3.017|1|68872|Mali
-Oranjestad|12.522|-70.026|1|68775|Aruba
-L'Aquila|42.350|13.390|1|68503|Italia
-Türkmenbaşy|40.023|52.970|1|68292|Turkmenistan
-Putrajaya|2.933|101.695|1|67964|Malaysia
-Masaka|-0.330|31.730|1|65373|Uganda
-Bismarck|46.808|-100.783|1|63871|Stati Uniti d'America
-Kristiansand|58.146|7.975|1|63814|Norvegia
-Bambari|5.762|20.667|1|62098|Repubblica Centrafricana
-Apia|-13.836|-171.769|1|61916|Samoa
-Caienna|4.933|-52.330|1|61550|Francia
-Ponta Delgada|37.748|-25.667|1|61526|Portogallo
-Leticia|-4.201|-69.955|1|59575|Colombia
-Mount Hagen|-5.863|144.217|1|59064|Papua Nuova Guinea
-Napier|-39.490|176.926|1|57800|Nuova Zelanda
-Vaasa|63.100|21.600|1|57014|Finlandia
-Ajaccio|41.927|8.728|1|54364|Francia
-Andorra la Vella|42.511|1.527|1|53998|Andorra
-Puerto Ayacucho|5.664|-67.624|1|52526|Venezuela
-Tromsø|69.635|18.992|1|52436|Norvegia
-Hamilton|32.294|-64.784|1|52320|Bermuda
-Campobasso|41.563|14.656|1|50762|Italia
-Kingstown|13.156|-61.220|1|49485|Saint Vincent e Grenadine
-Luleå|65.597|22.158|1|48638|Svezia
-Serowe|-22.390|26.710|1|48573|Botswana
-Coyhaique|-45.570|-72.070|1|45787|Cile
-Atar|20.517|-13.050|1|44265|Mauritania
-Port Vila|-17.733|168.317|1|44040|Vanuatu
-Banjul|13.454|-16.592|1|43094|Gambia
-Franceville|-1.633|13.583|1|42967|Gabon
-Fort Portal|0.671|30.275|1|42670|Uganda
-Nukuʻalofa|-21.139|-175.221|1|42620|Tonga
-Charlottetown|46.249|-63.131|1|42402|Canada
-Goroka|-6.083|145.385|1|39699|Papua Nuova Guinea
-Helena|46.593|-112.035|1|38725|Stati Uniti d'America
-Castries|14.008|-60.993|1|37963|Saint Lucia
-Principato di Monaco|43.740|7.407|1|36371|Principato di Monaco
-Vaduz|47.134|9.517|1|36281|Liechtenstein
-Douglas|54.149|-4.480|1|35854|Isola di Man
-Saint John's|17.118|-61.850|1|35499|Antigua e Barbuda
-Rovaniemi|66.500|25.716|1|34781|Finlandia
-Aosta|45.737|7.315|1|34062|Italia
-Durazno|-33.410|-56.510|1|34037|Uruguay
-Saint George's|12.053|-61.742|1|33734|Grenada
-Victoria|-4.617|55.450|1|33576|Seychelles
-Choibalsan|48.067|114.506|1|33376|Mongolia
-Leh|34.162|77.572|1|30870|India
-Juneau|58.303|-134.401|1|30711|Stati Uniti d'America
-Hovd|48.017|91.633|1|30500|Mongolia
-Città di San Marino|43.936|12.442|1|29579|San Marino
-Swakopmund|-22.669|14.535|1|29491|Namibia
-Tarawa Sud|1.338|173.018|1|28802|Kiribati
-Dongola|19.167|30.483|1|26404|Sudan
-Rawson|-43.300|-65.100|1|26335|Argentina
-Majuro|7.103|171.380|1|25400|Isole Marshall
-Otjiwarongo|-20.460|16.640|1|24815|Namibia
-Ramallah|31.903|35.206|1|24599|Palestina
-Saint-Laurent-du-Maroni|5.498|-54.033|1|24287|Francia
-Augusta|44.311|-69.780|1|24042|Stati Uniti d'America
-Roseau|15.301|-61.387|1|23336|Dominica
-Whitehorse|60.717|-135.050|1|23276|Canada
-Basseterre|17.302|-62.717|1|21887|Saint Kitts e Nevis
-Kaedi|16.150|-13.500|1|21656|Senegal
-Yellowknife|62.442|-114.397|1|19234|Canada
-Keetmanshoop|-26.574|18.130|1|18039|Namibia
-Dispur|26.144|91.767|1|16140|India
-Belmopan|17.252|-88.767|1|15220|Belize
-Lüderitz|-26.648|15.159|1|15137|Namibia
-Dalanzadgad|43.584|104.440|1|15093|Mongolia
-Nuuk|64.198|-51.733|1|14798|Groenlandia
-Pierre|44.368|-100.351|1|13879|Stati Uniti d'America
-Menongue|-14.667|17.700|1|13030|Angola
-Obo|5.400|26.500|1|12887|Repubblica Centrafricana
-Pago Pago|-14.277|-170.707|1|12576|Samoa Americane
-Ndélé|8.409|20.653|1|11764|Repubblica Centrafricana
-Mariehamn|60.097|19.949|1|10682|Isole Åland
-Anadyr'|64.737|177.475|1|10332|Russia
-Lobamba|-26.467|31.200|1|9782|eSwatini
-Rabaul|-4.205|152.143|1|8074|Papua Nuova Guinea
-Melekeok|7.487|134.627|1|7026|Palau
-Iqaluit|63.750|-68.500|1|6124|Canada
-Mitú|1.198|-70.174|1|5917|Colombia
-Cockburn Town|21.466|-71.136|1|5801|Turks e Caicos
-Funafuti|-8.517|179.217|1|4749|Tuvalu
-Palikir|6.917|158.150|1|4645|Stati Federati di Micronesia
-George Town|19.295|-81.372|1|4268|Isole Cayman
-Palana|59.084|159.950|1|3671|Russia
-Stanley|-51.700|-57.850|1|2213|Isole Falkland
-Ayoun el-Atrouss|16.667|-9.617|1|1423|Mauritania
-Longyearbyen|78.221|15.621|1|1232|Svalbard and Jan Mayen Islands
-Città del Vaticano|41.903|12.453|1|832|Città del Vaticano
-Qaanaaq|77.467|-69.230|1|616|Groenlandia
-Bir Lehlu|26.119|-9.653|1|500|Sahara Occidentale
-Moroto|2.540|34.640|1|371|Uganda
-Basse-Terre|16.010|-61.705|1|307|Francia
+Tokyo;Tokyo;Τόκιο;Tokio;Tokyo;Tokio|35.687|139.749|1|35676000|135
+New York;New York City;Νέα Υόρκη;Nueva York;New York;New York City|40.722|-73.996|0|19040000|16
+Città del Messico;Mexico City;Πόλη του Μεξικού;Ciudad de México;Mexico;Mexiko-Stadt|19.444|-99.133|1|19028000|109
+Mumbai;Mumbai;Μουμπάι;Bombay;Bombay;Mumbai|19.068|72.876|1|18978000|144
+San Paolo;São Paulo;Σάο Πάολο;São Paulo;São Paulo;São Paulo|-23.557|-46.627|1|18845000|210
+Delhi;Delhi;Δελχί;Delhi;Delhi;Delhi|28.672|77.228|0|15926000|144
+Shanghai;Shanghai;Σαγκάη;Shanghái;Shanghai;Shanghai|31.218|121.435|1|14987000|195
+Calcutta;Kolkata;Καλκούτα;Calcuta;Calcutta;Kalkutta|22.570|88.369|1|14787000|144
+Dacca;Dhaka;Ντάκα;Dacca;Dacca;Dhaka|23.725|90.407|1|12797394|220
+Buenos Aires;Buenos Aires;Μπουένος Άιρες;Buenos Aires;Buenos Aires;Buenos Aires|-34.611|-58.433|1|12795000|231
+Los Angeles;Los Angeles;Λος Άντζελες;Los Ángeles;Los Angeles;Los Angeles|34.049|-118.232|0|12500000|16
+Karachi;Karachi;Καράτσι;Karachi;Karachi;Karatschi|24.872|66.988|1|12130000|86
+Il Cairo;Cairo;Κάιρο;El Cairo;Le Caire;Kairo|30.052|31.248|1|11893000|176
+Rio de Janeiro;Rio de Janeiro;Ρίο ντε Τζανέιρο;Río de Janeiro;Rio de Janeiro;Rio de Janeiro|-22.907|-43.212|1|11748000|210
+Osaka;Osaka;Οσάκα;Osaka;Osaka;Ōsaka|34.691|135.504|1|11294000|135
+Pechino;Beijing;Πεκίνο;Pekín;Pékin;Peking|39.902|116.394|1|11106000|195
+Manila;Manila;Μανίλα;Manila;Manille;Manila|14.606|120.980|1|11100000|80
+Mosca;Moscow;Μόσχα;Moscú;Moscou;Moskau|55.754|37.614|1|10452000|75
+Istanbul;Istanbul;Κωνσταντινούπολη;Estambul;Istanbul;Istanbul|41.018|28.974|1|10061000|36
+Parigi;Paris;Παρίσι;París;Paris;Paris|48.858|2.353|1|9904000|160
+Seul;Seoul;Σεούλ;Seúl;Séoul;Seoul|37.568|126.998|1|9796000|55
+Lagos;Lagos;Λάγος;Lagos;Lagos;Lagos|6.445|3.390|1|9466000|90
+Giacarta;Jakarta;Τζακάρτα;Yakarta;Jakarta;Jakarta|-6.172|106.827|1|9125000|143
+Chicago;Chicago;Σικάγο;Chicago;Chicago;Chicago|41.848|-87.635|0|8990000|16
+Canton;Guangzhou;Κουανγκτσόου;Cantón;Canton;Guangzhou|23.125|113.262|1|8829000|195
+Londra;London;Λονδίνο;Londres;Londres;London|51.502|-0.119|1|8567000|31
+Lima;Lima;Λίμα;Lima;Lima;Lima|-12.046|-77.052|1|8012000|81
+Teheran;Tehran;Τεχεράνη;Teherán;Téhéran;Teheran|35.674|51.422|1|7873000|142
+Kinshasa;Kinshasa;Κινσασά;Kinsasa;Kinshasa;Kinshasa|-4.328|15.313|1|7843000|191
+Bogotà;Bogotá;Μπογκοτά;Bogotá;Bogota;Bogotá|4.598|-74.085|1|7772000|194
+Shenzhen;Shenzhen;Σεντσέν;Shenzhen;Shenzhen;Shenzhen|22.548|114.061|0|7581000|195
+Wuhan;Wuhan;Ουχάν;Wuhan;Wuhan;Wuhan|30.582|114.268|1|7243000|195
+Hong Kong;Hong Kong;Χονγκ Κονγκ;Hong Kong;Hong Kong;Hongkong|22.307|114.183|1|7206000|197
+Tientsin;Tianjin;Τιεντσίν;Tianjin;Tianjin;Tianjin|39.083|117.197|1|7180000|195
+Chennai;Chennai;Τσεννάι;Chennai;Chennai;Chennai|13.092|80.278|1|7163000|144
+Taipei;Taipei;Ταϊπέι;Taipéi;Taipei;Taipeh|25.036|121.568|1|6900273|45
+Bangalore;Bengaluru;Μπανγκαλόρ;Bangalore;Bangalore;Bengaluru|12.972|77.558|1|6787000|144
+Bangkok;Bangkok;Μπανγκόκ;Bangkok;Bangkok;Bangkok|13.752|100.515|1|6704000|42
+Lahore;Lahore;Λαχόρη;Lahore;Lahore;Lahore|31.562|74.348|1|6577000|86
+Chongqing;Chongqing;Τσονγκίνγκ;Chongqing;Chongqing;Chongqing|29.567|106.593|1|6461000|195
+Hyderabad;Hyderabad;Χαϊντεραμπάντ;Hyderabad;Hyderabad;Hyderabad|17.402|78.478|1|6376000|144
+Amaravati;Amaravati;Αμαραβάτι;Amaravati;Amaravati;Amaravati|16.534|80.524|1|5800000|144
+Santiago del Cile;Santiago;Σαντιάγο;Santiago de Chile;Santiago;Santiago de Chile|-33.440|-70.651|1|5720000|198
+Miami;Miami;Μαϊάμι;Miami;Miami;Miami|25.790|-80.226|0|5585000|16
+Belo Horizonte;Belo Horizonte;Μπέλο Οριζόντε;Belo Horizonte;Belo Horizonte;Belo Horizonte|-19.913|-43.917|1|5575000|210
+Madrid;Madrid;Μαδρίτη;Madrid;Madrid;Madrid|40.402|-3.685|1|5567000|54
+Filadelfia;Philadelphia;Φιλαδέλφεια;Filadelfia;Philadelphie;Philadelphia|39.946|-75.180|0|5492000|16
+Ahmedabad;Ahmedabad;Αχμενταμπάντ;Ahmedabad;Ahmedabad;Ahmedabad|23.032|72.578|0|5375000|144
+Ho Chi Minh;Ho Chi Minh City;Χο Τσι Μινχ;Ciudad Ho Chi Minh;Hô Chi Minh-Ville;Ho-Chi-Minh-Stadt|10.762|106.703|1|5314000|3
+Toronto;Toronto;Τορόντο;Toronto;Toronto;Toronto|43.665|-79.389|1|5213000|202
+Singapore;Singapore;Σιγκαπούρη;Singapur;Singapour;Singapur|1.295|103.854|1|5183700|62
+Luanda;Luanda;Λουάντα;Luanda;Luanda;Luanda|-8.836|13.232|1|5172900|233
+Baghdad;Baghdad;Βαγδάτη;Bagdad;Bagdad;Bagdad|33.341|44.392|1|5054000|141
+Barcellona;Barcelona;Βαρκελώνη;Barcelona;Barcelone;Barcelona|41.385|2.181|1|4920000|54
+Dallas;Dallas;Ντάλας;Dallas;Dallas;Dallas|32.772|-96.795|0|4798000|16
+Shenyang;Shenyang;Σενγιάνγκ;Shenyang;Shenyang;Shenyang|41.807|123.448|1|4787000|195
+Khartum;Khartoum;Χαρτούμ;Jartum;Khartoum;Khartum|15.590|32.532|1|4754000|52
+Pune;Pune;Πούνε;Pune;Pune;Pune|18.516|73.852|0|4672000|144
+Sydney;Sydney;Σίδνεϊ;Sídney;Sydney;Sydney|-33.871|151.213|1|4630000|225
+San Pietroburgo;Saint Petersburg;Αγία Πετρούπολη;San Petersburgo;Saint-Pétersbourg;Sankt Petersburg|59.941|30.314|1|4553000|75
+Chittagong;Chattogram;Τσιταγκόνγκ;Chittagong;Chittagong;Chittagong|22.332|91.798|1|4529000|220
+Dongguan;Dongguan;Ντογκουάν;Dongguan;Dongguan;Dongguan|23.022|113.750|0|4528000|195
+Atlanta;Atlanta;Ατλάντα;Atlanta;Atlanta;Atlanta|33.739|-84.368|1|4506000|16
+Boston;Boston;Βοστώνη;Boston;Boston;Boston|42.332|-71.072|1|4467000|16
+Riad;Riyadh;Ριάντ;Riad;Riyad;Riad|24.634|46.720|1|4465000|67
+Houston;Houston;Χιούστον;Houston;Houston;Houston|29.741|-95.348|0|4459000|16
+Hanoi;Hanoi;Ανόι;Hanói;Hanoï;Hanoi|21.035|105.848|1|4378000|3
+Washington;Washington;Ουάσινγκτον;Washington D. C.;Washington;Washington|38.901|-77.011|1|4338000|16
+Guadalajara;Guadalajara;Γουαδαλαχάρα;Guadalajara;Guadalajara;Guadalajara|20.672|-103.332|1|4198000|109
+Melbourne;Melbourne;Μελβούρνη;Melbourne;Melbourne;Melbourne|-37.818|144.973|1|4170000|225
+Alessandria d'Egitto;Alexandria;Αλεξάνδρεια;Alejandría;Alexandrie;Alexandria|31.202|29.948|0|4165000|176
+Chengdu;Chengdu;Τσενγκτού;Chengdu;Chengdu;Chengdu|30.672|104.068|1|4123000|195
+Detroit;Detroit;Ντιτρόιτ;Detroit;Détroit;Detroit|42.334|-83.051|0|4101000|16
+Yangon;Yangon;Γιανγκόν;Rangún;Rangoun;Rangun|16.785|96.165|1|4088000|205
+Xi'an;Xi'an;Σιάν;Xi'an;Xi'an;Xi’an|34.277|108.893|1|4009000|195
+Porto Alegre;Porto Alegre;Πόρτο Αλέγκρε;Porto Alegre;Porto Alegre;Porto Alegre|-30.048|-51.202|1|3917000|210
+Surat;Surat;Σουράτ;Surat;Surate;Surat|21.202|72.838|0|3842000|144
+Abidjan;Abidjan;Αμπιτζάν;Abiyán;Abidjan;Abidjan|5.323|-4.020|1|3802000|189
+Brasilia;Brasília;Μπραζίλια;Brasilia;Brasilia;Brasília|-15.781|-47.918|1|3716996|210
+Ankara;Ankara;Άγκυρα;Ankara;Ankara;Ankara|39.929|32.862|1|3716000|36
+Monterrey;Monterrey;Μοντερρέι;Monterrey;Monterrey;Monterrey|25.672|-100.332|1|3712000|109
+Nanchino;Nanjing;Ναντσίνγκ;Nankín;Nankin;Nanjing|32.052|118.778|1|3679000|195
+Montréal;Montreal;Μόντρεαλ;Montreal;Montréal;Montreal|45.502|-73.585|0|3678000|202
+Guiyang;Guiyang;Κουεϊγιάνγκ;Guiyang;Guiyang;Guiyang|26.582|106.718|1|3662000|195
+Recife;Recife;Ρεσίφε;Recife;Recife;Recife|-8.061|-34.909|1|3651000|210
+Harbin;Harbin;Χαρμπίν;Harbin;Harbin;Harbin|45.752|126.648|1|3621000|195
+Fortaleza;Fortaleza;Φορταλέζα;Fortaleza;Fortaleza;Fortaleza|-3.748|-38.582|1|3602319|210
+Ürümqi;Ürümqi;Ουρούμκι;Urumchi;Ürümqi;Ürümqi|43.807|87.573|1|3575000|195
+Phoenix;Phoenix;Φοίνιξ;Phoenix;Phoenix;Phoenix|33.448|-112.067|1|3551000|16
+Salvador;Salvador;Σαλβαδόρ;Salvador de Bahía;Salvador;Salvador da Bahía|-12.968|-38.482|1|3484000|210
+Pusan;Busan;Μπούσαν;Busan;Pusan;Busan|35.097|129.008|1|3480000|55
+San Francisco;San Francisco;Σαν Φρανσίσκο;San Francisco;San Francisco;San Francisco|37.784|-122.400|0|3450000|16
+Johannesburg;Johannesburg;Γιοχάνεσμπουργκ;Johannesburgo;Johannesbourg;Johannesburg|-26.168|28.028|1|3435000|56
+Berlino;Berlin;Βερολίνο;Berlín;Berlin;Berlin|52.524|13.400|1|3406000|156
+Algeri;Algiers;Αλγέρι;Argel;Alger;Algier|36.765|3.049|1|3354000|235
+Roma;Rome;Ρώμη;Roma;Rome;Rom|41.898|12.481|1|3339000|137
+Pyongyang;Pyongyang;Πιονγιάνγκ;Pionyang;Pyongyang;Pjöngjang|39.021|125.753|1|3300000|89
+Medellín;Medellin;Μεδεγίν;Medellín;Medellín;Medellín|6.277|-75.577|1|3297000|194
+Kabul;Kabul;Καμπούλ;Kabul;Kaboul;Kabul|34.519|69.181|1|3277000|237
+Atene;Athens;Αθήνα;Atenas;Athènes;Athen|37.985|23.731|1|3242000|154
+Nagoya;Nagoya;Ναγκόγια;Nagoya;Nagoya;Nagoya|35.157|136.913|1|3230000|135
+Città del Capo;Cape Town;Κέιπ Τάουν;Ciudad del Cabo;Le Cap;Kapstadt|-33.918|18.433|1|3215000|56
+Changchun;Changchun;Τσανγκτσούν;Changchun;Changchun;Changchun|43.867|125.338|1|3183000|195
+Casablanca;Casablanca;Καζαμπλάνκα;Casablanca;Casablanca;Casablanca|33.602|-7.618|1|3181000|103
+Dalian;Dalian;Νταλιάν;Dalian;Dalian;Dalian|38.925|121.628|0|3167000|195
+Kanpur;Kanpur;Κανπούρ;Kanpur;Kanpur;Kanpur|26.462|80.318|0|3162000|144
+Kano;Kano;Κάνο;Kano;Kano;Kano|12.002|8.518|1|3140000|90
+Tel Aviv;Tel Aviv;Τελ Αβίβ;Tel Aviv;Tel Aviv;Tel Aviv-Jaffa|32.082|34.768|1|3112000|138
+Addis Abeba;Addis Ababa;Αντίς Αμπέμπα;Adís Abeba;Addis-Abeba;Addis Abeba|9.035|38.698|1|3100000|171
+Curitiba;Curitiba;Κουριτίμπα;Curitiba;Curitiba;Curitiba|-25.418|-49.322|1|3084000|210
+Seattle;Seattle;Σιάτλ;Seattle;Seattle;Seattle|47.600|-122.315|0|3074000|16
+Zibo;Zibo;Τζιμπό;Zibo;Zibo;Zibo|36.821|117.996|0|3061000|195
+Gedda;Jeddah;Τζέντα;Yeda;Djeddah;Dschidda|21.519|39.217|0|3012000|67
+Nairobi;Nairobi;Ναϊρόμπι;Nairobi;Nairobi;Nairobi|-1.281|36.815|1|3010000|132
+Hangzhou;Hangzhou;Χανγκτσόου;Hangzhou;Hangzhou;Hangzhou|30.252|120.168|1|3007000|195
+Caracas;Caracas;Καράκας;Caracas;Caracas;Caracas|10.503|-66.919|1|2985000|4
+Milano;Milan;Μιλάνο;Milán;Milan;Mailand|45.472|9.203|1|2945000|137
+Kunming;Kunming;Κουνμίνγκ;Kunming;Kunming;Kunming|25.043|102.697|1|2931000|195
+Dar es Salaam;Dar es Salaam;Νταρ ες Σαλάμ;Dar es-Salaam;Dar es Salam;Daressalam|-6.798|39.266|1|2930000|43
+Jaipur;Jaipur;Τζαϊπούρ;Jaipur;Jaipur;Jaipur|26.923|75.808|1|2917000|144
+San Diego;San Diego;Σαν Ντιέγκο;San Diego;San Diego;San Diego|32.719|-117.151|0|2916000|16
+Taiyuan;Taiyuan;Ταϊγιουάν;Taiyuan;Taiyuan;Taiyuan|37.877|112.543|1|2913000|195
+Francoforte;Frankfurt;Φραγκφούρτη;Fráncfort;Francfort;Frankfurt|50.100|8.675|0|2895000|156
+Tsingtao;Qingdao;Τσινγκτάο;Qingdao;Qingdao;Qingdao|36.092|120.328|0|2866000|195
+Surabaya;Surabaya;Σουραμπάγια;Surabaya;Surabaya;Surabaya|-7.247|112.749|1|2845000|143
+Lisbona;Lisbon;Λισαβόνα;Lisboa;Lisbonne;Lissabon|38.725|-9.147|1|2812000|78
+Jinan;Jinan;Τζινάν;Jinan;Jinan;Jinan|36.677|116.993|1|2798000|195
+Fukuoka;Fukuoka;Φουκουόκα;Fukuoka;Fukuoka;Fukuoka|33.597|130.408|1|2792000|135
+Campinas;Campinas;Καμπίνας;Campinas;Campinas;Campinas|-22.908|-47.056|0|2791000|210
+Kaohsiung;Kaohsiung;Καοσιούνγκ;Kaohsiung;Kaohsiung;Kaohsiung|22.633|120.267|1|2769072|45
+Aleppo;Aleppo;Χαλέπι;Alepo;Alep;Aleppo|36.232|37.168|0|2738000|46
+Durban;Durban;Ντέρμπαν;Durban;Durban;Durban|-29.861|31.011|0|2729000|56
+Kiev;Kyiv;Κίεβο;Kiev;Kiev;Kiew|50.435|30.515|1|2709000|33
+Lucknow;Lucknow;Λάκναου;Lucknow;Lucknow;Lucknow|26.857|80.913|1|2695000|144
+Zhengzhou;Zhengzhou;Τσεντσόου;Zhengzhou;Zhengzhou;Zhengzhou|34.757|113.663|1|2636000|195
+Taichung;Taichung;Ταϊτσούνγκ;Taichung;Taichung;Taichung|24.152|120.682|1|2629323|45
+Ibadan;Ibadan;Ιμπαντάν;Ibadán;Ibadan;Ibadan|7.382|3.928|1|2628000|90
+Minneapolis;Minneapolis;Μινεάπολις;Mineápolis;Minneapolis;Minneapolis|44.982|-93.254|0|2616000|16
+Fuzhou;Fuzhou;Φουτσόου;Fuzhou;Fuzhou;Fuzhou|26.082|119.298|1|2606000|195
+Changsha;Changsha;Τσανγκσά;Changsha;Changsha;Changsha|28.202|112.968|1|2604000|195
+Dakar;Dakar;Ντακάρ;Dakar;Dakar;Dakar|14.718|-17.475|1|2604000|66
+Smirne;İzmir;Σμύρνη;Esmirna;Izmir;Izmir|38.438|27.150|1|2587000|36
+Lanzhou;Lanzhou;Λαντσόου;Lanzhou;Lanzhou;Lanzhou|36.058|103.790|1|2561000|195
+Incheon;Incheon;Ίντσον;Incheon;Incheon;Incheon|37.478|126.640|1|2550000|55
+Sapporo;Sapporo;Σαππόρο;Sapporo;Sapporo;Sapporo|43.077|141.338|1|2544000|135
+Xiamen;Xiamen;Σιαμέν;Xiamen;Xiamen;Xiamen|24.452|118.078|0|2519000|195
+Guayaquil;Guayaquil;Γουαγιακίλ;Guayaquil;Guayaquil;Guayaquil|-2.218|-79.922|1|2514000|177
+George Town;George Town;Τζώρτζταουν;George Town;George Town;George Town|5.414|100.329|1|2500000|115
+San Juan;San Juan;Σαν Χουάν;San Juan;San Juan;San Juan|18.440|-66.130|1|2478905|15
+Mashhad;Mashhad;Μασχάντ;Mashhad;Mechhed;Maschhad|36.272|59.568|1|2469000|142
+Damasco;Damascus;Δαμασκός;Damasco;Damas;Damaskus|33.502|36.298|1|2466000|46
+Nagpur;Nagpur;Ναγκπούρ;Nagpur;Nagpur;Nagpur|21.172|79.088|0|2454000|144
+Jinxi;Lianshan;Τζίνξι;Lianshan;Lianshan;Lianshan|40.752|120.828|0|2426000|195
+Shijiazhuang;Shijiazhuang;Σιτζιατσουάγκ;Shijiazhuang;Shijiazhuang;Shijiazhuang|38.052|114.478|1|2417000|195
+Tunisi;Tunis;Τύνιδα;Túnez;Tunis;Tunis|36.803|10.180|1|2412500|37
+Vienna;Vienna;Βιέννη;Viena;Vienne;Wien|48.202|16.365|1|2400000|224
+Jilin;Jilin City;Τζίλιν Σίτι;Ciudad de Jilin;Jilin;Jilin|43.852|126.548|0|2396000|195
+Omdurman;Omdurman;Όμντουρμαν;Omdurmán;Omdourman;Omdurman|15.617|32.480|1|2395159|52
+Bandung;Bandung;Μπαντούνγκ;Bandung;Bandung;Bandung|-6.948|107.568|1|2394000|143
+Wenzhou;Wenzhou;Γουενζού;Wenzhou;Wenzhou;Wenzhou|28.022|120.648|0|2350000|195
+Nanchang;Nanchang;Ναντσάνγκ;Nanchang;Nanchang;Nanchang|28.682|115.878|1|2350000|195
+Tampa;Tampa;Τάμπα;Tampa;Tampa;Tampa|27.949|-82.461|0|2314000|16
+Vancouver;Vancouver;Βανκούβερ;Vancouver;Vancouver;Vancouver|49.275|-123.124|0|2313328|202
+Denver;Denver;Ντένβερ;Denver;Denver;Denver|39.741|-104.986|1|2313000|16
+Birmingham;Birmingham;Μπέρμιγχαμ;Birmingham;Birmingham;Birmingham|52.477|-1.922|0|2285000|31
+Baltimora;Baltimore;Βαλτιμόρη;Baltimore;Baltimore;Baltimore|39.282|-76.615|0|2255000|16
+Cali;Cali;Κάλι;Cali;Cali;Cali|3.402|-76.502|1|2254000|194
+Sendai;Sendai;Σεντάι;Sendai;Sendai;Sendai|38.268|140.870|1|2250000|135
+Napoli;Naples;Νάπολη;Nápoles;Naples;Neapel|40.842|14.243|1|2250000|137
+Manchester;Manchester;Μάντσεστερ;Mánchester;Manchester;Manchester|53.475|-2.249|0|2230000|31
+Saint Louis;St. Louis;Σαιντ Λούις;San Luis;Saint-Louis;St. Louis|38.637|-90.242|0|2199000|16
+Puebla de Zaragoza;Puebla City;Πουέμπλα;Puebla de Zaragoza;Puebla;Puebla|19.033|-98.204|1|2195000|109
+Tripoli;Tripoli;Τρίπολη;Trípoli;Tripoli;Tripolis|32.892|13.180|1|2189000|122
+Tashkent;Tashkent;Τασκένδη;Taskent;Tachkent;Taschkent|41.304|69.269|1|2184000|7
+Nanchong;Nanchong;Νάντσονγκ;Nanchong;Nanchong;Nanchong|30.782|106.128|0|2174000|195
+L'Avana;Havana;Αβάνα;La Habana;La Havane;Havanna|23.134|-82.366|1|2174000|187
+Nanning;Nanning;Νανίνγκ;Nanning;Nanning;Nanning|22.822|108.318|1|2167000|195
+Belém;Belém;Μπελέμ;Belém;Belém;Belém|-1.448|-48.482|1|2167000|210
+Patna;Patna;Πάτνα;Patna;Patna;Patna|25.627|85.128|1|2158000|144
+Santo Domingo;Santo Domingo;Σάντο Ντομίγκο;Santo Domingo;Saint-Domingue;Santo Domingo|18.471|-69.930|1|2154000|178
+Zaozhuang;Zaozhuang;Τζαοτζουάνγκ;Zaozhuang;Zaozhuang;Zaozhuang|34.882|117.568|0|2145000|195
+Baku;Baku;Μπακού;Bakú;Bakou;Baku|40.397|49.860|1|2122300|223
+Accra;Accra;Άκκρα;Acra;Accra;Accra|5.552|-0.219|1|2121000|155
+Yantai;Yantai;Γιαντάι;Yantai;Yantai;Yantai|37.532|121.398|0|2116000|195
+Medan;Medan;Μεντάν;Medan;Medan;Medan|3.582|98.648|1|2115000|143
+Santa Cruz de la Sierra;Santa Cruz de la Sierra;Σάντα Κρουζ;Santa Cruz de la Sierra;Santa Cruz de la Sierra;Santa Cruz de la Sierra|-17.752|-63.228|1|2102998|213
+Xuzhou;Xuzhou;Ξουτσόου;Xuzhou;Xuzhou;Xuzhou|34.282|117.178|0|2091000|195
+Linyi;Linyi;Λινγί;Linyi;Linyi;Linyi|35.082|118.328|0|2082000|195
+Maracaibo;Maracaibo;Μαρακαΐμπο;Maracaibo;Maracaibo;Maracaibo|10.732|-71.662|1|2072000|4
+Al Kuwait;Kuwait City;Κουβέιτ;Ciudad de Kuwait;Koweït;Kuwait|29.372|47.976|1|2063000|129
+Hiroshima;Hiroshima;Χιροσίμα;Hiroshima;Hiroshima;Hiroshima|34.390|132.441|1|2045000|135
+Baotou;Baotou;Μπαοτού;Baotou;Baotou;Baotou|40.654|109.820|0|2036000|195
+Hefei;Hefei;Χεφέι;Hefei;Hefei;Hefei|31.852|117.278|1|2035000|195
+Indore;Indore;Ιντόρ;Indore;Indore;Indore|22.717|75.863|0|2026000|144
+Goiânia;Goiânia;Γκοϊάνια;Goiânia;Goiânia;Goiânia|-16.718|-49.302|1|2022000|210
+Sana'a;Sanaa;Σαναά;Saná;Sanaa;Sanaa|15.357|44.205|1|2008000|2
+Port-au-Prince;Port-au-Prince;Πορ-ω-Πρενς;Puerto Príncipe;Port-au-Prince;Port-au-Prince|18.543|-72.338|1|1998000|148
+Haiphong;Haiphong;Χάι Φονγκ;Hải Phòng;Haïphong;Hải Phòng|20.832|106.678|1|1969000|3
+Suzhou;Suzhou;Σουτσόου;Suzhou;Suzhou;Suzhou|33.638|116.977|0|1964000|195
+Nanyang;Nanyang;Νανγιάνγκ;Nanyang;Nanyang;Nanyang|33.002|112.528|0|1944000|195
+Bucarest;Bucharest;Βουκουρέστι;Bucarest;Bucarest;Bukarest|44.435|26.098|1|1942000|76
+Ningbo;Ningbo;Νινγκμπό;Ningbo;Ningbo;Ningbo|29.882|121.548|0|1923000|195
+Douala;Douala;Ντουάλα;Duala;Douala;Duala|4.062|9.708|1|1906000|203
+Cleveland;Cleveland;Κλίβελαντ;Cleveland;Cleveland;Cleveland|41.472|-81.697|0|1890000|16
+Portland;Portland;Πόρτλαντ;Portland;Portland;Portland|45.522|-122.682|0|1875000|16
+Asunción;Asunción;Ασουνσιόν;Asunción;Asuncion;Asunción|-25.291|-57.626|1|1870000|82
+Brisbane;Brisbane;Μπρίσμπεϊν;Brisbane;Brisbane;Brisbane|-27.453|153.033|1|1860000|225
+Beirut;Beirut;Βηρυτός;Beirut;Beyrouth;Beirut|33.874|35.508|1|1846000|125
+Pittsburgh;Pittsburgh;Πίτσμπεργκ;Pittsburgh;Pittsburgh;Pittsburgh|40.432|-80.002|0|1838000|16
+Las Vegas;Las Vegas;Λας Βέγκας;Las Vegas;Las Vegas;Las Vegas|36.165|-115.151|0|1823000|16
+Kyoto;Kyoto;Κιότο;Kioto;Kyoto;Kyōto|35.032|135.748|1|1805000|135
+Minsk;Minsk;Μινσκ;Minsk;Minsk;Minsk|53.902|27.565|1|1805000|218
+Barranquilla;Barranquilla;Μπαρρανκίγια;Barranquilla;Barranquilla;Barranquilla|10.962|-74.802|1|1798000|194
+Valencia;Valencia;Βαλέντσια;Valencia;Valencia;Valencia|10.232|-67.982|1|1770000|4
+Amburgo;Hamburg;Αμβούργο;Hamburgo;Hambourg;Hamburg|53.552|9.998|1|1757000|156
+Vadodara;Vadodara;Βαντοντάρα;Vadodara;Vadodara;Vadodara|22.312|73.178|0|1756000|144
+Manaus;Manaus;Μανάους;Manaos;Manaus;Manaus|-3.098|-60.002|1|1753000|210
+Wuxi;Wuxi;Γουξί;Wuxi;Wuxi;Wuxi|31.582|120.298|0|1749000|195
+Palembang;Palembang;Παλεμπάνγκ;Palembang;Palembang;Palembang|-2.978|104.748|1|1749000|143
+San Bernardino;San Bernardino;Σαν Μπερναρντίνο;San Bernardino;San Bernardino;San Bernardino|34.122|-117.302|0|1745000|16
+Bruxelles;Brussels;Βρυξέλλες;Bruselas;Bruxelles;Brüssel|50.835|4.331|1|1743000|217
+Bhopal;Bhopal;Μποπάλ;Bhopal;Bhopal;Bhopal|23.252|77.408|1|1727000|144
+Hohhot;Hohhot;Χοχότ;Hohhot;Hohhot;Hohhot|40.822|111.658|1|1726000|195
+Varsavia;Warsaw;Βαρσοβία;Varsovia;Varsovie;Warschau|52.231|21.005|1|1707000|79
+Rabat;Rabat;Ραμπάτ;Rabat;Rabat;Rabat|34.025|-6.836|1|1705000|103
+Quito;Quito;Κίτο;Quito;Quito;Quito|-0.213|-78.502|1|1701000|177
+Antananarivo;Antananarivo;Ανταναναρίβο;Antananarivo;Antananarivo;Antananarivo|-18.915|47.515|1|1697000|117
+Coimbatore;Coimbatore;Κοϊμπαντόρ;Coimbatore;Coimbatore;Coimbatore|11.002|76.948|0|1696000|144
+Daqing;Daqing;Τατσίνγκ;Daqing;Daqing;Daqing|46.582|124.998|0|1693000|195
+Budapest;Budapest;Βουδαπέστη;Budapest;Budapest;Budapest|47.502|19.081|1|1679000|146
+San Jose;San Jose;Σαν Χοσέ;San José;San José;San José|37.331|-121.888|0|1668000|16
+Torino;Turin;Τορίνο;Turín;Turin;Turin|45.072|7.668|1|1652000|137
+Suzhou;Suzhou;Σουτσόου;Suzhou;Suzhou;Suzhou|31.302|120.618|0|1650000|195
+Ludhiana;Ludhiana;Λουντιάνα;Ludhiāna;Ludhiana;Ludhiana|30.930|75.870|0|1649000|144
+Qiqihar;Qiqihar;Κίκιχαρ;Qiqihar;Qiqihar;Qiqihar|47.347|123.988|0|1641000|195
+Anshan;Anshan;Άνσαν;Anshan;Anshan;Anshan|41.117|122.938|0|1639000|195
+Cincinnati;Cincinnati;Σινσινάτι;Cincinnati;Cincinnati;Cincinnati|39.164|-84.459|0|1636000|16
+Handan;Handan;Χαντάν;Handan;Handan;Handan|36.582|114.478|0|1631000|195
+Esfahan;Isfahan;Ισφαχάν;Isfahán;Ispahan;Isfahan|32.702|51.698|1|1628000|142
+Yaoundé;Yaoundé;Γιαουντέ;Yaundé;Yaoundé;Yaoundé|3.869|11.515|1|1611000|203
+Sacramento;Sacramento;Σακραμέντο;Sacramento;Sacramento;Sacramento|38.577|-121.472|1|1604000|16
+Shantou;Shantou;Σαντόου;Shantou;Shantou;Shantou|23.372|116.668|0|1601000|195
+Agra;Agra;Άγκρα;Agra;Āgrā;Agra|27.172|78.013|0|1592000|144
+Zhanjiang;Zhanjiang;Τζαντσιάνγκ;Zhanjiang;Zhanjiang;Zhanjiang|21.202|110.378|0|1590000|195
+La Paz;La Paz;Λα Παζ;La Paz;La Paz;La Paz|-16.496|-68.152|1|1590000|213
+Abuja;Abuja;Αμπούτζα;Abuya;Abuja;Abuja|9.055|7.490|1|1576000|90
+Harare;Harare;Χαράρε;Harare;Harare;Harare|-17.816|31.043|1|1572000|0
+Khulna;Khulna;Κούλνα;Khulna;Khulnâ;Khulna|22.842|89.558|1|1553000|220
+Tijuana;Tijuana;Τιχουάνα;Tijuana;Tijuana;Tijuana|32.502|-117.082|0|1553000|109
+Santiago de los Caballeros;Santiago de los Caballeros;Σαντιάγο ντε λος Καμπαγέρος;Santiago de los Caballeros;Santiago de los Caballeros;Santiago de los Caballeros|19.500|-70.670|1|1550753|178
+Perth;Perth;Περθ;Perth;Perth;Perth|-31.953|115.838|1|1532000|225
+Visakhapatnam;Visakhapatnam;Βισακχαπατνάμ;Visakhapatnam;Visakhapatnam;Visakhapatnam|17.683|83.220|0|1529000|144
+Multan;Multan;Μουλτάν;Multan;Multan;Multan|30.202|71.453|0|1522000|86
+Kochi;Kochi;Κοτσί;Cochín;Kochi;Kochi|10.017|76.222|0|1519000|144
+Gujranwala;Gujranwala;Γκουτζρανβάλα;Gujranwala;Gujranwala;Gujranwala|32.162|74.183|0|1513000|86
+Montevideo;Montevideo;Μοντεβιδέο;Montevideo;Montevideo;Montevideo|-34.905|-56.187|1|1513000|8
+Firenze;Florence;Φλωρεντία;Florencia;Florence;Florenz|43.780|11.250|1|1500000|137
+Bamako;Bamako;Μπαμακό;Bamako;Bamako;Bamako|12.652|-8.002|1|1494000|113
+Conakry;Conakry;Κονακρί;Conakri;Conakry;Conakry|9.533|-13.682|1|1494000|151
+Bursa;Bursa;Προύσα;Bursa;Bursa;Bursa|40.202|29.068|1|1492000|36
+León;León de Los Aldama;Λεόν;León de Los Aldama;León;León|21.152|-101.702|0|1488000|109
+Nashik;Nashik;Νάσικ;Nashik;Nasik;Nashik|20.002|73.778|0|1473000|144
+San Antonio;San Antonio;Σαν Αντόνιο;San Antonio;San Antonio;San Antonio|29.420|-98.493|0|1473000|16
+Kansas City;Kansas City;Κάνσας Σίτι;Kansas City;Kansas City;Kansas City|39.109|-94.606|0|1469000|16
+Daejeon;Daejeon;Ντέτζον;Daejeon;Daejeon;Daejeon|36.337|127.423|1|1468000|55
+Neijiang;Neijiang;Νεϊγιάνγκ;Neijiang;Neijiang;Neijiang|29.582|105.048|0|1466000|195
+Phnom Penh;Phnom Penh;Πνομ Πεν;Nom Pen;Phnom Penh;Phnom Penh|11.552|104.915|1|1466000|204
+Quanzhou;Quanzhou;Τσουάντζοου;Quanzhou;Quanzhou;Quanzhou|24.902|118.578|0|1463000|195
+Charkiv;Kharkiv;Χάρκοβο;Járkov;Kharkiv;Charkiw|50.002|36.248|1|1461000|33
+Hyderabad;Hyderabad;Χαϊντεραμπάντ;Hyderabad;Hyderâbâd;Hyderabad|25.382|68.373|0|1459000|86
+Lomé;Lomé;Λομέ;Lomé;Lomé;Lomé|6.134|1.221|1|1452000|40
+Córdoba;Córdoba;Κόρδοβα;Córdoba;Córdoba;Córdoba|-31.398|-64.184|1|1452000|231
+Huainan;Huainan;Χουαϊνάν;Huainan;Huainan;Huainan|32.632|116.978|0|1451000|195
+Doha;Doha;Ντόχα;Doha;Doha;Doha|25.287|51.533|1|1450000|77
+Kuala Lumpur;Kuala Lumpur;Κουάλα Λουμπούρ;Kuala Lumpur;Kuala Lumpur;Kuala Lumpur|3.140|101.689|1|1448000|115
+Maputo;Maputo;Μαπούτο;Maputo;Maputo;Maputo|-25.953|32.587|1|1446000|102
+Kaduna;Kaduna;Καντούνα;Kaduna;Kaduna;Kaduna|10.522|7.438|1|1442000|90
+Fort Worth;Fort Worth;Φορτ Γουόρθ;Fort Worth;Fort Worth;Fort Worth|32.740|-97.340|0|1440454|16
+Gwangju;Gwangju;Γκουάνγκτζου;Gwangju;Gwangju;Gwangju|35.173|126.908|1|1440000|55
+Indianapolis;Indianapolis;Ιντιανάπολις;Indianápolis;Indianapolis;Indianapolis|39.752|-86.172|1|1436000|16
+San Salvador;San Salvador;Σαν Σαλβαδόρ;San Salvador;San Salvador;San Salvador|13.703|-89.216|1|1433000|175
+Lione;Lyon;Λυών;Lyon;Lyon;Lyon|45.772|4.828|1|1423000|160
+Kampala;Kampala;Καμπάλα;Kampala;Kampala;Kampala|0.319|32.581|1|1420000|34
+Tabriz;Tabriz;Ταμπρίζ;Tabriz;Tabriz;Täbris|38.088|46.299|1|1413000|142
+L'Aia;The Hague;Χάγη;La Haya;La Haye;Den Haag|52.080|4.270|1|1406000|96
+Davao;Davao City;Νταβάο;Ciudad Davao;Davao;Davao City|7.112|125.628|0|1402000|80
+Marsiglia;Marseille;Μασσαλία;Marsella;Marseille;Marseille|43.292|5.373|1|1400000|160
+Meerut;Meerut;Μιρούτ;Meerut;Meerut;Meerut|29.002|77.698|0|1398000|144
+Mianyang;Mianyang;Μιάνγιανγκ;Mianyang;Mianyang;Mianyang|31.465|104.690|0|1396000|195
+Semarang;Semarang;Σεμαράνγκ;Semarang;Semarang;Semarang|-6.965|110.418|1|1396000|143
+Faridabad;Faridabad;Φαρινταμπάντ;Faridabad;Faridabad;Faridabad|28.435|77.315|0|1394000|144
+Novosibirsk;Novosibirsk;Νοβοσιμπίρσκ;Novosibirsk;Novossibirsk;Nowosibirsk|55.032|82.958|1|1389000|75
+Milwaukee;Milwaukee;Μιλγουόκι;Milwaukee;Milwaukee;Milwaukee|43.030|-87.917|0|1388000|16
+La Mecca;Mecca;Μέκκα;La Meca;La Mecque;Mekka|21.432|39.818|0|1385000|67
+Dubai;Dubai;Ντουμπάι;Dubái;Dubaï;Dubai|25.215|55.287|1|1379000|32
+Auckland;Auckland;Ώκλαντ;Auckland;Auckland;Auckland|-36.848|174.763|1|1377200|93
+Brazzaville;Brazzaville;Μπραζαβίλ;Brazzaville;Brazzaville;Brazzaville|-4.257|15.283|1|1355000|192
+Lubumbashi;Lubumbashi;Λουμπουμπάσι;Lubumbashi;Lubumbashi;Lubumbashi|-11.678|27.478|1|1352000|191
+Varanasi;Varanasi;Βαρανάσι;Benarés;Bénarès;Varanasi|25.332|82.998|0|1352000|144
+Orlando;Orlando;Ορλάντο;Orlando;Orlando;Orlando|28.512|-81.382|0|1350000|16
+Ghaziabad;Ghaziabad;Γκαζιαμπάντ;Ghaziabad;Ghaziabad;Ghaziabad|28.662|77.406|0|1341000|144
+Pretoria;Pretoria;Πρετόρια;Pretoria;Pretoria;Pretoria|-25.705|28.227|1|1338000|56
+Lusaka;Lusaka;Λουσάκα;Lusaka;Lusaka;Lusaka|-15.415|28.281|1|1328000|1
+Asansol;Asansol;Ασανσόλ;Asansol;Asansol;Asansol|23.685|86.981|0|1328000|144
+Mosul;Mosul;Μοσούλη;Mosul;Mossoul;Mossul|36.347|43.143|1|1316000|141
+Ekaterinburg;Yekaterinburg;Γεκατερίνμπουργκ;Ekaterimburgo;Iekaterinbourg;Jekaterinburg|56.852|60.598|1|1313000|75
+Peshawar;Peshawar;Πεσαβάρ;Peshawar;Peshawar;Peschawar|34.007|71.533|1|1303000|86
+Mandalay;Mandalay;Μανταλέι;Mandalay;Mandalay;Mandalay|21.972|96.083|1|1300000|205
+Jamshedpur;Jamshedpur;Τζάμσεντπουρ;Jamshedpur;Jamshedpur;Jamshedpur|22.789|86.196|0|1300000|144
+Mbuji-Mayi;Mbuji-Mayi;Μπούτζι-Μάγι;Mbuji-Mayi;Mbujimayi;Mbuji-Mayi|-6.148|23.598|1|1295000|191
+Madurai;Madurai;Μαντουράι;Madurai;Madurai;Madurai|9.922|78.118|0|1294000|144
+Adana;Adana;Άδανα;Adana;Adana;Adana|36.997|35.318|1|1293000|36
+Jabalpur;Jabalpur;Τζάμπαλπούρ;Jabalpur;Jabalpur;Jabalpur|23.177|79.953|0|1285000|144
+San José;San José;Σαν Χοσέ;San José;San José;San José|9.930|-84.079|1|1284000|190
+Panama;Panama City;Πόλη του Παναμά;Ciudad de Panamá;Panama;Panama-Stadt|8.970|-79.535|1|1281000|84
+Nižnij Novgorod;Nizhny Novgorod;Νίζνι Νόβγκοροντ;Nizhni Nóvgorod;Nijni Novgorod;Nischni Nowgorod|56.335|43.998|1|1278000|75
+Chifeng;Chifeng;Τσιφένγκ;Ulanhad;Chifeng;Chifeng|42.272|118.948|0|1277000|195
+Monaco di Baviera;Munich;Μόναχο;Múnich;Munich;München|48.132|11.573|1|1275000|156
+Huai'an;Huai'an;Χουαϊάν;Huai'an;Huai'an;Huai’an|33.585|119.066|0|1264000|195
+Stoccolma;Stockholm;Στοκχόλμη;Estocolmo;Stockholm;Stockholm|59.324|18.066|1|1264000|48
+Makassar;Makassar;Μακασάρ;Macasar;Makassar;Makassar|-5.138|119.430|1|1262000|143
+Rajkot;Rajkot;Ράτζκοτ;Rajkot;Rajkot;Rajkot|22.312|70.798|0|1260000|144
+Dhanbad;Dhanbad;Ντχανμπάντ;Dhanbad;Dhanbad;Dhanbad|23.802|86.418|0|1246000|144
+Shiraz;Shiraz;Σιράζ;Shiraz;Chiraz;Schiras|29.632|52.568|1|1240000|142
+Ginevra;Geneva;Γενεύη;Ginebra;Genève;Genf|46.210|6.140|1|1240000|47
+Tianshui;Tianshui;Τιανσουί;Tianshui;Tianshui;Tianshui|34.602|105.918|0|1225000|195
+Liupanshui;Liupanshui;Λιοουπανσουέι;Liupanshui;Liupanshui;Liupanshui|26.596|104.831|0|1221000|195
+Siviglia;Seville;Σεβίλλη;Sevilla;Séville;Sevilla|37.405|-5.980|1|1212045|54
+Amritsar;Amritsar;Αμριτσάρ;Amritsar;Amritsar;Amritsar|31.642|74.868|0|1212000|144
+Vila Velha;Vila Velha;Βίλα Βέλια;Vila Velha;Vila Velha;Vila Velha|-20.338|-40.290|0|1209091|210
+Almaty;Almaty;Αλμάτι;Alma Ata;Almaty;Almaty|43.327|76.913|1|1209000|133
+Rosario;Rosario;Ροζάριο;Rosario;Rosario;Rosario|-32.949|-60.668|0|1203000|231
+Prayagraj;Allahabad;Πραγιαγκράτζ;Allahabad;Prayagraj;Prayagraj|25.457|81.838|0|1201000|144
+Benin City;Benin City;Μπένιν;Ciudad de Benín;Benin City;Benin City|6.342|5.618|1|1190000|90
+Maceió;Maceió;Μασεϊό;Maceió;Maceió;Maceió|-9.618|-35.732|1|1186000|210
+Sofia;Sofia;Σόφια;Sofía;Sofia;Sofia|42.685|23.315|1|1185000|208
+Bengasi;Benghazi;Βεγγάζη;Bengasi;Benghazi;Bengasi|32.119|20.065|1|1180000|122
+Raleigh;Raleigh;Ράλεϊ;Raleigh;Raleigh;Raleigh|35.773|-78.647|1|1163515|16
+Praga;Prague;Πράγα;Praga;Prague;Prag|50.087|14.423|1|1162000|184
+Austin;Austin;Ώστιν;Austin;Austin;Austin|30.269|-97.745|1|1161000|16
+Glasgow;Glasgow;Γλασκώβη;Glasgow;Glasgow;Glasgow|55.862|-4.239|0|1160000|31
+Ouagadougou;Ouagadougou;Ουαγκαντουγκού;Uagadugú;Ouagadougou;Ouagadougou|12.372|-1.527|1|1149000|207
+Ottawa;Ottawa;Οττάβα;Ottawa;Ottawa;Ottawa|45.419|-75.702|1|1145000|202
+Adelaide;Adelaide;Αδελαΐδα;Adelaida;Adélaïde;Adelaide|-34.933|138.598|1|1145000|225
+Torreón;Torreón;Τορρεόν;Torreón;Torreón;Torreón|25.572|-103.422|0|1144000|109
+Srinagar;Srinagar;Σριναγκάρ;Srinagar;Srinagar;Srinagar|34.069|74.828|1|1140000|144
+Vijayawada;Vijayawada;Βιτζαγιαβάντα;Vijayawada;Vijayawada;Vijayawada|16.522|80.628|0|1137000|144
+Samara;Samara;Σαμάρα;Samara;Samara;Samara|53.197|50.149|1|1137000|75
+Omsk;Omsk;Ομσκ;Omsk;Omsk;Omsk|54.992|73.398|1|1135000|75
+Yulin;Yulin;Γιουλίν;Yulin;Yulin;Yulin|22.632|110.148|0|1127000|195
+Kazan’;Kazan;Καζάν;Kazán;Kazan;Kasan|55.752|49.124|1|1115000|75
+Helsinki;Helsinki;Ελσίνκι;Helsinki;Helsinki;Helsinki|60.164|24.932|1|1115000|169
+Aurangabad;Aurangabad;Αουράνγκαμπαντ;Aurangabad;Aurangābād;Aurangabad|19.862|75.329|0|1113000|144
+Calgary;Calgary;Κάλγκαρι;Calgary;Calgary;Calgary|51.085|-114.082|0|1110000|202
+Zurigo;Zürich;Ζυρίχη;Zúrich;Zurich;Zürich|47.382|8.548|1|1108000|47
+Erevan;Yerevan;Γερεβάν;Ereván;Erevan;Jerewan|40.183|44.512|1|1102000|230
+Ankang;Ankang;Ανκάνγκ;Ankang;Ankang;Ankang|32.680|109.020|0|1100000|195
+Mogadiscio;Mogadishu;Μογκαντίσου;Mogadiscio;Mogadiscio;Mogadischu|2.069|45.365|1|1100000|57
+Tbilisi;Tbilisi;Τιφλίδα;Tiflis;Tbilissi;Tiflis|41.727|44.789|1|1100000|157
+Huambo;Huambo;Χουάμπο;Huambo;Huambo;Huambo|-12.748|15.758|1|1100000|233
+Belgrado;Belgrade;Βελιγράδι;Belgrado;Belgrade;Belgrad|44.821|20.466|1|1099000|65
+Bhilai Nagar;Bhilai;Μπχιλάι;Bhilai;Bhilai;Bhilai|21.211|81.372|0|1097000|144
+Čeljabinsk;Chelyabinsk;Τσελιάμπινσκ;Cheliábinsk;Tcheliabinsk;Tscheljabinsk|55.157|61.437|1|1091000|75
+Natal;Natal;Νατάλ;Natal;Natal;Natal|-5.778|-35.242|1|1088000|210
+Dušanbe;Dushanbe;Ντουσαμπέ;Dusambé;Douchanbé;Duschanbe|38.560|68.774|1|1086244|44
+Copenaghen;Copenhagen;Κοπεγχάγη;Copenhague;Copenhague;Kopenhagen|55.681|12.562|1|1085000|183
+Memphis;Memphis;Μέμφις;Memphis;Memphis;Memphis|35.145|-90.029|0|1081000|16
+Amman;Amman;Αμμάν;Amán;Amman;Amman|31.952|35.931|1|1060000|134
+Dublino;Dublin;Δουβλίνο;Dublín;Dublin;Dublin|53.347|-6.257|1|1059000|140
+Edmonton;Edmonton;Έντμοντον;Edmonton;Edmonton;Edmonton|53.552|-113.502|1|1058000|202
+Solapur;Solapur;Σολαπούρ;Solapur;Solapur;Solapur|17.672|75.898|0|1057000|144
+Rostov sul Don;Rostov-on-Don;Ροστόφ επί του Ντον;Rostov del Don;Rostov-sur-le-Don;Rostow am Don|47.237|39.711|1|1052000|75
+Dnipro;Dnipro;Ντνίπρο;Dnipró;Dnipro;Dnipro|48.482|34.998|1|1050000|33
+Xining;Xining;Ξίνινγκ;Xining;Xining;Xining|36.622|101.768|1|1048000|195
+Norfolk;Norfolk;Νόρφολκ;Norfolk;Norfolk;Norfolk|36.850|-76.280|0|1047869|16
+Lilla;Lille;Λιλ;Lille;Lille;Lille|50.652|3.078|1|1044000|160
+Ranchi;Ranchi;Ράντσι;Ranchi;Ranchi;Ranchi|23.372|85.328|1|1044000|144
+Monrovia;Monrovia;Μονρόβια;Monrovia;Monrovia;Monrovia|6.315|-10.800|1|1041000|123
+São Luís;São Luís;Σάο Λουίς;São Luís;São Luís;São Luís|-2.514|-44.268|1|1038000|210
+Amsterdam;Amsterdam;Άμστερνταμ;Ámsterdam;Amsterdam;Amsterdam|52.352|4.915|1|1031000|96
+Gerusalemme;Jerusalem;Ιερουσαλήμ;Jerusalén;Jérusalem;Jerusalem|31.778|35.207|1|1029300|138
+Città del Guatemala;Guatemala City;πόλη της Γουατεμάλας;Ciudad de Guatemala;Guatemala-Ville;Guatemala-Stadt|14.623|-90.529|1|1024000|152
+Florianópolis;Florianópolis;Φλοριανόπολις;Florianópolis;Florianópolis;Florianópolis|-27.578|-48.522|1|1023000|210
+Port Elizabeth;Port Elizabeth;Πορτ Ελίζαμπεθ;Puerto Elizabeth;Port Elizabeth;Gqeberha|-33.968|25.598|0|1021000|56
+Port Harcourt;Port Harcourt;Λιμάνι Χαρκούρτ;Port Harcourt;Port Harcourt;Port Harcourt|4.812|7.008|1|1020000|90
+Jiamusi;Jiamusi;Τζιαμούσι;Jiamusi;Jiamusi;Jiamusi|46.832|130.348|0|1020000|195
+Bridgeport;Bridgeport;Μπρίτζπορτ;Bridgeport;Bridgeport;Bridgeport|41.182|-73.202|0|1018000|16
+Ufa;Ufa;Ουφά;Ufá;Oufa;Ufa|54.792|56.038|1|1018000|75
+Hengyang;Hengyang;Χενγκγιάνγκ;Hengyang;Hengyang;Hengyang|26.882|112.588|0|1016000|195
+Buffalo;Buffalo;Μπάφαλο;Búfalo;Buffalo;Buffalo|42.882|-78.882|0|1016000|16
+Medina;Medina;Μεδίνα;Medina;Médine;Medina|24.502|39.578|1|1010000|67
+Fès;Fez;Φεζ;Fez;Fès;Fès|34.057|-5.002|1|1002000|103
+Da Nang;Da Nang;Ντα Νανγκ;Đà Nẵng;Đà Nẵng;Đà Nẵng|16.060|108.250|1|1000000|3
+Baoshan;Baoshan;Μπαοσάν;Baoshan;Baoshan;Baoshan|25.120|99.150|0|1000000|195
+Aden;Aden;Άντεν;Adén;Aden;Aden|12.780|45.009|1|1000000|2
+Perm';Perm;Περμ;Perm;Perm;Perm|58.002|56.248|1|997000|75
+Ahvaz;Ahwaz;Αχβάζ;Ahvaz;Ahvaz;Ahvaz|31.282|48.718|1|996000|142
+Jodhpur;Jodhpur;Τζοντχπούρ;Jodhpur;Jodhpur;Jodhpur|26.294|73.015|0|995000|144
+San Luis Potosí;San Luis Potosí;Σαν Λουίς Ποτοσί;San Luis Potosí;San Luis Potosí;San Luis Potosí|22.172|-101.002|1|992000|109
+Odessa;Odessa;Οδησσός;Odesa;Odessa;Odessa|46.492|30.708|1|991000|33
+Yinchuan;Yinchuan;Γιντσουάν;Yinchuan;Yinchuan;Yinchuan|38.470|106.271|1|991000|195
+N’Djamena;N'Djamena;Ντζαμένα;Yamena;N'Djaména;N’Djamena|12.115|15.047|1|989000|199
+Jacksonville;Jacksonville;Τζάκσονβιλ;Jacksonville;Jacksonville;Jacksonville|30.332|-81.672|0|988000|16
+Donec'k;Donetsk;Ντονέτσκ;Donetsk;Donetsk;Donezk|48.002|37.828|1|988000|33
+Guilin;Guilin;Γκουιλίν;Guilin;Guilin;Guilin|25.282|110.278|0|987000|195
+Volgograd;Volgograd;Βόλγκογκραντ;Volgogrado;Volgograd;Wolgograd|48.712|44.498|1|984000|75
+Guwahati;Guwahati;Γουβαχάτι;Guwahati;Guwahati;Guwahati|26.162|91.768|0|983000|144
+Chandigarh;Chandigarh;Τσαντιγκάρ;Chandigarh;Chandigarh;Chandigarh|30.722|76.778|1|979000|144
+Gwalior;Gwalior;Γκβάλιορ;Gwalior;Gwâlior;Gwalior|26.200|78.169|0|978000|144
+Salt Lake City;Salt Lake City;Σολτ Λέικ Σίτι;Salt Lake City;Salt Lake City;Salt Lake City|40.777|-111.932|1|966000|16
+Jixi;Jixi;Τζιξί;Jixi;Jixi;Jixi|45.302|130.968|0|965000|195
+Mérida;Mérida;Μέριδα;Mérida;Mérida;Mérida|20.969|-89.619|1|965000|109
+Pingxiang;Pingxiang;Πινγκξιάνγκ;Pingxiang;Pingxiang;Pingxiang|27.622|113.848|0|961000|195
+Thiruvananthapuram;Thiruvananthapuram;Θιρουβανανθαπουράμ;Thiruvananthapuram;Thiruvananthapuram;Thiruvananthapuram|8.516|76.925|1|954000|144
+Kozhikode;Kozhikode;Κορικόντ;Kozhikode;Kozhikode;Kozhikode|11.252|75.768|0|953000|144
+Ogbomosho;Ogbomosho;Ογκμπομόσο;Ogbomosho;Ogbomoso;Ogbomosho|8.132|4.238|0|951000|90
+Tiruchirappalli;Trichy;Τιρουτσιραπάλλι;Tiruchirappalli;Tiruchirappalli;Tiruchirappalli|10.801|78.688|0|951000|144
+General Santos;General Santos;Τζένεραλ Σάντος;General Santos;General Santos;General Santos|6.111|125.175|0|950530|80
+Tulsa;Tulsa;Τάλσα;Tulsa;Tulsa;Tulsa|36.120|-95.930|0|946962|16
+Tegucigalpa;Tegucigalpa;Τεγκουσιγκάλπα;Tegucigalpa;Tegucigalpa;Tegucigalpa|14.104|-87.219|1|946000|147
+Kingston;Kingston;Κίνγκστον;Kingston;Kingston;Kingston|17.977|-76.767|1|937700|136
+Naypyidaw;Naypyidaw;Νέπιντο;Naipyidó;Naypyidaw;Naypyidaw|19.769|96.117|1|930000|205
+Krasnojarsk;Krasnoyarsk;Κρασνογιάρσκ;Krasnoyarsk;Krasnoïarsk;Krasnojarsk|56.016|92.864|1|925000|75
+Gibuti;Djibouti;Τζιμπουτί;Yibuti;Djibouti;Dschibuti|11.595|43.148|1|923000|180
+Managua;Managua;Μανάγκουα;Managua;Managua;Managua|12.155|-86.270|1|920000|92
+Konya;Konya;Ικόνιο;Konya;Konya;Konya|37.877|32.473|1|919000|36
+Niamey;Niamey;Νιαμέυ;Niamey;Niamey;Niamey|13.519|2.115|1|915000|91
+Richmond;Richmond;Ρίτσμοντ;Richmond;Richmond;Richmond|37.552|-77.452|1|912000|16
+Teresina;Teresina;Τερεζίνα;Teresina;Teresina;Teresina|-5.093|-42.782|1|907000|210
+Naha;Naha;Νάχα;Naha;Naha;Naha|26.207|127.673|1|905238|135
+Albuquerque;Albuquerque;Αλμπουκέρκη;Albuquerque;Albuquerque;Albuquerque|35.105|-106.641|0|898642|16
+Maiduguri;Maiduguri;Μαϊντούγκουρι;Maiduguri;Maiduguri;Maiduguri|11.852|13.158|1|896000|90
+Tirana;Tirana;Τίρανα;Tirana;Tirana;Tirana|41.328|19.819|1|895350|236
+Katmandu;Kathmandu;Κατμαντού;Katmandú;Katmandou;Kathmandu|27.719|85.315|1|895000|99
+Mendoza;Mendoza;Μεντόζα;Mendoza;Mendoza;Mendoza|-32.881|-68.819|1|893000|231
+Hubli-Dharwad;Hubli;Χούμπλι;Hubli;Hubli-Dharwad;Hubli-Dharwad|15.362|75.123|0|890000|144
+Concepción;Concepción;Κονσεπσιόν;Concepción;Concepción;Concepción|-36.830|-73.050|1|889725|198
+Mysore;Mysore;Μαϊσόρε;Mysore;Mysore;Mysuru|12.312|76.658|0|887000|144
+Cartagena de Indias;Cartagena;Καρταχένα;Cartagena de Indias;Carthagène des Indes;Cartagena|10.402|-75.516|1|887000|194
+Mexicali;Mexicali;Μεξικάλι;Mexicali;Mexicali;Mexicali|32.652|-115.482|1|885000|109
+Ulan Bator;Ulaanbaatar;Ουλάν Μπατόρ;Ulán Bator;Oulan-Bator;Ulaanbaatar|47.919|106.915|1|885000|106
+Tongliao;Tongliao;Τονγκλιάο;Tongliao;Tongliao;Tongliao|43.622|122.268|0|884000|195
+Mombasa;Mombasa;Μομπάσα;Mombasa;Mombasa;Mombasa|-4.038|39.688|1|882000|132
+Omaha;Omaha;Όμαχα;Omaha;Omaha;Omaha|41.240|-96.010|0|877110|16
+Nashville;Nashville;Νάσβιλ;Nashville;Nashville;Nashville|36.172|-86.782|1|877000|16
+Bilbao;Bilbao;Μπιλμπάο;Bilbao;Bilbao;Bilbao|43.250|-2.930|0|875552|54
+Raipur;Raipur;Ραϊπούρ;Raipur;Raipur;Raipur|21.237|81.633|1|875000|144
+Salem;Salem;Σάλεμ;Salem;Salem;Salem|11.672|78.178|0|873000|144
+Marrakech;Marrakesh;Μαρακές;Marrakech;Marrakech;Marrakesch|31.632|-8.002|1|872000|103
+Bassora;Basra;Βασόρα;Basora;Bassorah;Basra|30.515|47.812|1|870000|141
+Bandar Lampung;Bandar Lampung;Μπαντάρ Λαμπούνγκ;Bandar Lampung;Bandar Lampung;Bandar Lampung|-5.428|105.268|1|865000|143
+Palermo;Palermo;Παλέρμο;Palermo;Palerme;Palermo|38.127|13.348|1|863000|137
+Cardiff;Cardiff;Κάρντιφ;Cardiff;Cardiff;Cardiff|51.483|-3.168|1|861400|31
+Kigali;Kigali;Κιγκάλι;Kigali;Kigali;Kigali|-1.952|30.059|1|860000|74
+Tampico;Ciudad Madero Tamaulipas;Ταμπίκο;Tampico;Tampico;Tampico|22.300|-97.870|0|859419|109
+Jalandhar;Jalandhar;Τζαλαντάρ;Jalandhar;Jalandhar;Jalandhar|31.337|75.567|0|855000|144
+Padang;Padang;Παντάνγκ;Padang;Padang;Padang|-0.958|100.358|1|855000|143
+Valparaíso;Valparaíso;Βαλπαραΐσο;Valparaíso;Valparaíso;Valparaíso|-33.048|-71.617|1|854000|198
+Yarkant;Yarkant County;Σάτσε;Yarkanda;Xian de Yarkand;Yarkant|38.426|77.250|0|851374|195
+Tolosa;Toulouse;Τουλούζη;Toulouse;Toulouse;Toulouse|43.622|1.448|1|847000|160
+Voronež;Voronezh;Βορόνεζ;Vorónezh;Voronej;Woronesch|51.665|39.187|1|844000|75
+Bhubaneswar;Bhubaneswar;Μπούμπανεσβαρ;Bhubaneshwar;Bhubaneswar;Bhubaneswar|20.272|85.825|1|844000|144
+Saratov;Saratov;Σαράτοφ;Sarátov;Saratov;Saratow|51.582|46.028|1|843000|75
+Biškek;Bishkek;Μπισκέκ;Biskek;Bichkek;Bischkek|42.875|74.583|1|837000|128
+Oslo;Oslo;Όσλο;Oslo;Oslo;Oslo|59.919|10.748|1|835000|88
+Bangui;Bangui;Μπανγκί;Bangui;Bangui;Bangui|4.367|18.558|1|831925|200
+Warri;Warri;Γάρι;Warri;Warri;Warri|5.520|5.760|0|830106|90
+San Miguel de Tucumán;San Miguel de Tucumán;Σαν Μιγκέλ ντε Τουκουμάν;San Miguel de Tucumán;San Miguel de Tucumán;San Miguel de Tucumán|-26.814|-65.219|1|830000|231
+Salonicco;Thessaloniki;Θεσσαλονίκη;Salónica;Thessalonique;Thessaloniki|40.698|22.883|1|828000|154
+Kota;Kota;Κότα;Kotah;Kota;Kota|25.182|75.833|0|827000|144
+Freetown;Freetown;Φρίταουν;Freetown;Freetown;Freetown|8.472|-13.236|1|827000|63
+Yueyang;Yueyang;Γιουέγιανγκ;Yueyang;Yueyang;Yueyang|29.382|113.098|0|826000|195
+Tucson;Tucson;Τούσον;Tucson;Tucson;Tucson|32.207|-110.892|0|823000|16
+Arequipa;Arequipa;Αρεκίπα;Arequipa;Arequipa;Arequipa|-16.418|-71.532|1|815000|81
+Cebu;Cebu City;Κεμπού Σίτι;Ciudad Cebú;Cebu;Cebu City|10.322|123.898|0|815000|80
+Rajshahi;Rajshahi;Ραζσάχι;Rajshahi;Râjshâhî;Rajshahi|24.377|88.603|1|810000|220
+Culiacán;Culiacán;Κουλιακάν;Culiacán;Culiacán;Culiacán|24.832|-107.382|1|809000|109
+Valencia;Valencia;Βαλένθια;Valencia;Valence;Valencia|39.487|-0.402|1|808000|54
+Cuiabá;Cuiabá;Κουιαμπά;Cuiabá;Cuiabá;Cuiabá|-15.568|-56.087|1|806000|210
+Aligarh;Aligarh;Αλιγκάρ;Aligarh;Aligarh;Aligarh|27.894|78.060|0|805000|144
+Malang;Malang;Μαλάνγκ;Malang;Malang;Malang|-7.978|112.608|0|805000|143
+Leopoli;Lviv;Λβιβ;Leópolis;Lviv;Lwiw|49.835|24.030|1|803880|33
+Bordeaux;Bordeaux;Μπορντώ;Burdeos;Bordeaux;Bordeaux|44.852|-0.597|1|803000|160
+Orano;Oran;Οράν;Orán;Oran;Oran|35.712|-0.622|0|798000|235
+Chihuahua;Chihuahua City;Τσιουάουα;Chihuahua;Chihuahua;Chihuahua|28.647|-106.087|1|793000|109
+Jammu;Jammu;Τζαμμού;Jammu;Jammu;Jammu|32.714|74.845|0|791000|144
+Oklahoma City;Oklahoma City;Οκλαχόμα Σίτι;Oklahoma City;Oklahoma City;Oklahoma City|35.472|-97.521|1|788000|16
+Moradabad;Muradabad;Μορανταμπάντ;Moradabad;Moradabad;Moradabad|28.844|78.755|0|787000|144
+Honolulu;Honolulu;Χονολουλού;Honolulu;Honolulu;Honolulu|21.303|-157.858|1|786000|16
+New Orleans;New Orleans;Νέα Ορλεάνη;Nueva Orleans;La Nouvelle-Orléans;New Orleans|29.969|-90.088|0|785000|16
+Islamabad;Islamabad;Ισλαμαμπάντ;Islamabad;Islamabad;Islamabad|33.689|73.081|1|780000|86
+Campo Grande;Campo Grande;Κάμπο Γκράντε;Campo Grande;Campo Grande;Campo Grande|-20.448|-54.619|1|778000|210
+Mangalore;Mangalore;Μανγκαλόρε;Mangalore;Mangalore;Mangaluru|12.900|74.850|0|776632|144
+Zamboanga;Zamboanga City;Ζαμποάνγκα;Ciudad Zamboanga;Zamboanga;Zamboanga City|6.922|122.078|0|773000|80
+Quetta;Quetta;Κέτα;Quetta;Quetta;Quetta|30.222|67.023|1|768000|86
+Trujillo;Trujillo;Τρουχίγιο;Trujillo;Trujillo;Trujillo|-8.120|-79.020|1|765171|81
+Kananga;Kananga;Κανανγκά;Kananga;Kananga;Kananga|-5.888|22.398|1|765000|191
+Cotonou;Cotonou;Κοτονού;Cotonú;Cotonou;Cotonou|6.363|2.404|1|762000|215
+Cracovia;Kraków;Κρακοβία;Cracovia;Cracovie;Krakau|50.062|19.958|1|756000|79
+Rochester;Rochester;Ρότσεστερ;Rochester;Rochester;Rochester|43.172|-77.622|0|755000|16
+Vientiane;Vientiane;Βιεντιάν;Vientián;Vientiane;Vientiane|17.967|102.600|1|754000|127
+El Paso;El Paso;Ελ Πάσο;El Paso;El Paso;El Paso|31.782|-106.512|0|753000|16
+Ta'izz;Ta'izz;Ταΐζ;Taiz;Ta'izz;Taizz|13.606|44.037|1|751000|2
+Kolhapur;Kolhapur;Κολχάπουρ;Kolhapur;Kolhapur;Kolhapur|16.700|74.220|0|750000|144
+Ciudad Guayana;Ciudad Guayana;Σιουδάδ Γκουαγιάνα;Ciudad Guayana;Ciudad Guayana;Ciudad Guayana|8.370|-62.620|0|746535|4
+Riga;Riga;Ρίγα;Riga;Riga;Riga|56.950|24.100|1|742572|126
+Nouakchott;Nouakchott;Νουακσότ;Nuakchot;Nouakchott;Nouakchott|18.086|-15.975|1|742144|111
+Danzica;Gdańsk;Γκντανσκ;Gdansk;Gdańsk;Danzig|54.360|18.640|1|740000|79
+Saint Paul;Saint Paul;Σαιντ Πωλ;Saint Paul;Saint Paul;Saint Paul|44.944|-93.085|1|734854|16
+Mascate;Muscat;Μουσκάτ;Mascate;Mascate;Maskat|23.585|58.378|1|734697|87
+Sokoto;Sokoto;Σοκότο;Sokoto;Sokoto;Sokoto|13.060|5.240|1|732178|90
+Aşgabat;Ashgabat;Ασγκαμπάτ;Asjabad;Achgabat;Aşgabat|37.950|58.383|1|727700|35
+Zagabria;Zagreb;Ζάγκρεμπ;Zagreb;Zagreb;Zagreb|45.800|16.000|1|722526|188
+Shaoguan;Shaoguan;Σαογκουάν;Shaoguan;Shaoguan;Shaoguan|24.800|113.580|0|720266|195
+Acapulco;Acapulco de Juárez;Ακαπούλκο;Acapulco de Juárez;Acapulco;Acapulco|16.850|-99.916|0|715584|109
+Kandahar;Kandahar;Κανταχάρ;Kandahar;Kandahâr;Kandahar|31.610|65.695|1|715542|237
+Samarcanda;Samarkand;Σαμαρκάνδη;Samarcanda;Samarcande;Samarqand|39.670|66.945|1|708000|7
+Bulawayo;Bulawayo;Μπουλαουάγιο;Bulawayo;Bulawayo;Bulawayo|-20.170|28.580|1|699385|0
+Sarajevo;Sarajevo;Σαράγιεβο;Sarajevo;Sarajevo;Sarajevo|43.850|18.383|1|696731|212
+Enugu;Enugu;Ενούγκου;Enugu;Enugu;Enugu|6.450|7.500|1|688862|90
+Chișinău;Chișinău;Κισινάου;Chisináu;Chișinău;Chișinău|47.005|28.858|1|688134|107
+Catania;Catania;Κατάνια;Catania;Catane;Catania|37.500|15.080|0|674542|137
+Najaf;Najaf;Νατζάφ;Nayaf;Nadjaf;Nadschaf|32.000|44.335|1|665552|141
+Syracuse;Syracuse;Σύρακιουζ;Siracusa;Syracuse;Syracuse|43.050|-76.150|0|662577|16
+Pointe-Noire;Pointe-Noire;Πουάντ-Νουάρ;Pointe-Noire;Pointe-Noire;Pointe-Noire|-4.770|11.880|1|659084|192
+Knoxville;Knoxville;Νόξβιλ;Knoxville;Knoxville;Knoxville|35.970|-83.920|0|655400|16
+Andijan;Andijan;Αντιτζάν;Andiján;Andijan;Andijon|40.790|72.340|1|650000|7
+Krasnodar;Krasnodar;Κρασνοντάρ;Krasnodar;Krasnodar;Krasnodar|45.020|39.000|1|649851|75
+Genova;Genoa;Γένοβα;Génova;Gênes;Genua|44.410|8.930|1|647497|137
+Lilongwe;Lilongwe;Λιλόνγκουε;Lilongüe;Lilongwe;Lilongwe|-13.983|33.783|1|646750|116
+Ul'janovsk;Ulyanovsk;Ουλιάνοφσκ;Uliánovsk;Oulianovsk;Uljanowsk|54.330|48.410|1|640680|75
+Kikwit;Kikwit;Κικγουίτ;Kikwit;Kikwit;Kikwit|-5.030|18.850|0|637736|191
+Winnipeg;Winnipeg;Γουίνιπεγκ;Winnipeg;Winnipeg;Winnipeg|49.883|-97.166|1|632063|202
+Québec;Quebec City;Κεμπέκ;Quebec;Québec;Québec|46.840|-71.246|1|624177|202
+Porto Said;Port Said;Πορτ Σάιντ;Puerto Saíd;Port-Saïd;Port Said|31.260|32.290|1|623864|176
+Nanded;Nanded;Ναντέντ;Nanded;Nanded;Nanded|19.197|77.308|0|623708|144
+Asmara;Asmara;Ασμάρα;Asmara;Asmara;Asmara|15.333|38.933|1|620802|173
+Dresda;Dresden;Δρέσδη;Dresde;Dresde;Dresden|51.050|13.750|1|617515|156
+Fresno;Fresno;Φρέσνο;Fresno;Fresno;Fresno|36.748|-119.773|0|616353|16
+Samsun;Samsun;Σαμψούντα;Samsun;Samsun;Samsun|41.280|36.344|1|609339|36
+Luxor;Luxor;Λούξορ;Lúxor;Louxor;Luxor|25.700|32.650|0|609248|176
+Jaroslavl';Yaroslavl;Γιαροσλάβλ;Yaroslavl;Iaroslavl;Jaroslawl|57.620|39.870|1|606730|75
+Costantina;Constantine;Κωνσταντίνη;Constantina;Constantine;Constantine|36.360|6.600|1|605179|235
+Banjarmasin;Banjarmasin;Μπαντζαρμασίν;Banjarmasin;Banjarmasin;Banjarmasin|-3.330|114.580|1|603576|143
+Abu Dhabi;Abu Dhabi;Άμπου Ντάμπι;Abu Dhabi;Abou Dabi;Abu Dhabi|24.467|54.367|1|603492|32
+Kirkuk;Kirkuk;Κιρκούκ;Kirkuk;Kirkouk;Kirkuk|35.472|44.392|1|601433|141
+Barnaul;Barnaul;Μπαρναούλ;Barnaúl;Barnaoul;Barnaul|53.355|83.745|1|599579|75
+Hermosillo;Hermosillo;Χερμοσίλο;Hermosillo;Hermosillo;Hermosillo|29.099|-110.954|1|595811|109
+Port Louis;Port Louis;Πορ-Λουί;Port Louis;Port-Louis;Port Louis|-20.167|57.500|1|595491|110
+Nagano;Nagano;Ναγκάνο;Nagano;Nagano;Nagano|36.650|138.170|1|594311|135
+Vladivostok;Vladivostok;Βλαδιβοστόκ;Vladivostok;Vladivostok;Wladiwostok|43.130|131.910|1|587022|75
+Irkutsk;Irkutsk;Ιρκούτσκ;Irkutsk;Irkoutsk;Irkutsk|52.285|104.284|1|586695|75
+Blantyre;Blantyre;Μπλαντάιρ;Blantyre;Blantyre;Blantyre|-15.790|34.990|1|584877|116
+Cuttack;Pochinki;Κάτακ;Cuttack;Cuttack;Cuttack|20.470|85.890|0|580000|144
+Kumul;Yizhou;Χάμι;Ciudad de Kumul;Yizhou;Yizhou|42.827|93.515|0|580000|195
+Chabarovsk;Khabarovsk;Χαμπάροφσκ;Jabárovsk;Khabarovsk;Chabarowsk|48.455|135.120|1|579000|75
+Veracruz;Veracruz;Βερακρούς;Veracruz;Veracruz;Veracruz|19.177|-96.160|0|578963|109
+Kisangani;Kisangani;Κισανγκάνι;Kisangani;Kisangani;Kisangani|0.520|25.220|1|578470|191
+Libreville;Libreville;Λιμπρεβίλ;Libreville;Libreville;Libreville|0.385|9.458|1|578156|159
+Quetzaltenango;Quetzaltenango;Κετζαλτενάνγκο;Quetzaltenango;Quetzaltenango;Quetzaltenango|14.830|-91.520|1|575263|152
+Kuching;Kuching;Κούτσινγκ;Kuching;Kuching;Kuching|1.530|110.330|1|570407|115
+Macao;Macau;Μακάου;Macao;Macao;Macau|22.189|113.544|1|568700|196
+Bouaké;Bouaké;Μπουακέ;Bouaké;Bouaké;Bouaké|7.690|-5.030|1|567481|189
+Manama;Manama;Μανάμα;Manama;Manama;Manama|26.236|50.583|1|563920|221
+Uberlândia;Uberlândia;Ουμπερλάντια;Uberlândia;Uberlândia;Uberlândia|-18.900|-48.280|0|563536|210
+Sorocaba;Sorocaba;Σοροκάμπα;Sorocaba;Sorocaba;Sorocaba|-23.490|-47.470|0|563281|210
+Mar del Plata;Mar del Plata;Μαρ ντελ Πλάτα;Mar del Plata;Mar del Plata;Mar del Plata|-38.000|-57.580|0|555897|231
+Santiago di Cuba;Santiago de Cuba;Σαντιάγο ντε Κούβα;Santiago de Cuba;Santiago de Cuba;Santiago de Cuba|20.025|-75.821|1|555865|187
+Surakarta;Surakarta;Σουρακάρτα;Surakarta;Surakarta;Surakarta|-7.565|110.825|0|555308|143
+Ribeirão Preto;Ribeirão Preto;Ριμπεϊράο Πρέτο;Ribeirão Preto;Ribeirão Preto;Ribeirão Preto|-21.170|-47.830|0|551267|210
+Orenburg;Orenburg;Ορενμπούργκ;Oremburgo;Orenbourg;Orenburg|51.780|55.110|1|550204|75
+Tabuk;Tabuk;Ταμπούκ;Tabuk;Tabuk;Tabuk|28.384|36.555|1|547957|67
+Yining;Yining City;Γινίνγκ;Gulja;Yining;Gulja|43.900|81.350|0|542507|195
+Vilnius;Vilnius;Βίλνιους;Vilna;Vilnius;Vilnius|54.683|25.317|1|542366|120
+Cancún;Cancun;Κανκούν;Cancún;Cancún;Cancún|21.170|-86.830|0|542043|109
+Newcastle;Newcastle;Νιούκασλ;Newcastle;Newcastle;Newcastle|-32.930|151.770|0|540796|225
+Novokuzneck;Novokuznetsk;Νοβοκουζνέτσκ;Novokuznetsk;Novokouznetsk;Nowokusnezk|53.750|87.115|0|539616|75
+Matamoros;Matamoros;Ματαμόρος;Heroica Matamoros;Matamoros;Heroica Matamoros|25.880|-97.500|0|538785|109
+Tomsk;Tomsk;Τομσκ;Tomsk;Tomsk;Tomsk|56.495|84.975|1|535479|75
+Matsuyama;Matsuyama;Ματσουγιάμα;Matsuyama;Matsuyama;Matsuyama|33.846|132.766|1|533541|135
+Rouen;Rouen;Ρουέν;Ruan;Rouen;Rouen|49.430|1.080|1|532559|160
+Oaxaca de Juárez;Oaxaca de Juárez;Οαχάκα ντε Χουάρες;Oaxaca de Juárez;Oaxaca de Juárez;Oaxaca de Juárez|17.083|-96.670|1|530728|109
+Beira;Beira;Μπέιρα;Beira;Beira;Beira|-19.820|34.870|1|530604|102
+Hamadan;Hamadan;Χαμαντάν;Hamadán;Hamadan;Hamadan|34.796|48.515|1|528256|142
+Gold Coast;Gold Coast;Γκολτν Κόουστ;Gold Coast;Gold Coast;Gold Coast|-28.082|153.448|0|527660|225
+Vancouver;Vancouver;Βανκούβερ;Vancouver;Vancouver;Vancouver|45.630|-122.640|0|525802|16
+Rjazan';Ryazan;Ριαζάν;Riazán;Riazan;Rjasan|54.620|39.720|1|520173|75
+Tjumen';Tyumen;Τιουμέν;Tiumén;Tioumen;Tjumen|57.140|65.530|1|519119|75
+Banda Aceh;Banda Aceh;Μπάντα Άτσεχ;Banda Aceh;Banda Aceh;Banda Aceh|5.550|95.320|1|513698|143
+Salta;Salta;Σάλτα;Salta;Salta;Salta|-24.783|-65.417|1|512686|231
+Penza;Penza;Πένζα;Penza;Penza;Pensa|53.180|45.000|1|512602|75
+Suez;Suez;Σουέζ;Suez;Suez;Sues|30.005|32.550|0|508335|176
+Kashgar;Kashgar City;Κάσγκαρ;Kasgar;Kachgar;Kaxgar|39.476|75.970|0|506640|195
+Gaza;Gaza City;Γάζα;Gaza;Gaza;Gaza|31.530|34.445|1|505700|139
+Edimburgo;Edinburgh;Εδιμβούργο;Edimburgo;Édimbourg;Edinburgh|55.948|-3.219|1|504966|31
+Annaba;Annaba;Άναμπα;Annaba;Annaba;Annaba|36.920|7.760|1|503524|235
+Akola;Akola;Ακόλα;Akola;Akola;Akola|20.710|77.010|0|503502|144
+Astrachan';Astrakhan;Άστραχαν;Astracán;Astrakhan;Astrachan|46.349|48.055|1|502533|75
+Bari;Bari;Μπάρι;Bari;Bari;Bari|41.114|16.873|1|500577|137
+Macapá;Macapá;Μακαπά;Macapá;Macapá;Macapá|0.033|-51.050|1|499166|210
+Skopje;Skopje;Σκόπια;Skopie;Skopje;Skopje|42.000|21.433|1|494087|118
+Mwanza;Mwanza;Μουάνζα;Mwanza;Mwanza;Mwanza|-2.520|32.930|1|493944|43
+Colorado Springs;Colorado Springs;Κολοράντο Σπρινγκς;Colorado Springs;Colorado Springs;Colorado Springs|38.863|-104.792|0|493654|16
+Wuwei;Wuwei;Γουγουέι;Wuwei;Wuwei;Wuwei|37.928|102.641|0|493092|195
+Porto Sudan;Port Sudan;Πορτ Σουδάν;Puerto Sudán;Port-Soudan;Bur Sudan|19.616|37.216|1|489725|52
+Santa Fe;Santa Fe;Σάντα Φε;Santa Fe;Santa Fe;Santa Fe|-31.624|-60.690|1|489505|231
+Bologna;Bologna;Μπολόνια;Bolonia;Bologne;Bologna|44.500|11.340|1|488172|137
+Saharanpur;Saharanpur;Σαχαρανπούρ;Saharanpur;Saharanpur;Saharanpur|29.970|77.550|0|484873|144
+Gulbarga;Gulbarga;Καλαμπουράγκι;Gulbarga;Gulbarga;Gulbarga|17.350|76.820|0|483615|144
+Feira de Santana;Feira de Santana;Φέιρα ντε Σαντάνα;Feira de Santana;Feira de Santana;Feira de Santana|-12.250|-38.970|0|481911|210
+Tuxtla Gutiérrez;Tuxtla Gutiérrez;Τούξτλα Γκουτιέρρες;Tuxtla Gutiérrez;Tuxtla Gutiérrez;Tuxtla Gutiérrez|16.750|-93.150|1|481128|109
+Herat;Herat;Χεράτ;Herāt;Hérat;Herat|34.330|62.170|1|481009|237
+Yazd;Yazd;Γιαζντ;Yazd;Yazd;Yazd|31.920|54.370|1|477905|142
+Hargheisa;Hargeisa;Χαργκέισα;Hargeisa;Hargeisa;Hargeysa|9.560|44.065|1|477876|58
+Kemerovo;Kemerovo;Κέμεροβο;Kémerovo;Kemerovo;Kemerowo|55.340|86.090|1|477090|75
+Şımkent;Shymkent;Σίμκεντ;Shymkent;Chimkent;Schymkent|42.320|69.595|1|465392|133
+Pristina;Pristina;Πρίστινα;Pristina;Pristina;Pristina|42.667|21.166|1|465186|130
+Bloemfontein;Bloemfontein;Μπλουμφοντέιν;Bloemfontein;Bloemfontein;Bloemfontein|-29.120|26.230|1|463064|56
+Bandar Abbas;Bandar Abbas;Μπαντάρ Αμπάς;Bandar Abbas;Bandar Abbas;Bandar Abbas|27.204|56.272|1|461499|142
+Iquitos;Iquitos;Ικίτος;Iquitos;Iquitos;Iquitos|-3.750|-73.250|1|458729|81
+Mazar-i Sharif;Mazar-i-Sharif;Μαζάρι Σαρίφ;Mazari Sharif;Mazâr-e Charîf;Masar-e Scharif|36.700|67.100|1|458151|237
+Kirov;Kirov;Κίροφ;Kírov;Kirov;Kirow|58.590|49.670|1|457437|75
+Karaganda;Karaganda;Καραγκάντα;Karagandá;Karaganda;Qaraghandy|49.885|73.115|1|451800|133
+Belfast;Belfast;Μπέλφαστ;Belfast;Belfast;Belfast|54.594|-5.928|1|450406|31
+Baguio;Baguio;Μπαγκούιο;Baguió;Baguio;Baguio City|16.430|120.570|1|447824|80
+San Juan;San Juan;Σαν Χουάν;San Juan;San Juan;San Juan|-31.550|-68.520|1|447048|231
+Balikpapan;Balikpapan;Μπαλικπαπάν;Balikpapan;Balikpapan;Balikpapan|-1.250|116.830|0|445905|143
+Bamenda;Bamenda;Μπαμέντα;Bamenda;Bamenda;Bamenda|5.960|10.150|1|445299|203
+Wuzhou;Wuzhou;Γουτσόου;Wuzhou;Wuzhou;Wuzhou|23.480|111.320|0|442315|195
+Strasburgo;Strasbourg;Στρασβούργο;Estrasburgo;Strasbourg;Straßburg|48.580|7.750|1|439972|160
+San Cristóbal;San Cristóbal;Σαν Κριστόμπαλ;San Cristóbal;San Cristóbal;San Cristóbal|7.770|-72.250|1|438798|4
+Nantes;Nantes;Νάντη;Nantes;Nantes;Nantes|47.210|-1.590|1|438537|160
+Garoua;Garoua;Γκάρουα;Garua;Garoua;Garoua|9.300|13.390|1|436899|203
+Nagasaki;Nagasaki;Ναγκασάκι;Nagasaki;Nagasaki;Nagasaki|32.765|129.885|1|435455|135
+Kaliningrad;Kaliningrad;Καλίνινγκραντ;Kaliningrado;Kaliningrad;Kaliningrad|54.700|20.497|1|434954|75
+Laredo;Laredo;Λαρέντο;Laredo;Laredo;Laredo|27.506|-99.507|0|434768|16
+Welkom;Welkom;Γουέλκομ;Welkom;Welkom;Welkom|-27.970|26.730|0|431944|56
+Brjansk;Bryansk;Μπριάνσκ;Briansk;Briansk;Brjansk|53.260|34.430|1|427236|75
+Bratislava;Bratislava;Μπρατισλάβα;Bratislava;Bratislava;Bratislava|48.150|17.117|1|423737|60
+Baton Rouge;Baton Rouge;Μπατόν Ρουζ;Baton Rouge;Baton Rouge;Baton Rouge|30.458|-91.140|1|422072|16
+Asyūṭ;Asyut;Ασιούτ;Asiut;Assiout;Asyut|27.190|31.180|1|420585|176
+Kolwezi;Kolwezi;Κολβέζι;Kolwezi;Kolwezi;Kolwezi|-10.717|25.472|1|418000|191
+Magnitogorsk;Magnitogorsk;Μαγκνιτογκόρσκ;Magnitogorsk;Magnitogorsk;Magnitogorsk|53.423|58.980|0|413351|75
+Gifu;Gifu;Γκιφού;Gifu;Gifu;Gifu|35.423|136.763|1|412895|135
+Huancayo;Huancayo;Χουανκάγιο;Huancayo;Huancayo;Huancayo|-12.080|-75.200|1|412733|81
+Oujda;Taza;Ούζντα;Uchda;Oujda;Oujda|34.690|-1.910|1|409391|103
+Hotan;Hotan;Χόταν;Jotán;Hotan;Hotan|37.100|79.927|0|408894|195
+Kitwe;Kitwe;Κίτουε;Kitwe;Kitwe;Kitwe|-12.810|28.220|0|404901|1
+Zanzibar;Zanzibar City;Πόλη της Ζανζιβάρης;Zanzíbar;Zanzibar;Sansibar|-6.160|39.200|1|403658|43
+Bissau;Bissau;Μπισσάου;Bisáu;Bissau;Bissau|11.865|-15.598|1|403339|150
+Mbale;Mbale;Μπάλε;Mbale;Mbale;Mbale|1.090|34.170|1|402368|34
+Cassala;Kassala;Κάσσαλα;Kasala;Kassala;Kassala|15.460|36.390|1|401477|52
+Tver';Tver;Τβερ;Tver;Tver;Twer|56.860|35.890|1|400212|75
+Surgut;Surgut;Σουργκούτ;Surgut;Sourgout;Surgut|61.260|73.425|0|400000|75
+Columbia;Columbia;Κολούμπια;Columbia;Columbia;Columbia|33.997|-81.031|1|398093|16
+Chiang Mai;Chiang Mai;Τσανγκ Μάι;Chiang Mai;Chiang Mai;Chiang Mai|18.800|98.980|1|397211|42
+Piura;Piura;Πιούρα;Piura;Piura;Piura|-5.210|-80.630|1|396932|81
+Tallinn;Tallinn;Τάλιν;Tallin;Tallinn;Tallinn|59.434|24.728|1|394024|172
+Wellington;Wellington;Ουέλλινγκτον;Wellington;Wellington;Wellington|-41.292|174.777|1|393400|93
+Al-Ubayyid;Al-Ubayyid;Αλ Ουμπάιντ;El Obeid;El Obeid;Al-Ubayyid|13.183|30.217|1|393311|52
+Nyala;Nyala;Νιάλα;Nyala;Nyala;Nyala|12.060|24.890|1|392373|52
+Nampula;Nampula;Ναμπούλα;Nampula;Nampula;Nampula|-15.136|39.293|1|388526|102
+Iloilo;Iloilo City;Ιλόιλο;Ciudad Iloílo;Iloilo;Iloilo City|10.705|122.545|0|387681|80
+Misurata;Misrata;Μισράτα;Misurata;Misrata;Misrata|32.380|15.100|1|386120|122
+Pasto;San Juan de Pasto;Σαν Χουάν δε Πάστο;San Juan de Pasto;San Juan de Pasto;Pasto|1.214|-77.281|1|382236|194
+Caxias do Sul;Caxias do Sul;Κασίας ντο Σουλ;Caxias do Sul;Caxias do Sul;Caxias do Sul|-29.180|-51.170|0|381270|210
+Nižnij Tagil;Nizhny Tagil;Νίζνι Ταγκίλ;Nizhni Tagil;Nijni Taguil;Nischni Tagil|57.920|59.975|0|381116|75
+Des Moines;Des Moines;Ντι Μόιν;Des Moines;Des Moines;Des Moines|41.580|-93.620|1|380655|16
+Xichang;Xichang;Ξιντσάνγκ;Xichang;Xichang;Xichang|27.880|102.300|0|379993|195
+Sebastopoli;Sevastopol;Σεβαστούπολη;Sebastopol;Sébastopol;Sewastopol|44.604|33.524|1|379200|75
+Vigo;Vigo;Βίγο;Vigo;Vigo;Vigo|42.220|-8.730|0|378952|54
+Las Palmas de Gran Canaria;Las Palmas de Gran Canaria;Λας Πάλμας ντε Γκραν Κανάρια;Las Palmas de Gran Canaria;Las Palmas de Gran Canaria;Las Palmas de Gran Canaria|28.100|-15.430|1|378495|54
+Manizales;Manizales;Μανισάλες;Manizales;Manizales;Manizales|5.060|-75.520|1|375848|194
+Manukau;Manukau City;Μανουκάου;Manukau;Manukau City;Manukau|-37.000|174.885|0|375600|93
+La Valletta;Valletta;Βαλέτα;La Valeta;La Valette;Valletta|35.900|14.515|1|368250|112
+Mazatlán;Juarez;Μαζατλάν;Mazatlán;Mazatlán;Mazatlán|23.221|-106.420|0|368204|109
+Gorontalo;Gorontalo;Γκοροντάλο;Gorontalo;Gorontalo;Kota Gorontalo|0.550|123.070|0|365497|143
+Larkana;Larkana;Λαρκάνα;Larkana;Larkana;Larkana|27.562|68.207|0|364033|86
+Christchurch;Christchurch;Κράισττσερτς;Christchurch;Christchurch;Christchurch|-43.535|172.630|1|363200|93
+Stavropol';Stavropol;Σταυρούπολη;Stávropol;Stavropol;Stawropol|45.050|41.980|1|363064|75
+Bhagalpur;Bhagalpur;Μπαγκαλπούρ;Bhagalpur;Bhagalpur;Bhagalpur|25.230|86.980|0|361548|144
+Maseru;Maseru;Μαζέρου;Maseru;Maseru;Maseru|-29.317|27.483|1|361324|124
+Cusco;Cuzco;Κούζκο;Cuzco;Cuzco;Cusco|-13.525|-71.972|1|361182|81
+Ulan-Udė;Ulan-Ude;Ουλάν Ουντέ;Ulán-Udé;Oulan-Oudé;Ulan-Ude|51.825|107.625|1|360278|75
+Bobo-Dioulasso;Bobo Dioulasso;Μπομπό-Ντιουλασό;Bobo-Dioulasso;Bobo-Dioulasso;Bobo-Dioulasso|11.180|-4.290|1|360106|207
+Halifax;Halifax;Χάλιφαξ;Halifax;Halifax;Halifax|44.650|-63.600|1|359111|202
+Taraz;Taraz;Ταράζ;Taraz;Taraz;Taras|42.900|71.365|1|358153|133
+Posadas;Posadas;Ποσάδας;Posadas;Posadas;Posadas|-27.358|-55.885|1|357119|231
+Arcangelo;Arkhangelsk;Αρχάνγκελσκ;Arjánguelsk;Arkhangelsk;Archangelsk|64.575|40.545|1|356051|75
+Ambon;Ambon;Άμπον;Ambon;Ambon;Ambon|-3.717|128.200|1|355596|143
+Safi;Safi;Σαφί;Safí;Safi;Safi|32.320|-9.240|1|353476|103
+Eldoret;Eldoret;Ελντορέτ;Eldoret;Eldoret;Eldoret|0.520|35.270|0|353381|132
+Chimbote;Chimbote;Τσιμπότε;Chimbote;Chimbote;Chimbote|-9.070|-78.570|0|349846|81
+Nuevo Laredo;Nuevo Laredo;Νουέβο Λαρέντο;Nuevo Laredo;Nuevo Laredo;Nuevo Laredo|27.500|-99.550|0|349550|109
+Spokane;Spokane;Σποκάν;Spokane;Spokane;Spokane|47.670|-117.420|0|347705|16
+Nur-Sultan;Nur-Sultan;Νουρσουλτάν;Nur-Sultán;Noursoultan;Nur-Sultan|51.181|71.428|1|345604|133
+Mérida;Mérida;Μέριδα;Mérida;Mérida;Mérida|8.570|-71.183|1|345489|4
+Arusha;Arusha;Αρούσα;Arusha;Arusha;Arusha|-3.360|36.670|1|341136|43
+Chitungwiza;Chitungwiza;Τσιτουνγκουίζα;Chitungwiza;Chitungwiza;Chitungwiza|-18.000|31.100|0|340360|0
+East London;East London;Ανατολικό Λονδίνο;East London;East London;East London|-32.970|27.870|0|338627|56
+Boise;Boise;Μπόισι;Boise;Boise;Boise|43.609|-116.227|1|338071|16
+Kōchi;Kōchi;Κόουτσι;Kōchi;Kōchi;Kōchi|33.562|133.538|1|335570|135
+Nakhon Ratchasima;Nakhon Ratchasima;Νακόν Ρατσασίμα;Nakhon Ratchasima;Nakhon Ratchasima;Nakhon Ratchasima|15.000|102.100|1|334984|42
+Montes Claros;Montes Claros;Μόντες Κλάρος;Montes Claros;Montes Claros;Montes Claros|-16.720|-43.860|0|332379|210
+Bujumbura;Bujumbura;Μπουζουμπούρα;Buyumbura;Bujumbura;Bujumbura|-3.376|29.360|1|331700|206
+Wŏnsan;Wonsan;Ουονσάν;Wŏnsan;Wonsan;Wŏnsan|39.160|127.431|1|329207|89
+Pavlodar;Pavlodar;Παβλοντάρ;Pavlodar;Pavlodar;Pawlodar|52.300|76.950|1|329002|133
+Reno;Reno;Ρίνο;Reno;Reno;Reno|39.530|-119.820|0|328585|16
+Canberra;Canberra;Καμπέρα;Canberra;Canberra;Canberra|-35.283|149.129|1|327700|225
+Soči;Sochi;Σότσι;Sochi;Sotchi;Sotschi|43.590|39.730|0|327608|75
+Montpellier;Montpellier;Μονπελιέ;Montpellier;Montpellier;Montpellier|43.610|3.870|1|327254|160
+Susa;Sousse;Σους;Susa;Sousse;Sousse|35.830|10.625|1|327004|37
+Iași;Iași;Ιάσιο;Iași;Iași;Iași|47.168|27.575|1|325914|76
+Miyazaki;Miyazaki;Μιγιαζάκι;Miyazaki;Miyazaki;Miyazaki|31.918|131.418|1|324384|135
+Cordova;Córdoba;Κόρδοβα;Córdoba;Cordoue;Córdoba|37.880|-4.770|0|321376|54
+Smolensk;Smolensk;Σμολένσκ;Smolensk;Smolensk;Smolensk|54.783|32.047|1|320991|75
+Ciudad del Este;Ciudad del Este;Σιουδάδ ντελ Έστε;Ciudad del Este;Ciudad del Este;Ciudad del Este|-25.517|-54.616|1|320872|82
+Pelotas;Pelotas;Πελότας;Pelotas;Pelotas;Pelotas|-31.750|-52.330|0|320674|210
+Maroua;Maroua;Μαρουά;Maroua;Maroua;Maroua|10.596|14.325|1|319941|203
+Bukhara;Bukhara;Μπουχάρα;Bujará;Boukhara;Buchara|39.780|64.430|1|319476|7
+Murmansk;Murmansk;Μούρμανσκ;Múrmansk;Mourmansk;Murmansk|68.970|33.100|1|319263|75
+Öskemen;Oskemen;Οσκεμέν;Öskemen;Öskemen;Öskemen|49.990|82.615|1|319067|133
+Nuova Delhi;New Delhi;Νέο Δελχί;Nueva Delhi;New Delhi;Neu-Delhi|28.600|77.200|1|317797|144
+Fayyum;Faiyum;Φαγιούμ;Fayún;Médinet el-Fayoum;al-Fayyūm|29.310|30.840|1|316772|176
+Lubiana;Ljubljana;Λιουμπλιάνα;Liubliana;Ljubljana;Ljubljana|46.055|14.515|1|314807|61
+Assuan;Aswan;Ασσουάν;Asuán;Assouan;Assuan|24.088|32.899|1|313442|176
+Semej;Semey;Σεμέι;Semey;Semeï;Semei|50.435|80.275|1|311353|133
+Pucallpa;Pucallpa;Πουκάλπα;Pucallpa;Pucallpa;Pucallpa|-8.369|-74.535|1|310750|81
+Antofagasta;Antofagasta;Αντοφαγάστα;Antofagasta;Antofagasta;Antofagasta|-23.650|-70.400|1|309832|198
+Čita;Chita;Τσιτά;Chitá;Tchita;Tschita|52.055|113.465|1|308500|75
+Vitória da Conquista;Vitória da Conquista;Βιτόρια ντα Κονκουίστα;Vitória da Conquista;Vitória da Conquista;Vitória da Conquista|-14.850|-40.840|0|308204|210
+Nal'čik;Nalchik;Νάλτσικ;Nálchik;Naltchik;Naltschik|43.498|43.618|1|307866|75
+Porto Velho;Porto Velho;Πόρτο Βέλιο;Porto Velho;Porto Velho;Porto Velho|-8.750|-63.900|1|306180|210
+Costanza;Constanța;Κονστάντσα;Constanza;Constanța;Konstanza|44.203|28.610|1|303399|76
+Hakodate;Hakodate;Χακοντάτε;Hakodate;Hakodate;Hakodate|41.795|140.740|0|302984|135
+Jinja;Jinja;Τζίντζα;Jinja;Jinja;Jinja|0.440|33.200|1|301619|34
+Brėst;Brest;Μπρεστ;Brest;Brest;Brest|52.100|23.700|1|300715|218
+Qyzylorda;Kyzylorda;Κιζιλορντά;Kyzylorda;Kyzylorda;Qysylorda|44.800|65.465|1|300000|133
+Porto-Novo;Porto-Novo;Πόρτο-Νόβο;Porto Novo;Porto-Novo;Porto-Novo|6.483|2.617|1|300000|215
+Bandar Seri Begawan;Bandar Seri Begawan;Μπαντάρ Σερί Μπεγκαβάν;Bandar Seri Begawan;Bandar Seri Begawan;Bandar Seri Begawan|4.883|114.933|1|296500|209
+Port of Spain;Port of Spain;Πορτ-οφ-Σπέιν;Puerto España;Port-d'Espagne;Port of Spain|10.652|-61.517|1|294934|38
+Vologda;Vologda;Βόλογκντα;Vólogda;Vologda;Wologda|59.210|39.920|1|294889|75
+Makurdi;Makurdi;Μακούρντι;Makurdi;Makurdi;Makurdi|7.730|8.530|1|292645|90
+Mbeya;Mbeya;Μπέυα;Mbeya;Mbeya;Mbeya|-8.890|33.430|1|291649|43
+Cagliari;Cagliari;Κάλιαρι;Cagliari;Cagliari;Cagliari|39.222|9.104|1|291511|137
+Victoria;Victoria;Βικτωρία Βρετανικής Κολομβίας;Victoria;Victoria;Victoria|48.433|-123.350|1|289625|202
+Sinŭiju;Sinuiju;Σινούιτζου;Sinuiju;Sinuiju;Sinŭiju|40.086|124.421|1|288112|89
+Cuenca;Cuenca;Κουένκα;Cuenca;Cuenca;Cuenca|-2.900|-79.000|1|286878|177
+Port Moresby;Port Moresby;Πορτ Μόρεσμπι;Puerto Moresby;Port Moresby;Port Moresby|-9.465|147.193|1|283733|83
+Kupang;Kupang;Κουπάνγκ;Kupang;Kupang;Kupang|-10.179|123.583|1|282396|143
+Žytomyr;Zhytomyr;Ζυτομύρ;Zhytomyr;Jytomyr;Schytomyr|50.246|28.662|1|282192|33
+Tacna;Tacna;Τάκνα;Tacna;Tacna;Tacna|-18.000|-70.250|1|280098|81
+Ica;Ica;Ίκα;Ica;Ica;Ica|-14.068|-75.725|1|279420|81
+Kaolack;Kaolack;Καολάκ;Kaolack;Kaolack;Kaolack|14.150|-16.100|1|277812|66
+Berna;Bern;Βέρνη;Berna;Berne;Bern|46.917|7.467|1|275329|47
+Mbandaka;Mbandaka;Μπαντάκα;Mbandaka;Mbandaka;Mbandaka|0.040|18.260|1|274996|191
+Venezia;Venice;Βενετία;Venecia;Venise;Venedig|45.439|12.335|1|270816|137
+Malmö;Malmö;Μάλμε;Malmö;Malmö;Malmö|55.599|13.023|1|269349|48
+Nancy;Nancy;Νανσύ;Nancy;Nancy;Nancy|48.684|6.200|1|268976|160
+Windhoek;Windhoek;Βίντχουκ;Windhoek;Windhoek;Windhoek|-22.570|17.084|1|268132|101
+Petrozavodsk;Petrozavodsk;Πετροζαβόντσκ;Petrozavodsk;Petrozavodsk;Petrosawodsk|61.781|34.361|1|265025|75
+Georgetown;Georgetown;Τζώρτζταουν;Georgetown;Georgetown;Georgetown|6.802|-58.167|1|264350|149
+Aqtöbe;Aktobe;Ακτόμπε;Aktobe;Aktioubé;Aqtöbe|50.280|57.170|1|262457|133
+Rio Branco;Rio Branco;Ρίο Μπράνκο;Rio Branco;Rio Branco;Rio Branco|-9.967|-67.800|1|257642|210
+Paramaribo;Paramaribo;Παραμαρίμπο;Paramaribo;Paramaribo;Paramaribo|5.835|-55.167|1|254169|50
+Fort-de-France;Fort-de-France;Φορ-ντε-Φρανς;Fort-de-France;Fort-de-France;Fort-de-France|14.610|-61.080|1|253995|160
+Al-Fashir;Al-Fashir;Αλ-Φασίρ;El Fasher;El Fasher;Al-Faschir|13.630|25.350|1|252609|52
+Morogoro;Morogoro;Μορογκόρο;Morogoro;Morogoro;Morogoro|-6.820|37.660|1|250902|43
+Jackson;Jackson;Τζάκσον;Jackson;Jackson;Jackson|32.299|-90.185|1|250902|16
+Arua;Arua;Άρουα;Arua;Arua;Arua|3.020|30.900|1|250000|34
+Matadi;Matadi;Ματάντι;Matadi;Matadi;Matadi|-5.817|13.450|1|245862|191
+Neuquén;Neuquén;Νεκουέν;Neuquén;Neuquén;Neuquén|-38.950|-68.060|1|242092|231
+Jakutsk;Yakutsk;Γιακούτσκ;Yakutsk;Iakoutsk;Jakutsk|62.035|129.735|1|235600|75
+Boa Vista;Boa Vista;Μπόα Βίστα;Boa Vista;Boa Vista;Boa Vista|2.816|-60.666|1|235150|210
+Türkmenabat;Türkmenabat;Τουρκμεναμπάτ;Türkmenabat;Türkmenabat;Türkmenabat|39.110|63.580|1|234817|35
+Dili;Dili;Ντίλι;Dili;Dili;Dili|-8.559|125.579|1|234331|41
+Clermont-Ferrand;Clermont-Ferrand;Κλερμόν-Φεράν;Clermont-Ferrand;Clermont-Ferrand;Clermont-Ferrand|45.780|3.080|1|233050|160
+Maradi;Niamey;Μαραντί;Maradi;Maradi;Maradi|13.492|7.096|1|232555|91
+Zinder;Zinder;Ζίντερ;Zinder;Zinder;Zinder|13.800|8.983|1|230358|91
+Nukus;Nukus;Νούκους;Nukus;Noukous;Nukus|42.470|59.615|1|230006|7
+Salem;Salem;Σάλεμ;Salem;Salem;Salem|44.928|-123.024|1|229010|16
+Nassau;Nassau;Νασσάου;Nasáu;Nassau;Nassau|25.083|-77.350|1|227940|222
+Iquique;Iquique;Ικίκε;Iquique;Iquique;Iquique|-20.250|-70.130|1|227499|198
+Pondicherry;Pondicherry;Πουντουτσέρι;Puducherry;Pondichéry;Puducherry|11.935|79.830|1|227411|144
+Groznyj;Grozny;Γκρόζνυ;Grozni;Grozny;Grosny|43.319|45.699|1|226100|75
+Novi Sad;Novi Sad;Νόβι Σαντ;Novi Sad;Novi Sad;Neusatz|45.250|19.850|1|225457|65
+Sucre;Sucre;Σούκρε;Sucre;Sucre;Sucre|-19.041|-65.260|1|224838|213
+Nicosia;Nicosia;Λευκωσία;Nicosia;Nicosie;Nikosia|35.167|33.367|1|224300|186
+Colima;Colima;Κολίμα;Colima;Colima;Colima|19.230|-103.720|1|223287|109
+Banja Luka;Banja Luka;Μπάνια Λούκα;Bania Luka;Banja Luka;Banja Luka|44.780|17.180|1|221738|212
+Formosa;Formosa;Φορμόσα;Formosa;Formosa;Formosa|-26.173|-58.183|1|221383|231
+Blagoveščensk;Blagoveshchensk;Μπλαγκοβέσενσκ;Blagovéshchensk;Blagovechtchensk;Blagoweschtschensk|50.267|127.533|1|221296|75
+Tallahassee;Tallahassee;Ταλαχάσι;Tallahassee;Tallahassee;Tallahassee|30.450|-84.280|1|221222|16
+Lhasa;Lhasa;Λάσα;Lhasa;Lhassa;Lhasa|29.645|91.100|1|219599|195
+Dodoma;Dodoma;Ντοντόμα;Dodoma;Dodoma;Dodoma|-6.183|35.750|1|218269|43
+Orléans;Orléans;Ορλεάνη;Orleans;Orléans;Orléans|47.900|1.900|1|217301|160
+Colombo;Colombo;Κολόμπο;Colombo;Colombo;Colombo|6.932|79.858|1|217000|53
+Trieste;Trieste;Τεργέστη;Trieste;Trieste;Triest|45.650|13.800|1|216035|137
+Bergen;Bergen;Μπέργκεν;Bergen;Bergen;Bergen|60.391|5.325|1|213585|88
+Rennes;Rennes;Ρεν;Rennes;Rennes;Rennes|48.100|-1.670|1|209375|160
+Gaborone;Gaborone;Γκαμπορόνε;Gaborone;Gaborone;Gaborone|-24.646|25.912|1|208411|211
+Yamoussoukro;Yamoussoukro;Γιαμουσουκρό;Yamusukro;Yamoussoukro;Yamoussoukro|6.818|-5.276|1|206499|189
+San Francisco de Campeche;Campeche;Καμπέτσε;San Francisco de Campeche;Campeche;Campeche|19.830|-90.500|1|205212|109
+Funchal;Funchal;Φουντσάλ;Funchal;Funchal;Funchal|32.650|-16.880|1|204767|78
+Pskov;Pskov;Πσκοβ;Pskov;Pskov;Pskow|57.830|28.330|1|201990|75
+Montgomery;Montgomery;Μοντγκόμερι;Montgomery;Montgomery;Montgomery|32.362|-86.279|1|198325|16
+Reims;Reims;Ρενς;Reims;Reims;Reims|49.250|4.030|1|196565|160
+Bridgetown;Bridgetown;Μπριτζτάουν;Bridgetown;Bridgetown;Bridgetown|13.102|-59.617|1|191152|219
+Caen;Caen;Καέν;Caen;Caen;Caen|49.184|-0.350|1|190099|160
+Saint-Denis;Saint-Denis;Σαιν-Ντενί;Saint-Denis;Saint-Denis;Saint-Denis|-20.879|55.448|1|190047|160
+La Paz;La Paz;Λα Παζ;La Paz;La Paz;La Paz|24.140|-110.320|1|189767|109
+Kabwe;Kabwe;Κάμπουε;Kabwe;Kabwe;Kabwe|-14.440|28.450|1|188979|1
+Quelimane;Quelimane;Κελιμάνε;Quelimane;Quelimane;Quelimane|-17.880|36.890|1|188964|102
+Parakou;Parakou;Παρακού;Parakou;Parakou;Parakou|9.340|2.620|1|188853|215
+El Ayun;Laayoune;Λααγιούν;El Aaiún;Laâyoune;El Aaiún|27.150|-13.200|1|188084|103
+Petropavlovsk-Kamčatskij;Petropavlovsk-Kamchatsky;Πετροπαβλόβσκ Καμτσάτσκι;Petropávlovsk-Kamchatski;Petropavlovsk-Kamtchatski;Petropawlowsk-Kamtschatski|53.062|158.623|1|187282|75
+Gibilterra;Gibraltar;Γιβραλτάρ;Gibraltar;Gibraltar;Gibraltar|36.128|-5.346|1|187083|-1
+Arica;Arica;Αρίκα;Arica;Arica;Arica|-18.500|-70.290|1|185999|198
+Fianarantsoa;Fianarantsoa;Φιαναραντσόα;Fianarantsoa;Fianarantsoa;Fianarantsoa|-21.433|47.083|1|184184|117
+Atyrau;Atyrau;Ατιράου;Atyrau;Atyraou;Atyrau|47.113|51.920|1|182753|133
+Sittwe;Sittwe;Σίτβε;Sittwe;Sittwe;Sittwe|20.140|92.880|1|179032|205
+Mary;Mary;Μέρι;Mary;Mary;Mary|37.600|61.833|1|178708|35
+Južno-Sachalinsk;Yuzhno-Sakhalinsk;Γιούζνο Σαχαλίνσκ;Yuzhno-Sajalinsk;Ioujno-Sakhalinsk;Juschno-Sachalinsk|46.965|142.740|1|176484|75
+Regina;Regina;Ρεγγίνα;Regina;Regina;Regina|50.450|-104.617|1|176183|202
+Suva;Suva;Σούβα;Suva;Suva;Suva|-18.133|178.442|1|175399|170
+Puerto Montt;Puerto Montt;Πουέρτο Μοντ;Puerto Montt;Puerto Montt;Puerto Montt|-41.470|-72.930|1|174629|198
+Digione;Dijon;Ντιζόν;Dijon;Dijon;Dijon|47.330|5.030|1|169946|160
+Jayapura;Jayapura;Τζαγιαπούρα;Jayapura;Jayapura;Jayapura|-2.533|140.700|1|169341|143
+Nzérékoré;Nzérékoré;Νζερεκορέ;Nzérékoré;Nzérékoré;Nzérékoré|7.760|-8.830|1|168121|151
+Abakan;Abakan;Αμπακάν;Abakán;Abakan;Abakan|53.704|91.445|1|167289|75
+Reykjavík;Reykjavík;Ρέυκιαβικ;Reikiavik;Reykjavik;Reykjavík|64.143|-21.937|1|166212|145
+Livingstone;Livingstone;Λίβινγκστον;Livingstone;Livingstone;Livingstone|-17.860|25.860|1|165480|1
+Geneina;Geneina;Τζενέινα;Geneina;Al-Genaïna;Al-Dschunaina|13.450|22.440|1|162981|52
+Malakal;Malakal;Μαλακάλ;Malakal;Malakal;Malakal|9.537|31.656|1|160765|-1
+Valdivia;Valdivia;Βαλδίβια;Valdivia;Valdivia;Valdivia|-39.822|-73.233|1|159599|198
+Tarija;Tarija;Ταρίτζα;Tarija;Tarija;Tarija|-21.517|-64.750|1|159269|213
+Abéché;Abéché;Αμπέχε;Abéché;Abéché;Abéché|13.840|20.830|1|158317|199
+Surat Thani;Surat Thani;Σούρατ Τανί;Surat Thani;Surat Thani;Surat Thani|9.150|99.340|1|157627|42
+Olympia;Olympia;Ολύμπια;Olympia;Olympia;Olympia|47.038|-122.899|1|156984|16
+Moundou;Moundou;Μούντου;Moundou;Moundou;Moundou|8.550|16.090|1|156705|199
+Gondar;Gondar;Γκόνταιρ;Gondar;Gondar;Gonder|12.610|37.460|1|156230|171
+Malabo;Malabo;Μαλάμπο;Malabo;Malabo;Malabo|3.750|8.783|1|155963|174
+Batumi;Batumi;Μπατούμι;Batumi;Batoumi;Batumi|41.600|41.630|1|155542|157
+Battambang;Battambang;Μπατταμπάνγκ;Ciudad de Battambang;Battambang;Battambang|13.100|103.200|1|154773|204
+Mahajanga;Mahajanga;Μαχατζάνγκα;Mahajanga;Mahajanga;Mahajanga|-15.670|46.345|1|154657|117
+La Serena;La Serena;Λα Σερένα;La Serena;La Serena;La Serena|-29.900|-71.250|1|154521|198
+Limoges;Limoges;Λιμόζ;Limoges;Limoges;Limoges|45.830|1.250|1|152199|160
+Benguela;Benguela;Μπενγκέλα;Benguela;Benguela;Benguela|-12.578|13.407|1|151226|233
+Perugia;Perugia;Περούτζα;Perugia;Pérouse;Perugia|43.110|12.390|1|149125|137
+Hamilton;Hamilton;Χάμιλτον;Hamilton;Hamilton;Hamilton|-37.778|175.290|1|148200|93
+Trondheim;Trondheim;Τρόντχαϊμ;Trondheim;Trondheim;Trondheim|63.417|10.417|1|147139|88
+Gulu;Gulu;Γκουλού;Gulu;Gulu;Gulu|2.780|32.280|1|146858|34
+Willemstad;Willemstad;Βίλλεμστατ;Willemstad;Willemstad;Willemstad|12.112|-68.872|1|146813|98
+Podgorica;Podgorica;Ποντγκόριτσα;Podgorica;Podgorica;Podgorica|42.466|19.266|1|145850|105
+Goma;Goma;Γκόμα;Goma;Goma;Goma|-1.679|29.222|1|144124|191
+Amiens;Amiens;Αμιένη;Amiens;Amiens;Amiens|49.900|2.300|1|143086|160
+Namibe;Moçâmedes;Μοσάμεντες;Namibe;Moçâmedes;Namibe|-15.190|12.160|1|132900|233
+Topeka;Topeka;Τοπίκα;Topeka;Topeka;Topeka|39.050|-95.670|1|132091|16
+Papeete;Papeete;Παπεέτε;Papeete;Papeete;Papeete|-17.533|-149.567|1|131695|165
+Saint John's;St. John's;Άγιος Ιωάννης Νέας Γης;San Juan de Terranova;Saint-Jean de Terre-Neuve;St. John’s|47.585|-52.681|1|131469|202
+Lae;Lae;Λάε;Lae;Lae;Lae|-6.733|146.990|1|131052|83
+Tete;Tete;Τέτε;Tete;Tete;Tete|-16.170|33.580|1|129316|102
+Copiapó;Copiapó;Κοπιαπό;Copiapó;Copiapó;Copiapó|-27.372|-70.330|1|129280|198
+Xai-Xai;Xai-Xai;Σάι-Σάι;Xai-Xai;Xai-Xai;Xai-Xai|-25.040|33.640|1|128805|102
+Moroni;Moroni;Μορονί;Moroni;Moroni;Moroni|-11.704|43.240|1|128698|193
+Besançon;Besançon;Μπεζανσόν;Besanzón;Besançon;Besançon|47.230|6.030|1|128426|160
+Wau;Wau;Βάου;Wau;Wau;Wau|7.700|27.990|1|127384|-1
+Malanje;Malanje;Μαλάνζε;Malanje;Malanje;Malanje|-9.540|16.340|1|125856|233
+Lubango;Lubango;Λουμπάνγκο;Lubango;Lubango;Lubango|-14.910|13.490|1|125632|233
+Charleston;Charleston;Τσάρλεστον;Charleston;Charleston;Charleston|38.350|-81.633|1|123799|16
+Ségou;Ségou;Σεγκού;Segú;Ségou;Ségou|13.440|-6.260|1|122952|113
+Hagåtña;Hagåtña;Αγκάνα;Agaña;Hagåtña;Hagåtña|13.470|144.750|1|122411|13
+Bandundu;Bandundu;Μπαντούντου;Bandundu;Bandundu;Bandundu|-3.310|17.380|1|118211|191
+Agadez;Agadez;Αγκαντέζ;Agadez;Agadez;Agadez|16.996|7.983|1|117770|91
+Dunedin;Dunedin;Ντουνεντίν;Dunedin;Dunedin;Dunedin|-45.885|170.491|1|117700|93
+Punta Arenas;Punta Arenas;Πούντα Αρένας;Punta Arenas;Punta Arenas;Punta Arenas|-53.165|-70.940|1|117430|198
+Gao;Gao;Γκαό;Gao;Gao;Gao|16.267|-0.050|1|116967|113
+Port-Gentil;Port-Gentil;Πορτ-Τζεντίλ;Port-Gentil;Port-Gentil;Port-Gentil|-0.720|8.780|1|116836|159
+Tahoua;Tahoua;Ταχούα;Tahoua;Tahoua;Tahoua|14.900|5.260|1|115956|91
+Sri Jayawardenapura Kotte;Sri Jayawardenepura Kotte;Κότε;Sri Jayawardenapura Kotte;Sri Jayawardenapura;Sri Jayewardenepura Kotte|6.900|79.950|1|115826|53
+Toliara;Toliara;Τολιάρα;Toliara;Toliara;Toliara|-23.357|43.690|1|115319|117
+Kankan;Kankan;Κανκάν;Kankan;Kankan;Kankan|10.390|-9.310|1|114009|151
+Praia;Praia;Πράια;Praia;Praia;Praia|14.917|-23.517|1|113364|201
+Male;Malé;Μαλέ;Malé;Malé;Malé|4.172|73.509|1|112927|114
+Giuba;Juba;Τζούμπα;Yuba;Djouba;Juba|4.830|31.580|1|111975|-1
+Kandy;Kandy;Κάντι;Kandy;Kandy;Kandy|7.280|80.670|1|111701|53
+Santa Rosa;Santa Rosa;Σάντα Ρόσα;Santa Rosa;Santa Rosa;Santa Rosa de Toay|-36.620|-64.300|1|111424|231
+Pemba;Pemba;Πέμπα;Pemba;Pemba;Pemba|-12.983|40.532|1|110643|102
+Mzuzu;Mzuzu;Μζούζου;Mzuzu;Mzuzu;Mzuzu|-11.460|34.020|1|110201|116
+David;David;Νταβίδ;San José de David;David;David|8.433|-82.433|1|110037|84
+Siem Reap;Siem Reap;Σιέμ Ρέαπ;Siem Riep;Siem Reap;Siem Reap|13.367|103.850|1|109398|204
+Kyzyl;Kyzyl;Κιζίλ;Kizil;Kyzyl;Kysyl|51.707|94.383|1|108240|75
+Trento;Trento;Τρέντο;Trento;Trente;Trient|46.080|11.120|1|107808|137
+Lussemburgo;Luxembourg;Λουξεμβούργο;Luxemburgo;Luxembourg;Luxemburg|49.612|6.130|1|107260|119
+Assab;Assab;Άσσαμπ;Asab;Assab;Assab|13.010|42.730|1|105496|173
+Ancona;Ancona;Ανκόνα;Ancona;Ancône;Ancona|43.600|13.500|1|100507|137
+Sebha;Sabha;Σαμπά;Sabha;Sebha;Sabha|27.033|14.433|1|100249|122
+Thimphu;Thimphu;Τιμπού;Timbu;Thimphou;Thimphu|27.473|89.639|1|98676|214
+Macallè;Mek'ele;Μεκέλε;Mekele;Mekele;Mek’ele|13.500|39.470|1|95856|171
+Magadan;Magadan;Μαγκαντάν;Magadán;Magadan;Magadan|59.575|150.810|1|95282|75
+Catanzaro;Catanzaro;Καταντζάρο;Catanzaro;Catanzaro;Catanzaro|38.900|16.600|1|95251|137
+Darwin;Darwin;Ντάργουιν;Darwin;Darwin;Darwin|-12.425|130.850|1|93080|225
+Numea;Noumea;Νουμεά;Numea;Nouméa;Nouméa|-22.263|166.444|1|93060|166
+Santa Fe;Santa Fe;Σάντα Φε;Santa Fe;Santa Fe;Santa Fe|35.687|-105.937|1|92681|16
+Mbabane;Mbabane;Μπαμπάνε;Mbabane;Mbabane;Mbabane|-26.317|31.133|1|90138|49
+Francistown;Francistown;Φράνσισταουν;Francistown;Francistown;Francistown|-21.170|27.500|1|89979|211
+São Tomé;São Tomé;Σάο Τομέ;Santo Tomé;São Tomé;São Tomé|0.337|6.730|1|88219|68
+Ebolowa;Ebolowa;Ιμπολόουα;Ebolowa;Ebolowa;Ebolowa|2.900|11.150|1|87875|203
+Nouadhibou;Nouadhibou;Νουαντχίμπου;Nuadibú;Nouadhibou;Nouadhibou|20.900|-17.056|1|86738|111
+Chipata;Chipata;Τσιπάτα;Chipata;Chipata;Chipata|-13.630|32.640|1|85963|1
+Poitiers;Poitiers;Πουατιέ;Poitiers;Poitiers;Poitiers|46.583|0.333|1|85960|160
+Río Gallegos;Río Gallegos;Ρίο Καλέγκος;Río Gallegos;Río Gallegos;Río Gallegos|-51.633|-69.217|1|85700|231
+Limón;Limón;Πουέρτο Λιμόν;Limón;Puerto Limón;Puerto Limón|10.000|-83.033|1|85001|190
+Trinidad;Trinidad;Τρινιντάντ;Trinidad;Trinidad;Trinidad|-14.833|-64.900|1|84259|213
+Mbarara;Mbarara;Μπαράρα;Mbarara;Mbarara;Mbarara|-0.600|30.650|1|83700|34
+Antsiranana;Antsiranana;Αντσιρανάνα;Antsiranana;Antsiranana;Antsiranana|-12.277|49.312|1|82937|117
+Sukhumi;Sukhumi;Σουχούμ;Sujumi;Soukhoumi;Sochumi|43.020|41.020|1|81546|157
+Hobart;Hobart;Χόμπαρτ;Hobart;Hobart;Hobart|-42.850|147.295|1|80870|225
+Atakpamé;Atakpamé;Ατακπαμέ;Atakpamé;Atakpamé;Atakpamé|7.530|1.120|1|80683|40
+Erdenet;Erdenet;Ερντενέτ;Erdenet;Erdenet;Erdenet|49.053|104.118|1|79647|106
+Kayes;Kayes;Καγιές;Kayes;Kayes;Kayes|14.450|-11.440|1|77207|113
+Honiara;Honiara;Ονιάρα;Honiara;Honiara;Honiara|-9.438|159.950|1|76328|59
+Tamanrasset;Tamanrasset;Ταμανρασσέτ;Tamanrasset;Tamanrasset;Tamanrasset|22.785|5.523|1|76000|235
+Bombo;Bombo;Μπόμπο;Bombo;Bombo;Bombo|0.583|32.533|1|75000|34
+Cheyenne;Cheyenne;Σαϊέν;Cheyenne;Cheyenne;Cheyenne|41.140|-104.820|1|72927|16
+Potenza;Potenza;Ποτέντσα;Potenza;Potenza;Potenza|40.642|15.799|1|69060|137
+Timbuctù;Timbuktu;Τιμπουκτού;Tombuctú;Tombouctou;Timbuktu|16.767|-3.017|1|68872|113
+Oranjestad;Oranjestad;Οράνιεστατ;Oranjestad;Oranjestad;Oranjestad|12.522|-70.026|1|68775|97
+L'Aquila;L’Aquila;Λ' Άκουιλα;L'Aquila;L'Aquila;L’Aquila|42.350|13.390|1|68503|137
+Türkmenbaşy;Türkmenbaşy;Τουρκμένμπασι;Turkmenbashi;Türkmenbaşy;Türkmenbaşy|40.023|52.970|1|68292|35
+Putrajaya;Putrajaya;Πουτρατζάγια;Putrajaya;Putrajaya;Putrajaya|2.933|101.695|1|67964|115
+Masaka;Masaka;Μασάκα;Masaka;Masaka;Masaka|-0.330|31.730|1|65373|34
+Bismarck;Bismarck;Μπίσμαρκ;Bismarck;Bismarck;Bismarck|46.808|-100.783|1|63871|16
+Kristiansand;Kristiansand;Κρίστιανσαντ;Kristiansand;Kristiansand;Kristiansand|58.146|7.975|1|63814|88
+Bambari;Bambari;Μπαμπάρι;Bambari;Bambari;Bambari|5.762|20.667|1|62098|200
+Apia;Apia;Απία;Apia;Apia;Apia|-13.836|-171.769|1|61916|70
+Caienna;Cayenne;Καγιέν;Cayena;Cayenne;Cayenne|4.933|-52.330|1|61550|160
+Ponta Delgada;Ponta Delgada;Πόντα Ντελγκάντα;Ponta Delgada;Ponta Delgada;Ponta Delgada|37.748|-25.667|1|61526|78
+Leticia;Leticia;Λετίσια;Leticia;Leticia;Leticia|-4.201|-69.955|1|59575|194
+Mount Hagen;Mount Hagen;Μάουντ Χάγκεν;Mount Hagen;Mount Hagen;Mount Hagen|-5.863|144.217|1|59064|83
+Napier;Napier;Νάπιερ;Napier;Napier;Napier|-39.490|176.926|1|57800|93
+Vaasa;Vaasa;Βάασα;Vaasa;Vaasa;Vaasa|63.100|21.600|1|57014|169
+Ajaccio;Ajaccio;Αιάκειο;Ajaccio;Ajaccio;Ajaccio|41.927|8.728|1|54364|160
+Andorra la Vella;Andorra la Vella;Ανδόρρα λα Βέλια;Andorra la Vieja;Andorre-la-Vieille;Andorra la Vella|42.511|1.527|1|53998|234
+Puerto Ayacucho;Puerto Ayacucho;Πουέρτο Αγιακούτσο;Puerto Ayacucho;Puerto Ayacucho;Puerto Ayacucho|5.664|-67.624|1|52526|4
+Tromsø;Tromsø;Τρούμσε;Tromsø;Tromsø;Tromsø|69.635|18.992|1|52436|88
+Hamilton;Hamilton;Χάμιλτον;Hamilton;Hamilton;Hamilton|32.294|-64.784|1|52320|24
+Campobasso;Campobasso;Καμπομπάσσο;Campobasso;Campobasso;Campobasso|41.563|14.656|1|50762|137
+Kingstown;Kingstown;Κίνγκσταουν;Kingstown;Kingstown;Kingstown|13.156|-61.220|1|49485|71
+Luleå;Luleå;Λουλέο;Luleå;Luleå;Luleå|65.597|22.158|1|48638|48
+Serowe;Serowe;Σερόουε;Serowe;Serowe;Serowe|-22.390|26.710|1|48573|211
+Coyhaique;Coyhaique;Κοϊαίκε;Coyhaique;Coyhaique;Coyhaique|-45.570|-72.070|1|45787|198
+Atar;Atar;Ατάρ;Atar;Atar;Atar|20.517|-13.050|1|44265|111
+Port Vila;Port Vila;Πορτ Βίλα;Port Vila;Port-Vila;Port Vila|-17.733|168.317|1|44040|6
+Banjul;Banjul;Μπανζούλ;Banjul;Banjul;Banjul|13.454|-16.592|1|43094|158
+Franceville;Franceville;Φρανσβίλ;Franceville;Franceville;Franceville|-1.633|13.583|1|42967|159
+Fort Portal;Fort Portal;Φορτ Πορτάλ;Fort Portal;Fort Portal;Fort Portal|0.671|30.275|1|42670|34
+Nukuʻalofa;Nuku'alofa;Νουκουαλόφα;Nukualofa;Nukuʻalofa;Nukuʻalofa|-21.139|-175.221|1|42620|39
+Charlottetown;Charlottetown;Σαρλοττάουν;Charlottetown;Charlottetown;Charlottetown|46.249|-63.131|1|42402|202
+Goroka;Goroka;Γκορόκα;Goroka;Goroka;Goroka|-6.083|145.385|1|39699|83
+Helena;Helena;Χέλενα;Helena;Helena;Helena|46.593|-112.035|1|38725|16
+Castries;Castries;Κάστρις;Castries;Castries;Castries|14.008|-60.993|1|37963|72
+Principato di Monaco;Monaco;Μονακό;Mónaco;Monaco;Monaco|43.740|7.407|1|36371|108
+Vaduz;Vaduz;Βαντούζ;Vaduz;Vaduz;Vaduz|47.134|9.517|1|36281|121
+Douglas;Douglas;Ντάγκλας;Douglas;Douglas;Douglas|54.149|-4.480|1|35854|30
+Saint John's;Saint John's;Σαιντ Τζονς;Saint John;Saint John's;Saint John’s|17.118|-61.850|1|35499|232
+Rovaniemi;Rovaniemi;Ροβανιέμι;Rovaniemi;Rovaniemi;Rovaniemi|66.500|25.716|1|34781|169
+Aosta;Aosta;Αόστα;Aosta;Aoste;Aosta|45.737|7.315|1|34062|137
+Durazno;Durazno;Ντουράζνο;Durazno;Durazno;Durazno|-33.410|-56.510|1|34037|8
+Saint George's;St. George's;Σαιντ Τζόρτζις;Saint George;Saint-Georges;St. George’s|12.053|-61.742|1|33734|153
+Victoria;Victoria;Βικτώρια;Victoria;Victoria;Victoria|-4.617|55.450|1|33576|64
+Choibalsan;Choibalsan;Τσοϊμπαλσάν;Choybalsan;Choybalsan;Tschoibalsan|48.067|114.506|1|33376|106
+Leh;Leh;Λε;Leh;Leh;Leh|34.162|77.572|1|30870|144
+Juneau;Juneau;Τζούνο;Juneau;Juneau;Juneau|58.303|-134.401|1|30711|16
+Hovd;Khovd;Κχοβντ;Hovd;Khovd;Chowd|48.017|91.633|1|30500|106
+Città di San Marino;San Marino;Άγιος Μαρίνος;San Marino;Saint-Marin;San Marino|43.936|12.442|1|29579|69
+Swakopmund;Swakopmund;Σβακοπμούντ;Swakopmund;Swakopmund;Swakopmund|-22.669|14.535|1|29491|101
+Tarawa Sud;South Tarawa;Ταράγουα;Tarawa Sur;Tarawa-Sud;South Tarawa|1.338|173.018|1|28802|131
+Dongola;Karma;Ντόνγκολα;Dongola;Dongola;Dunqula|19.167|30.483|1|26404|52
+Rawson;Rawson;Ράουσον;Rawson;Rawson;Rawson|-43.300|-65.100|1|26335|231
+Majuro;Majuro;Ματζούρο;Majuro;Majuro;Majuro|7.103|171.380|1|25400|10
+Otjiwarongo;Otjiwarongo;Ότζιγουαρονγκο;Otjiwarongo;Otjiwarongo;Otjiwarongo|-20.460|16.640|1|24815|101
+Ramallah;Ramallah;Ραμάλα;Ramala;Ramallah;Ramallah|31.903|35.206|1|24599|139
+Saint-Laurent-du-Maroni;Saint-Laurent-du-Maroni;Σαιν-Λωράν-ντυ-Μαρονί;Saint-Laurent-du-Maroni;Saint-Laurent-du-Maroni;Saint-Laurent-du-Maroni|5.498|-54.033|1|24287|160
+Augusta;Augusta;Αουγκούστα;Augusta;Augusta;Augusta|44.311|-69.780|1|24042|16
+Roseau;Roseau;Ροζό;Roseau;Roseau;Roseau|15.301|-61.387|1|23336|179
+Whitehorse;Whitehorse;Γουάιτχορς;Whitehorse;Whitehorse;Whitehorse|60.717|-135.050|1|23276|202
+Basseterre;Basseterre;Μπαστέρ;Basseterre;Basseterre;Basseterre|17.302|-62.717|1|21887|73
+Kaedi;Kaédi;Καέντι;Kaédi;Kaédi;Kaédi|16.150|-13.500|1|21656|66
+Yellowknife;Yellowknife;Γέλοουναϊφ;Yellowknife;Yellowknife;Yellowknife|62.442|-114.397|1|19234|202
+Keetmanshoop;Keetmanshoop;Κίτμανσουπ;Keetmanshoop;Keetmanshoop;Keetmanshoop|-26.574|18.130|1|18039|101
+Dispur;Dispur;Ντισπούρ;Dispur;Dispur;Dispur|26.144|91.767|1|16140|144
+Belmopan;Belmopan;Μπελμοπάν;Belmopán;Belmopan;Belmopan|17.252|-88.767|1|15220|216
+Lüderitz;Lüderitz;Λούντεριτζ;Lüderitz;Lüderitz;Lüderitz|-26.648|15.159|1|15137|101
+Dalanzadgad;Dalanzadgad;Νταλανζαντγκάντ;Dalanzadgad;Dalanzadgad;Dalandsadgad|43.584|104.440|1|15093|106
+Nuuk;Nuuk;Νουούκ;Nuuk;Nuuk;Nuuk|64.198|-51.733|1|14798|181
+Pierre;Pierre;Πιερ;Pierre;Pierre;Pierre|44.368|-100.351|1|13879|16
+Menongue;Menongue;Μενόνγκουε;Menongue;Menongue;Menongue|-14.667|17.700|1|13030|233
+Obo;Obo;Όμπο;Obo;Obo;Obo|5.400|26.500|1|12887|200
+Pago Pago;Pago Pago;Πάγκο Πάγκο;Pago Pago;Pago Pago;Pago Pago|-14.277|-170.707|1|12576|14
+Ndélé;N'Délé;Ντέλε;Ndele;Ndélé;Ndélé|8.409|20.653|1|11764|200
+Mariehamn;Mariehamn;Μαριεχάμν;Mariehamn;Mariehamn;Mariehamn|60.097|19.949|1|10682|168
+Anadyr';Anadyr;Ανάντιρ;Anádyr;Anadyr;Anadyr|64.737|177.475|1|10332|75
+Lobamba;Lobamba;Λομπάμπα;Lobamba;Lobamba;Lobamba|-26.467|31.200|1|9782|49
+Rabaul;Rabaul;Ραμπάουλ;Rabaul;Rabaul;Rabaul|-4.205|152.143|1|8074|83
+Melekeok;Melekeok;Μελεκέοκ;Melekeok;Melekeok;Melekeok|7.487|134.627|1|7026|85
+Iqaluit;Iqaluit;Ικαλούιτ;Iqaluit;Iqaluit;Iqaluit|63.750|-68.500|1|6124|202
+Mitú;Mitú;Μιτού;Mitú;Mitú;Mitú|1.198|-70.174|1|5917|194
+Cockburn Town;Cockburn Town;Κόκμπερν Τάουν;Cockburn Town;Cockburn Town;Cockburn Town|21.466|-71.136|1|5801|26
+Funafuti;Funafuti;Φουναφούτι;Funafuti;Funafuti;Funafuti|-8.517|179.217|1|4749|241
+Palikir;Palikir;Παλικίρ;Palikir;Palikir;Palikir|6.917|158.150|1|4645|9
+George Town;George Town;Τζωρτζτάουν;George Town;George Town;George Town|19.295|-81.372|1|4268|23
+Palana;Palana;Παλάνα;Palana;Palana;Palana|59.084|159.950|1|3671|75
+Stanley;Stanley;Στάνλεϋ;Puerto Argentino;Port Stanley;Stanley|-51.700|-57.850|1|2213|22
+Ayoun el-Atrouss;Ayoun el Atrous;Αγιούν ελ Ατρούς;Aiún el Atrús;Aïoun El Atrouss;Ayoûn el-Atroûs|16.667|-9.617|1|1423|111
+Longyearbyen;Longyearbyen;Λονγκγέαρμπγεν;Longyearbyen;Longyearbyen;Longyearbyen|78.221|15.621|1|1232|-1
+Città del Vaticano;Vatican City;Βατικανό;Ciudad del Vaticano;Cité du Vatican;Vatikanstadt|41.903|12.453|1|832|5
+Qaanaaq;Qaanaaq;Κάαναακ;Qaanaaq;Qaanaaq;Qaanaaq|77.467|-69.230|1|616|181
+Bir Lehlu;Bir Lehlou;Μπιρ Λελού;Bir Lehlu;Bir Lehlou;Bir Lehlu|26.119|-9.653|1|500|104
+Moroto;Moroto Town;Μορότο;Moroto;Moroto;Moroto|2.540|34.640|1|371|34
+Basse-Terre;Basse-Terre;Μπας-Τερ;Basse-Terre;Basse-Terre;Basse-Terre|16.010|-61.705|1|307|160

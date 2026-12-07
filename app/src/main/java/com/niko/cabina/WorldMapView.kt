@@ -30,7 +30,11 @@ import kotlin.math.tan
  */
 class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View(ctx) {
 
-    data class City(val name: String, val lat: Double, val lon: Double, val capital: Boolean, val pop: Int, val country: String)
+    class City(val names: List<String>, val lat: Double, val lon: Double, val capital: Boolean, val pop: Int, val countryIdx: Int) {
+        /** Nome nella lingua dell'app. */
+        val name get() = names.getOrElse(L.idx) { names[0] }
+        val country get() = countryName(countryIdx)
+    }
     data class Marker(val lat: Double, val lon: Double, val label: String, val color: Int)
 
     /** Contorno di una terra: coppie (lon, mercY) + riquadro per scartare ciò che è fuori schermo. */
@@ -38,7 +42,9 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
 
     companion object {
         private var rings: List<Ring>? = null
-        private var countryNames: List<String> = emptyList()
+        private var countryNames: List<List<String>> = emptyList()
+
+        fun countryName(i: Int): String = countryNames.getOrNull(i)?.let { it.getOrElse(L.idx) { it[0] } } ?: ""
         var cities: List<City> = emptyList()
             private set
 
@@ -81,7 +87,7 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
                     if ((yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside
                     j = i; i += 2
                 }
-                if (inside) return countryNames.getOrNull(r.country)
+                if (inside) return countryName(r.country)
             }
             return null
         }
@@ -106,13 +112,13 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
         fun load(ctx: Context) {
             if (rings != null) return
             val list = ArrayList<Ring>()
-            val names = ArrayList<String>()
+            val names = ArrayList<List<String>>()
             DataInputStream(ctx.assets.open("world.bin").buffered()).use { inp ->
                 val nc = inp.readInt()
                 repeat(nc) {
                     val len = inp.readUnsignedShort()
                     val b = ByteArray(len); inp.readFully(b)
-                    names += String(b, Charsets.UTF_8)
+                    names += String(b, Charsets.UTF_8).split("|")
                 }
                 val n = inp.readInt()
                 repeat(n) {
@@ -137,7 +143,7 @@ class WorldMapView(ctx: Context, private val interactive: Boolean = true) : View
             cities = ctx.assets.open("cities.txt").bufferedReader(Charsets.UTF_8).readLines().mapNotNull { line ->
                 val p = line.split("|")
                 if (p.size < 6) null
-                else City(p[0], p[1].toDouble(), p[2].toDouble(), p[3] == "1", p[4].toDoubleOrNull()?.toInt() ?: 0, p[5])
+                else City(p[0].split(";"), p[1].toDouble(), p[2].toDouble(), p[3] == "1", p[4].toDoubleOrNull()?.toInt() ?: 0, p[5].toIntOrNull() ?: -1)
             }
         }
     }

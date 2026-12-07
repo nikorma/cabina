@@ -62,7 +62,7 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
             "Qualcuno ha una cuffia / adattatore jack?",
             "Ciao a tutti! 👋",
             "Grazie mille! 🙏"
-        )
+        ).map { it }
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -100,6 +100,8 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        L.init(this)
+        Tx.init(this)
         WorldMapView.load(this)
         Airports.load(this)
         buildUi()
@@ -171,10 +173,10 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
     override fun onDuelInvite(d: Games.Duel) {
         if (!(svc?.uiVisible ?: false)) return
         AlertDialog.Builder(this)
-            .setTitle("${d.title()}: ${d.oppNick} ti sfida!")
-            .setMessage(if (d.oppSeat.isNotEmpty()) "Dal posto ${d.oppSeat}. Accetti?" else "Accetti la sfida?")
-            .setPositiveButton("Accetta") { _, _ -> svc?.games?.respond(d, true); showChat(); gameUi.openDuel(d) }
-            .setNegativeButton("Rifiuta") { _, _ -> svc?.games?.respond(d, false) }
+            .setTitle(L.t("{0}: {1} ti sfida!", d.title(), d.oppNick))
+            .setMessage(if (d.oppSeat.isNotEmpty()) L.t("Dal posto {0}. Accetti?", d.oppSeat) else L.t("Accetti la sfida?"))
+            .setPositiveButton(L.t("Accetta")) { _, _ -> svc?.games?.respond(d, true); showChat(); gameUi.openDuel(d) }
+            .setNegativeButton(L.t("Rifiuta")) { _, _ -> svc?.games?.respond(d, false) }
             .show()
     }
 
@@ -227,27 +229,33 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
             text = "✈️ Cabina"; textSize = 34f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER
         })
         join.addView(TextView(this).apply {
-            text = "Chat offline con le persone vicine.\nFunziona senza internet, anche in modalità aereo\n(con Bluetooth e Wi‑Fi accesi)."
+            text = L.t("Chat offline con le persone vicine.\nFunziona senza internet, anche in modalità aereo\n(con Bluetooth e Wi‑Fi accesi).")
             textSize = 15f; setTextColor(Color.parseColor("#CFE3F0")); gravity = Gravity.CENTER
             setPadding(0, dp(8), 0, dp(28))
         })
-        nickInput = field("Il tuo nickname", prefs.getString("nick", ""))
-        seatInput = field("Posto (es. 14C) — facoltativo", prefs.getString("seat", ""), caps = true)
-        roomInput = field("Codice volo o gruppo (es. AZ1234)", prefs.getString("room", ""), caps = true)
+        nickInput = field(L.t("Il tuo nickname"), prefs.getString("nick", ""))
+        seatInput = field(L.t("Posto (es. 14C) — facoltativo"), prefs.getString("seat", ""), caps = true)
+        roomInput = field(L.t("Codice volo o gruppo (es. AZ1234)"), prefs.getString("room", ""), caps = true)
         join.addView(nickInput, lp(bottom = 10))
         join.addView(seatInput, lp(bottom = 10))
         join.addView(roomInput, lp(bottom = 20))
         join.addView(Button(this).apply {
-            text = "Entra a bordo ✈️"; textSize = 17f; setTextColor(Color.BLACK); isAllCaps = false
+            text = L.t("Entra a bordo ✈️"); textSize = 17f; setTextColor(Color.BLACK); isAllCaps = false
             background = rounded(T.accent, 14)
             setOnClickListener { onJoinClicked() }
             pressable()
         }, LinearLayout.LayoutParams(-1, dp(54)))
         join.addView(TextView(this).apply {
-            text = "Tutti devono usare lo stesso codice.\nPiù persone ci sono, più lontano arrivano i messaggi.\n\nv0.4 · © 2026 nikorma — Orma Studio"
+            text = L.t("Tutti devono usare lo stesso codice.\nPiù persone ci sono, più lontano arrivano i messaggi.") + "\n\nv0.5 · © 2026 nikorma — Orma Studio"
             textSize = 13f; setTextColor(Color.parseColor("#9FC2D8")); gravity = Gravity.CENTER
             setPadding(0, dp(24), 0, 0)
         })
+        val joinTools = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
+        joinTools.addView(smallButton("🌐 " + L.names[L.idx], "#33FFFFFF") { showLanguagePicker() },
+            LinearLayout.LayoutParams(-2, dp(40)).apply { rightMargin = dp(8) })
+        joinTools.addView(smallButton("⬇ " + L.t("🌐 Lingue per tradurre offline").removePrefix("🌐 "), "#33FFFFFF") { showTranslationLanguages() },
+            LinearLayout.LayoutParams(-2, dp(40)))
+        join.addView(joinTools, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
         for (i in 0 until join.childCount) join.getChildAt(i).popIn(120L * i)
         joinView = FrameLayout(this).apply {
             addView(SkyView(this@MainActivity), FrameLayout.LayoutParams(-1, -1))
@@ -290,7 +298,7 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         photoBtn = roundBtn("📷") { pickPhoto() }
         bottom.addView(photoBtn, LinearLayout.LayoutParams(dp(44), dp(44)).apply { rightMargin = dp(6) })
         msgInput = EditText(this).apply {
-            hint = "Scrivi un messaggio"; maxLines = 4
+            hint = L.t("Scrivi a tutti"); maxLines = 4
             imeOptions = EditorInfo.IME_ACTION_SEND
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             background = rounded(T.card, 22); setPadding(dp(14), dp(11), dp(14), dp(11))
@@ -312,9 +320,9 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
             setBackgroundColor(T.header); setPadding(dp(16), dp(8), dp(8), dp(8))
         }
         mapHeader.addView(TextView(this).apply {
-            text = "🗺️ Volo (offline)"; textSize = 18f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
+            text = L.t("🗺️ Volo (offline)"); textSize = 18f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
         }, LinearLayout.LayoutParams(0, -2, 1f))
-        mapHeader.addView(smallButton("Chiudi", "#1D3560") { closeMap() }, LinearLayout.LayoutParams(-2, dp(40)))
+        mapHeader.addView(smallButton(L.t("Chiudi"), "#1D3560") { closeMap() }, LinearLayout.LayoutParams(-2, dp(40)))
         mapCol.addView(mapHeader)
 
         val destRow = LinearLayout(this).apply {
@@ -322,14 +330,14 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
             setBackgroundColor(T.bg2)
         }
         destInput = EditText(this).apply {
-            hint = "Destinazione: codice o città (es. BLQ, Atene)"; setSingleLine(); textSize = 14f
+            hint = L.t("Destinazione: codice o città (es. BLQ, Atene)"); setSingleLine(); textSize = 14f
             imeOptions = EditorInfo.IME_ACTION_DONE
             background = rounded(T.card, 10); setPadding(dp(12), dp(8), dp(12), dp(8))
             setTextColor(T.text); setHintTextColor(T.sub)
             setOnEditorActionListener { _, a, _ -> if (a == EditorInfo.IME_ACTION_DONE) { applyDestination(); true } else false }
         }
         destRow.addView(destInput, LinearLayout.LayoutParams(0, -2, 1f))
-        destRow.addView(smallButton("Imposta", "#6A1B9A") { applyDestination() },
+        destRow.addView(smallButton(L.t("Imposta"), "#6A1B9A") { applyDestination() },
             LinearLayout.LayoutParams(-2, dp(40)).apply { leftMargin = dp(8) })
         mapCol.addView(destRow)
 
@@ -351,11 +359,11 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
 
         gpsInfo = TextView(this).apply { textSize = 13.5f; setTextColor(T.text); setPadding(dp(14), dp(8), dp(14), dp(4)) }
         mapCol.addView(gpsInfo)
-        gpsSettingsBtn = smallButton("Attiva la Posizione", "#F2A900") {
+        gpsSettingsBtn = smallButton(L.t("Attiva la Posizione"), "#F2A900") {
             startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
         }.apply { visibility = View.GONE }
         mapCol.addView(gpsSettingsBtn, LinearLayout.LayoutParams(-1, dp(42)).apply { leftMargin = dp(14); rightMargin = dp(14); bottomMargin = dp(6) })
-        mapCol.addView(smallButton("📍 Condividi la mia posizione in chat", "#1F7A66") { shareLocation() },
+        mapCol.addView(smallButton(L.t("📍 Condividi la mia posizione in chat"), "#1F7A66") { shareLocation() },
             LinearLayout.LayoutParams(-1, dp(46)).apply { leftMargin = dp(14); rightMargin = dp(14); bottomMargin = dp(10); topMargin = dp(4) })
         mapScreen = mapCol
 
@@ -376,12 +384,12 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         if (!s.running) return
         if (thread == MeshService.THREAD_ALL) {
             titleText.text = "✈️ ${s.room}"
-            statusText.text = "Collegati: ${s.connectedCount} · In rete: ${s.people.size}"
+            statusText.text = L.t("Collegati: {0} · In rete: {1}", s.connectedCount, s.people.size)
         } else {
             val p = s.people[thread]
-            val name = p?.let { who(it.nick, it.seat) } ?: s.items.lastOrNull { it.thread == thread && !it.mine }?.let { who(it.nick, it.seat) } ?: "Privato"
+            val name = p?.let { who(it.nick, it.seat) } ?: s.items.lastOrNull { it.thread == thread && !it.mine }?.let { who(it.nick, it.seat) } ?: L.t("Privato")
             titleText.text = "🔒 $name"
-            statusText.text = if (p == null) "Non raggiungibile ora" else "Privato cifrato · " + (if (p.hops <= 1) "vicino" else "via ${p.hops} telefoni")
+            statusText.text = if (p == null) L.t("Non raggiungibile ora") else L.t("Privato cifrato · {0}", if (p.hops <= 1) L.t("vicino") else L.t("via {0} telefoni", p.hops))
         }
         val otherUnread = s.unread.filterKeys { it != thread }.values.sum()
         peopleBtn.text = if (otherUnread > 0) "👥 ${s.people.size} 🔴$otherUnread" else "👥 ${s.people.size}"
@@ -402,19 +410,17 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         messagesBox.removeAllViews()
         s.items.filter { it.thread == thread }.takeLast(300).forEach { renderItem(it, scrollAfter = false) }
         if (thread != MeshService.THREAD_ALL && messagesBox.childCount == 0)
-            renderItem(ChatItem("x", "system", thread, "", "", "", "Messaggi privati cifrati: li può leggere solo questa persona, anche se passano dai telefoni degli altri.", System.currentTimeMillis(), 0, true), false)
+            renderItem(ChatItem("x", "system", thread, "", "", "", L.t("Messaggi privati cifrati: li può leggere solo questa persona, anche se passano dai telefoni degli altri."), System.currentTimeMillis(), 0, true), false)
         scrollDown()
     }
 
     private fun renderItem(item: ChatItem, scrollAfter: Boolean = true, animate: Boolean = false) {
         when (item.kind) {
             "system" -> renderSystem(item.text)
-            "text" -> bubbleShell(item) { b ->
-                b.addView(TextView(this).apply { text = item.text; textSize = 16f; setTextColor(T.text) })
-            }
+            "text" -> bubbleShell(item) { b -> fillText(b, item) }
             "photo" -> bubbleShell(item) { b ->
                 val bmp = loadThumb(item.photo)
-                if (bmp == null) b.addView(TextView(this).apply { text = "📷 (foto non disponibile)" })
+                if (bmp == null) b.addView(TextView(this).apply { text = L.t("📷 (foto non disponibile)") })
                 else {
                     val w = dp(230); val h = (bmp.height.toFloat() / bmp.width * w).roundToInt().coerceAtMost(dp(320))
                     b.addView(ImageView(this).apply {
@@ -444,8 +450,68 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         if (scrollAfter) scrollDown()
     }
 
+    /** Testo del messaggio; se tradotto mostra la traduzione e sotto l'originale. */
+    private fun fillText(b: LinearLayout, item: ChatItem) {
+        b.addView(TextView(this).apply {
+            text = item.tr.ifEmpty { item.text }; textSize = 16f; setTextColor(T.text); tag = "txt"
+        })
+        if (item.tr.isNotEmpty()) {
+            b.addView(TextView(this).apply {
+                text = L.t("🌐 Tradotto da: {0}", L.languageName(item.trFrom)) + "\n" + item.text
+                textSize = 12f; setTextColor(T.sub); setTypeface(typeface, Typeface.ITALIC)
+                setPadding(0, dp(4), 0, 0)
+            })
+        }
+    }
+
+    override fun onItemUpdated(item: ChatItem) {
+        if (chatView.visibility != View.VISIBLE || item.thread != thread) return
+        val row = messagesBox.findViewWithTag<View>(item.id) ?: return
+        val index = messagesBox.indexOfChild(row)
+        messagesBox.removeView(row)
+        renderItem(item, scrollAfter = false)
+        val newRow = messagesBox.getChildAt(messagesBox.childCount - 1)
+        messagesBox.removeView(newRow)
+        messagesBox.addView(newRow, index)
+        newRow.alpha = 0.3f; newRow.animate().alpha(1f).setDuration(400).start()
+    }
+
+    private fun showLanguagePicker() {
+        AlertDialog.Builder(this).setTitle(L.t("🌐 Lingua dell'app"))
+            .setSingleChoiceItems(L.names.toTypedArray(), L.idx) { d, i ->
+                d.dismiss()
+                if (L.codes[i] != L.lang) { L.set(this, L.codes[i]); recreate() }
+            }.setNegativeButton(L.t("Annulla"), null).show()
+    }
+
+    private fun showTranslationLanguages() {
+        Tx.refresh {
+            val codes = Tx.offered
+            val labels = codes.map { c ->
+                L.languageName(c) + "   " + if (Tx.isDownloaded(c)) L.t("✓ scaricata") else L.t("⬇ scarica")
+            }
+            AlertDialog.Builder(this).setTitle(L.t("🌐 Lingue per tradurre offline"))
+                .setItems(labels.toTypedArray()) { _, i ->
+                    val c = codes[i]
+                    if (Tx.isDownloaded(c)) return@setItems
+                    Toast.makeText(this, L.t("Scarico {0}…", L.languageName(c)), Toast.LENGTH_SHORT).show()
+                    Tx.download(c) { ok ->
+                        Toast.makeText(this,
+                            if (ok) L.t("{0} pronta ✓", L.languageName(c)) else L.t("Download non riuscito: serve una connessione internet"),
+                            Toast.LENGTH_LONG).show()
+                    }
+                }
+                .setNegativeButton(L.t("Chiudi"), null)
+                .create().apply {
+                    setMessage(null)
+                    show()
+                }
+            Toast.makeText(this, L.t("Scarica le lingue prima del volo: serve internet, circa 30 MB ciascuna. Poi i messaggi in arrivo vengono tradotti anche senza connessione."), Toast.LENGTH_LONG).show()
+        }
+    }
+
     private fun bubbleShell(item: ChatItem, content: (LinearLayout) -> Unit) {
-        val row = LinearLayout(this).apply { gravity = if (item.mine) Gravity.END else Gravity.START; setPadding(0, dp(3), 0, dp(3)) }
+        val row = LinearLayout(this).apply { gravity = if (item.mine) Gravity.END else Gravity.START; setPadding(0, dp(3), 0, dp(3)); tag = item.id }
         val bubble = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = rounded(if (item.mine) T.mine else T.other, 14)
@@ -456,7 +522,7 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
             setOnClickListener { if (item.fromId.isNotEmpty()) switchThread(item.fromId) }
         })
         content(bubble)
-        val meta = timeFmt.format(Date(item.ts)) + (if (item.hops > 0) " · via ${item.hops} telefoni" else "") +
+        val meta = timeFmt.format(Date(item.ts)) + (if (item.hops > 0) " · " + L.t("via {0} telefoni", item.hops) else "") +
                 (if (item.thread != MeshService.THREAD_ALL) " · 🔒" else "")
         bubble.addView(TextView(this).apply { text = meta; textSize = 11f; setTextColor(T.sub); gravity = Gravity.END }, LinearLayout.LayoutParams(-1, -2))
         row.addView(bubble, LinearLayout.LayoutParams(-2, -2).apply { if (item.mine) leftMargin = dp(48) else rightMargin = dp(48) })
@@ -516,20 +582,26 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
     private fun switchThread(t: String) {
         thread = t
         svc?.let { it.viewingThread = t; it.markRead(t) }
-        msgInput.hint = if (t == MeshService.THREAD_ALL) "Scrivi a tutti" else "Messaggio privato"
+        msgInput.hint = L.t(if (t == MeshService.THREAD_ALL) "Scrivi a tutti" else "Messaggio privato")
         renderThread()
         updateHeader()
     }
 
     private fun showMenu(anchor: View) {
         val pm = PopupMenu(this, anchor)
-        pm.menu.add(0, 1, 0, "Cancella cronologia di questa stanza")
-        pm.menu.add(0, 2, 1, "Esci dalla stanza")
+        pm.menu.add(0, 3, 0, L.t(if (Tx.enabled) "🌐 Traduzione automatica: attiva" else "🌐 Traduzione automatica: spenta"))
+        pm.menu.add(0, 4, 1, L.t("🌐 Lingue per tradurre offline"))
+        pm.menu.add(0, 5, 2, L.t("🌐 Lingua dell'app") + " · " + L.names[L.idx])
+        pm.menu.add(0, 1, 3, L.t("Cancella cronologia di questa stanza"))
+        pm.menu.add(0, 2, 4, L.t("Esci dalla stanza"))
         pm.setOnMenuItemClickListener {
             when (it.itemId) {
-                1 -> AlertDialog.Builder(this).setMessage("Cancellare messaggi, foto e traccia del volo di \"${svc?.room}\"?")
-                    .setPositiveButton("Cancella") { _, _ -> svc?.clearHistory(); renderThread() }
-                    .setNegativeButton("Annulla", null).show()
+                1 -> AlertDialog.Builder(this).setMessage(L.t("Cancellare messaggi, foto e traccia del volo di \"{0}\"?", svc?.room))
+                    .setPositiveButton(L.t("Cancella")) { _, _ -> svc?.clearHistory(); renderThread() }
+                    .setNegativeButton(L.t("Annulla"), null).show()
+                3 -> { Tx.enabled = !Tx.enabled; Toast.makeText(this, L.t(if (Tx.enabled) "🌐 Traduzione automatica: attiva" else "🌐 Traduzione automatica: spenta"), Toast.LENGTH_SHORT).show() }
+                4 -> showTranslationLanguages()
+                5 -> showLanguagePicker()
                 2 -> leave()
             }
             true
@@ -540,9 +612,9 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
     private fun showPeople() {
         val s = svc ?: return
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(8), dp(8), dp(8), dp(8)) }
-        val dialog = AlertDialog.Builder(this).setTitle("A bordo (${s.people.size + 1})")
+        val dialog = AlertDialog.Builder(this).setTitle(L.t("A bordo ({0})", s.people.size + 1))
             .setView(ScrollView(this).apply { addView(box) })
-            .setNegativeButton("Chiudi", null).create()
+            .setNegativeButton(L.t("Chiudi"), null).create()
         fun row(title: String, sub: String, badge: Int, onClick: (() -> Unit)?) {
             box.addView(LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(10))
@@ -555,15 +627,15 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
                 if (onClick != null) setOnClickListener { dialog.dismiss(); onClick() }
             }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
         }
-        row("💬 Chat di gruppo", "Tutti in \"${s.room}\"", s.unread[MeshService.THREAD_ALL] ?: 0) { switchThread(MeshService.THREAD_ALL) }
-        row("👤 ${who(s.nick, s.seat)} (tu)", "Questo telefono", 0, null)
+        row(L.t("💬 Chat di gruppo"), L.t("Tutti in \"{0}\"", s.room), s.unread[MeshService.THREAD_ALL] ?: 0) { switchThread(MeshService.THREAD_ALL) }
+        row("👤 " + L.t("{0} (tu)", who(s.nick, s.seat)), L.t("Questo telefono"), 0, null)
         val list = s.people.entries.sortedWith(compareBy<Map.Entry<String, MeshService.Person>>({ seatSortKey(it.value.seat) }, { it.value.nick.lowercase() }))
         if (list.isEmpty()) box.addView(TextView(this).apply {
-            text = "Nessun altro ancora. Aspetta qualche secondo con Bluetooth e Wi‑Fi accesi."; setPadding(dp(8), dp(8), dp(8), dp(8))
+            text = L.t("Nessun altro ancora. Aspetta qualche secondo con Bluetooth e Wi‑Fi accesi."); setPadding(dp(8), dp(8), dp(8), dp(8))
         })
         for ((id, p) in list) {
-            val dist = if (p.hops <= 1) "vicino a te" else "via ${p.hops} telefoni"
-            row("🔒 ${who(p.nick, p.seat)}", "Tocca per un messaggio privato · $dist", s.unread[id] ?: 0) { switchThread(id) }
+            val dist = if (p.hops <= 1) L.t("vicino a te") else L.t("via {0} telefoni", p.hops)
+            row("🔒 ${who(p.nick, p.seat)}", L.t("Tocca per un messaggio privato · {0}", dist), s.unread[id] ?: 0) { switchThread(id) }
         }
         dialog.show()
     }
@@ -575,9 +647,10 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
     }
 
     private fun showQuick() {
-        AlertDialog.Builder(this).setTitle(if (thread == MeshService.THREAD_ALL) "Messaggio rapido a tutti" else "Messaggio rapido privato")
-            .setItems(QUICK.toTypedArray()) { _, i -> svc?.sendText(thread, QUICK[i]) }
-            .setNegativeButton("Annulla", null).show()
+        val quick = QUICK.map { L.t(it) }
+        AlertDialog.Builder(this).setTitle(L.t(if (thread == MeshService.THREAD_ALL) "Messaggio rapido a tutti" else "Messaggio rapido privato"))
+            .setItems(quick.toTypedArray()) { _, i -> svc?.sendText(thread, quick[i]) }
+            .setNegativeButton(L.t("Annulla"), null).show()
     }
 
     // ---------------------------------------------------------------- ingresso / uscita
@@ -586,7 +659,7 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         val nick = nickInput.text.toString().trim().replace("|", "")
         val seat = seatInput.text.toString().trim().uppercase(Locale.ROOT).replace("|", "").take(5)
         val room = roomInput.text.toString().trim().uppercase(Locale.ROOT).replace("|", "")
-        if (nick.isEmpty() || room.isEmpty()) { Toast.makeText(this, "Inserisci nickname e codice", Toast.LENGTH_SHORT).show(); return }
+        if (nick.isEmpty() || room.isEmpty()) { Toast.makeText(this, L.t("Inserisci nickname e codice"), Toast.LENGTH_SHORT).show(); return }
         getSharedPreferences("cabina", MODE_PRIVATE).edit().putString("nick", nick).putString("room", room).putString("seat", seat).apply()
         if (hasPerms()) startService() else requestPermissions(neededPerms(), REQ_PERMS)
     }
@@ -599,7 +672,7 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
 
     private fun waitForService(tries: Int) {
         if (svc?.running == true) { showChat(); return }
-        if (tries > 30) { Toast.makeText(this, "Non riesco ad avviare il servizio", Toast.LENGTH_LONG).show(); return }
+        if (tries > 30) { Toast.makeText(this, L.t("Non riesco ad avviare il servizio"), Toast.LENGTH_LONG).show(); return }
         handler.postDelayed({ waitForService(tries + 1) }, 150)
     }
 
@@ -633,7 +706,7 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != REQ_PERMS) return
         if (hasPerms()) startService()
-        else Toast.makeText(this, "Servono i permessi Dispositivi vicini e Posizione", Toast.LENGTH_LONG).show()
+        else Toast.makeText(this, L.t("Servono i permessi Dispositivi vicini e Posizione"), Toast.LENGTH_LONG).show()
     }
 
     // ---------------------------------------------------------------- invio
@@ -648,10 +721,10 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
     @Suppress("DEPRECATION")
     private fun pickPhoto() {
         if (thread != MeshService.THREAD_ALL) {
-            Toast.makeText(this, "Per ora le foto si mandano solo nella chat di gruppo", Toast.LENGTH_SHORT).show(); return
+            Toast.makeText(this, L.t("Per ora le foto si mandano solo nella chat di gruppo"), Toast.LENGTH_SHORT).show(); return
         }
         val i = Intent(Intent.ACTION_GET_CONTENT).apply { type = "image/*"; addCategory(Intent.CATEGORY_OPENABLE) }
-        startActivityForResult(Intent.createChooser(i, "Scegli una foto"), REQ_PHOTO)
+        startActivityForResult(Intent.createChooser(i, L.t("Scegli una foto")), REQ_PHOTO)
     }
 
     @Deprecated("Deprecated in Java")
@@ -659,11 +732,11 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != REQ_PHOTO || resultCode != RESULT_OK) return
         val uri = data?.data ?: return
-        Toast.makeText(this, "Preparo la foto…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, L.t("Preparo la foto…"), Toast.LENGTH_SHORT).show()
         Thread {
             val bytes = try { compressPhoto(uri) } catch (_: Exception) { null }
             runOnUiThread {
-                if (bytes == null) Toast.makeText(this, "Non riesco ad aprire questa foto", Toast.LENGTH_SHORT).show()
+                if (bytes == null) Toast.makeText(this, L.t("Non riesco ad aprire questa foto"), Toast.LENGTH_SHORT).show()
                 else svc?.sendPhoto(bytes)
             }
         }.start()
@@ -709,19 +782,19 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         val coords = String.format(Locale.ITALY, "%.4f, %.4f", lat, lon)
         return when {
             near == null -> coords
-            near.second < 15 -> "Su ${near.first.name} · $coords"
-            else -> "A ${near.second.roundToInt()} km da ${near.first.name} · $coords"
+            near.second < 15 -> L.t("Su {0} · {1}", near.first.name, coords)
+            else -> L.t("A {0} km da {1} · {2}", near.second.roundToInt(), near.first.name, coords)
         }
     }
 
     private fun formatAltSpeed(alt: Double, speedKmh: Double): String {
-        val a = if (alt.isNaN()) "quota —" else "quota ${alt.roundToInt()} m (${(alt * 3.28084).roundToInt()} ft)"
-        val s = if (speedKmh.isNaN()) "velocità —" else "${speedKmh.roundToInt()} km/h"
+        val a = if (alt.isNaN()) L.t("quota —") else L.t("quota {0} m ({1} ft)", alt.roundToInt(), (alt * 3.28084).roundToInt())
+        val s = if (speedKmh.isNaN()) L.t("velocità —") else "${speedKmh.roundToInt()} km/h"
         return "$a · $s"
     }
 
     private fun cardinal(b: Float): String {
-        val dirs = arrayOf("N", "NE", "E", "SE", "S", "SO", "O", "NO")
+        val dirs = L.t("N NE E SE S SO O NO").split(" ")
         return dirs[Math.floorMod(((b + 22.5f) / 45f).toInt(), 8)]
     }
 
@@ -730,13 +803,13 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         val q = destInput.text.toString()
         if (q.isBlank()) { s.setDestination(null); refreshGpsInfo(); return }
         val a = Airports.find(q)
-        if (a == null) { Toast.makeText(this, "Aeroporto non trovato. Prova col codice (es. FCO)", Toast.LENGTH_LONG).show(); return }
+        if (a == null) { Toast.makeText(this, L.t("Aeroporto non trovato. Prova col codice (es. FCO)"), Toast.LENGTH_LONG).show(); return }
         s.setDestination(a)
         destInput.setText(a.iata)
         destInput.clearFocus()
         (getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).hideSoftInputFromWindow(destInput.windowToken, 0)
         refreshGpsInfo()
-        Toast.makeText(this, "Destinazione: ${a.name}", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, L.t("Destinazione: {0}", a.name), Toast.LENGTH_SHORT).show()
     }
 
     private fun refreshMapLayers() {
@@ -767,38 +840,38 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
         val l = s.myLoc
         val sb = StringBuilder()
         when {
-            !enabled -> sb.append("La Posizione (GPS) è spenta. Attivala: in modalità aereo il GPS funziona lo stesso.")
-            l == null -> sb.append("In attesa del segnale GPS… (satelliti visti: ${s.satsSeen}, usati: ${s.satsUsed})\nIn aereo avvicina il telefono al finestrino: possono servire 1–5 minuti.")
+            !enabled -> sb.append(L.t("La Posizione (GPS) è spenta. Attivala: in modalità aereo il GPS funziona lo stesso."))
+            l == null -> sb.append(L.t("In attesa del segnale GPS… (satelliti visti: {0}, usati: {1})\nIn aereo avvicina il telefono al finestrino: possono servire 1–5 minuti.", s.satsSeen, s.satsUsed))
             else -> {
                 val spd = if (l.hasSpeed()) l.speed * 3.6 else Double.NaN
                 val alt = if (l.hasAltitude()) l.altitude else Double.NaN
-                val dir = if (l.hasBearing() && l.hasSpeed() && l.speed > 2f) " · rotta ${l.bearing.roundToInt()}° ${cardinal(l.bearing)}" else ""
+                val dir = if (l.hasBearing() && l.hasSpeed() && l.speed > 2f) L.t(" · rotta {0}° {1}", l.bearing.roundToInt(), cardinal(l.bearing)) else ""
                 sb.append("📍 ").append(describePlace(l.latitude, l.longitude)).append('\n')
                 val country = WorldMapView.countryAt(l.latitude, l.longitude)
-                if (country != null) sb.append("🌍 Stai sorvolando: $country\n")
+                if (country != null) sb.append(L.t("🌍 Stai sorvolando: {0}", country)).append('\n')
                 else {
                     val near = WorldMapView.nearestCity(l.latitude, l.longitude)?.first
-                    sb.append("🌊 Sopra il mare").append(if (near != null) " (verso ${near.name}, ${near.country})" else "").append('\n')
+                    sb.append(L.t("🌊 Sopra il mare")).append(if (near != null) L.t(" (verso {0}, {1})", near.name, near.country) else "").append('\n')
                 }
                 sb.append(formatAltSpeed(alt, spd)).append(dir).append('\n')
                 val d = s.destination
                 if (d != null) {
                     val rem = WorldMapView.distanceKm(l.latitude, l.longitude, d.lat, d.lon)
-                    sb.append("🛬 ${d.label()}: mancano ${rem.roundToInt()} km")
+                    sb.append(L.t("🛬 {0}: mancano {1} km", d.label(), rem.roundToInt()))
                     if (!spd.isNaN() && spd > 150) {
                         val min = (rem / spd * 60).roundToInt()
                         val eta = timeFmt.format(Date(System.currentTimeMillis() + min * 60_000L))
-                        sb.append(" · arrivo stimato $eta (tra ${if (min >= 60) "${min / 60} h ${min % 60} min" else "$min min"})")
+                        sb.append(L.t(" · arrivo stimato {0} (tra {1})", eta, if (min >= 60) "${min / 60} h ${min % 60} min" else "$min min"))
                     }
                     sb.append('\n')
                 }
-                if (s.trackKm > 1) sb.append("🛫 Percorsi ${s.trackKm.roundToInt()} km · ")
-                sb.append("±${l.accuracy.roundToInt()} m · satelliti ${s.satsUsed}/${s.satsSeen}")
+                if (s.trackKm > 1) sb.append(L.t("🛫 Percorsi {0} km · ", s.trackKm.roundToInt()))
+                sb.append(L.t("±{0} m · satelliti {1}/{2}", l.accuracy.roundToInt(), s.satsUsed, s.satsSeen))
                 val age = (System.currentTimeMillis() - l.time) / 1000
-                if (age > 30) sb.append(" · ultimo dato ${age}s fa")
+                if (age > 30) sb.append(L.t(" · ultimo dato {0}s fa", age))
             }
         }
-        if (s.destination == null && l != null) sb.append("\nImposta la destinazione in alto per distanza e orario d'arrivo.")
+        if (s.destination == null && l != null) sb.append(L.t("\nImposta la destinazione in alto per distanza e orario d'arrivo."))
         gpsInfo.text = sb.toString()
     }
 
@@ -826,14 +899,14 @@ class MainActivity : Activity(), MeshService.Listener, Games.Listener {
 
     private fun recenterOnMe() {
         val l = svc?.myLoc
-        if (l == null) { Toast.makeText(this, "Ancora nessun segnale GPS", Toast.LENGTH_SHORT).show(); return }
+        if (l == null) { Toast.makeText(this, L.t("Ancora nessun segnale GPS"), Toast.LENGTH_SHORT).show(); return }
         bigMap.followMe = true
         bigMap.centerOn(l.latitude, l.longitude)
     }
 
     private fun shareLocation() {
         val s = svc ?: return
-        if (!s.shareLocation()) { Toast.makeText(this, "Aspetta il segnale GPS", Toast.LENGTH_SHORT).show(); return }
+        if (!s.shareLocation()) { Toast.makeText(this, L.t("Aspetta il segnale GPS"), Toast.LENGTH_SHORT).show(); return }
         thread = MeshService.THREAD_ALL
         closeMap()
         switchThread(MeshService.THREAD_ALL)

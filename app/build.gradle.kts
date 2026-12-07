@@ -13,6 +13,8 @@ android {
         targetSdk = 34
         versionCode = 5
         versionName = "0.5"
+        // solo processori dei telefoni reali (riduce molto la dimensione)
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     // Firma fissa: il keystore viene creato da GitHub Actions e protetto dalla password
